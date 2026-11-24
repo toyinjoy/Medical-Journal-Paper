@@ -1,58 +1,46 @@
 # SepAware CTGAN curation study
 
-This repository supports the manuscript **“Separability-Aware Curation of Synthetic Health Data: Conditional Utility, Coverage, and Calibration in Minority-Class Prediction.”** The journal paper asks a deliberately narrow question: when the generator and candidate pool are fixed, can post-generation curation improve synthetic-to-real minority classification? CTGAN is therefore a controlled infrastructure component, not a model-comparison factor.
+This repository supports the manuscript **“Separability-Aware Curation of Synthetic Health Data: Conditional Utility, Coverage, and Calibration in Minority-Class Prediction.”** The paper asks a deliberately narrow question: when the generator and candidate pool are fixed, can post-generation curation improve synthetic-to-real minority classification? CTGAN is a controlled infrastructure component, not a model-comparison factor.
 
-The outcome tasks are Vigitel obesity, COVID-19 hospital mortality, Vigitel current smoking, and kidney-cohort 365-day mortality. The two Vigitel tasks share one surveillance source and are not treated as independent cohorts. Dialysis is not an outcome in this study.
+The outcome tasks are Vigitel obesity, COVID-19 hospital mortality, Vigitel current smoking, and kidney-cohort 365-day mortality. The two Vigitel tasks share one surveillance source and are not independent cohorts.
 
-## Paper evidence
+## Pipeline (Generate–Curate–Decide)
 
-- `results/ctgan_locked/locked_summary.csv`: locked Standard CTGAN and SepAware metric means.
-- `results/ctgan_locked/locked_inference.csv`: paired effects, group-bootstrap intervals, prediction-swap tests, and Holm adjustment.
-- `results/ctgan_locked/mechanism_summary.csv`: candidate-pool coverage, selected-set overlap, and progressive-replacement evidence.
-- `docs/PAPER_EVIDENCE_SCOPE.md`: boundary between active paper evidence and historical development runs.
+`code/src/sepaware/` implements the method in `sections/03_methods.tex`; `code/README.md` gives commands.
 
-The paper follows the **Generate--Curate--Decide** framework: CTGAN generates a shared candidate pool, SepAware curates a quota-matched training set, and downstream classifiers choose operating thresholds from synthetic training data only.
+| Stage | Module | What it does |
+|---|---|---|
+| Data, partitions | `study.py`, `data.py` | Hash-checked sources; five-way stratified group split (fold 0 locked, fold 1 development test, folds 2–4 development training) |
+| Generate | `generate.py` | CTGAN, three seeds, class-conditional pool of 5× each class quota |
+| Curate | `selection.py` | Prototype realism, cross-fitted separability, profile compatibility, 100³ epsilon-Pareto order, 80% diversity repair, ablations |
+| Decide | `evaluation.py` | LR / RF / CatBoost trained on synthetic rows; threshold from synthetic out-of-fold predictions; TRTR and chance references |
+| Inference | `statistics.py` | Record-level prediction-swap permutation test, feature-group bootstrap, Holm |
 
-## Historical reproduction
+`code/scripts/verify_legacy_equivalence.py` reruns the configuration that produced `results/ctgan_locked/` and reproduces its pools, thresholds and locked-test predictions exactly, without reading locked outcomes.
 
-The earlier multi-generator workflow is retained for provenance but is not part of the journal paper's active evidence chain. Use Python 3.12 and follow [code/README.md](code/README.md) to audit those historical runs:
+## Evidence
 
-```sh
-export SEPAWARE_DATA_ROOT=/authorized/data/directory
-python code/scripts/reproduce_all.py --config code/configs/experiment_manifest.yaml
-```
-
-The command validates source hashes and schemas, runs tests, executes augmentation and TSTR experiments, regenerates corrected statistics, and rebuilds tables and figures. Source datasets are private or externally managed and are not committed. Expected file names, hashes, schemas, features, exclusions, and class counts are recorded in `code/configs/experiment_manifest.yaml`.
-
-For a short integrity check:
-
-```sh
-export SEPAWARE_DATA_ROOT=/authorized/data/directory
-python code/scripts/reproduce_all.py --smoke
-```
-
-Smoke outputs go to `/tmp` and are never manuscript evidence.
+- `experiments/protocol/REBUILD_PROTOCOL.md`: the protocol, committed before any development or locked run.
+- `experiments/protocol/dev_decision.json`: the development-fold choice of generator budget and SepAware variant, committed before the locked run.
+- `results/rebuild/dev/`, `results/rebuild/locked/`: development and locked results (all budgets, variants, TRTR, chance references, overlap, timing, comparison with the original lock). `results/rebuild/REPORT.md` summarizes them.
+- `results/ctgan_locked/`: the original 2026-10-19 locked results that the current manuscript reports.
+- `results/rebuild/_predictions/` (not committed): per-record predictions with test labels, needed only to recompute the permutation tests.
 
 ## Repository map
 
-- `results/ctgan_locked/`: active CTGAN-only paper evidence.
-- `results/raw/`, `results/statistical_tests/`, and `results/tables/`: historical development evidence, excluded from current paper claims.
-- `results/experiment_coverage.csv`: machine-readable task-by-experiment status.
-- `docs/research_audit.md`: pre-change repository and evidence audit.
-- `docs/cross_task_experiment_matrix.md`: human-readable coverage matrix.
-- `docs/reviewer_audit.md`: post-revision reviewer-style audit.
-- `CHANGELOG.md`: scientific and editorial changes.
-- `MANUSCRIPT_UNRESOLVED_COMMENTS.md`: author decisions that cannot be inferred from data.
-
-The paper reports TSTR only. Real-plus-synthetic augmentation, generator comparisons, reporting-fold tuning, and dataset-specific development studies are not pooled into the confirmatory claim.
+- `main.tex`, `sections/`, `tables/`, `supplement.tex`, `references.bib`: manuscript.
+- `code/`: package, scripts, tests, manifest.
+- `experiments/protocol/`: protocol and decisions.
+- `results/`: evidence described above.
+- `review/`: pre-submission reviewer report and suggested edits (not merged).
+- `archive/`: v0.1 pipeline and results, unused figures/tables, notes (see `archive/README.md`).
+- `CHANGELOG.md`, `MANUSCRIPT_UNRESOLVED_COMMENTS.md`, `docs/PAPER_EVIDENCE_SCOPE.md`.
 
 ## Manuscript
-
-Compile from the repository root:
 
 ```sh
 tectonic main.tex
 tectonic supplement.tex
 ```
 
-The main manuscript is capped at 15 pages; detailed algorithms and audit material are in the separate supplement. Ethics identifiers, funding, competing interests, CRediT roles, data-access wording, a citable reference for the preceding CTGAN development study, and a permanent repository license/URL require author confirmation before journal submission; they are not guessed in the manuscript.
+Ethics identifiers, funding, competing interests, CRediT roles, data-access wording, and a permanent repository license/URL still need author confirmation before submission.

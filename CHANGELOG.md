@@ -1,5 +1,14 @@
 # Scientific and editorial changelog
 
+## 2026-11-24: Reproducible locked pipeline (branch claude/sepaware-reproducible-pipeline, unmerged)
+
+- Replaced the v0.1 weighted-sum code with the Generate–Curate–Decide pipeline in `code/src/sepaware/`; verified it reproduces the 2026-10-19 locked pools, thresholds and predictions exactly.
+- Added TRTR and chance references, seven selector ablations, record-level prediction-swap inference, timing and overlap diagnostics.
+- Froze a development decision rule (`experiments/protocol/REBUILD_PROTOCOL.md`), chose 30 epochs + frozen SepAware on folds 2–4 → 1, then evaluated fold 0 once at 30/100/300 epochs (`results/rebuild/REPORT.md`).
+- Explained the selection-overlap anomaly: the original minority pool was 5 × max(n1, n0 − n1), not 5 × quota; diversity repair inflates kidney overlap.
+- Moved unused v0.1 code, results, figures, tables and notes to `archive/`.
+- Manuscript text not changed.
+
 ## 2026-11-09: CTGAN-only journal-paper reframing
 
 ### Scientific scope

@@ -25,3 +25,7 @@ Historical repository files include development comparisons with other generator
 ## Previous CTGAN study
 
 The manuscript states that CTGAN was fixed based on the preceding development study. A formal self-citation should be added only if that study has a citable public or accepted version; see `MANUSCRIPT_UNRESOLVED_COMMENTS.md`.
+
+## Update 2026-11-24
+
+The locked pipeline now lives in this repository (`code/src/sepaware/`, `code/scripts/run_pipeline.py`) and reproduces `results/ctgan_locked/` exactly (`results/rebuild/legacy_equivalence/`). The rebuilt development/locked evaluation, with TRTR, chance references, ablations and 30/100/300-epoch budgets, is in `results/rebuild/` and summarized in `results/rebuild/REPORT.md`. Historical files listed above as retained were moved to `archive/`.
