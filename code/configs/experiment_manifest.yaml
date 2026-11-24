@@ -1,31 +1,38 @@
 study:
   title: Separability-Aware Synthetic Data Selection for Rare-Outcome Prediction in Health Data
-  protocol_version: 1.0.0
+  protocol_version: 2.0.0
+  protocol: experiments/protocol/REBUILD_PROTOCOL.md
   python: "3.12"
-  primary_endpoint: auprc
-  primary_contrasts:
-    - [SepAware CTGAN, Standard CTGAN]
-    - [SepAware TVAE, Standard TVAE]
+  regime: TSTR
+  primary_endpoint: minority_f1
+  primary_contrast: [SepAware CTGAN, Standard CTGAN]
   multiplicity: holm
-  folds: 5
-  repeats: 3
-  partition_seeds: [42, 43, 44]
-  generator_seed_base: 10000
-  generator_epochs: 30
+  partition_rule: five-way StratifiedGroupKFold on exact feature-profile groups; fold 0 locked, fold 1 development test, folds 2-4 development training
+  partition_seed_base: 20261006
+  seed_base: 20261124
+  generator: CTGAN
+  generator_epochs_candidates: [30, 100, 300]
+  generator_seeds: 3
   candidate_pool_multiplier: 5
-  augmentation_target: balance_positive_to_negative_count
-  prediction_threshold: 0.5
   classifiers: [LogisticRegression, RandomForest, CatBoost]
-  metrics: [auprc, auroc, macro_f1, positive_f1, positive_precision, positive_recall, balanced_accuracy, brier, calibration_intercept, calibration_slope]
-  diagnostics: [coverage_distance, diversity, exact_match_rate, membership_proxy_auroc, marginal_similarity, correlation_similarity, detection_auroc]
+  threads_per_worker: 1
   sepaware:
-    lambda_separability: 1.0
-    lambda_anchor: 0.0
+    prototypes_per_class: 128
+    confidence_forests: 3
+    confidence_trees: 100
     robust_clip: 3.0
-    scale_epsilon: 1.0e-12
     separability_margin_weight: 0.5
     separability_probability_weight: 0.5
-    tie_break: stable_candidate_index
+    pareto_grid: 100
+    diversity_floor: 0.8
+    diversity_sample_cap: 512
+    repair_steps: [0, 0.25, 0.5, 0.75, 1]
+    weighted_ablation: {realism: 1.0, separability: 1.0, anchor: 0.5}
+  inference:
+    permutations: 10000
+    swap_unit: record
+    bootstrap_replicates: 5000
+    bootstrap_unit: feature_group
 
 tasks:
   vigitel_obesity:
@@ -47,6 +54,9 @@ tasks:
     leakage_exclusions: [chave, desfecho, ano, cidade]
     missing_values: training_fold_median_for_numeric_and_mode_for_categorical
     group_column: null
+    partition_index: 0
+    partition_sha256: f33ee8a6eaedfc758b6e65bcfb2f94a14093c443c98842bfd2854835f298b5ae
+    anchors: [age, sex, fumante, exfuma, inativo, ativo_livre, ati_livre, diab, hart, dislipidemia, doces5, lanche_7, gordura, flvreg, years_schooling]
     applicable: [augmentation, tstr, fidelity, coverage_diversity, exact_match, membership_proxy, calibration]
     non_applicable:
       temporal_validation: no prospective time field is used in the analytic task
@@ -70,6 +80,9 @@ tasks:
     leakage_exclusions: [record_id, idhosp_pcte, obito, data_alta, tempo_internacao]
     missing_values: training_fold_median_for_numeric_and_mode_for_categorical
     group_column: idhosp_pcte
+    partition_index: 1
+    partition_sha256: 3c3bd8041d2130b329fe254ddab32bf6dde8d7fb5e58bbfc356fa944a7f70f31
+    anchors: [idade, sexo, tabagismo, comorb_cirrose]
     applicable: [augmentation, tstr, fidelity, coverage_diversity, exact_match, membership_proxy, calibration, dacpf, anchor_factorial]
     non_applicable: {}
 
@@ -92,9 +105,12 @@ tasks:
     leakage_exclusions: [idx, cluster_hier_str_setor_num, cluster_hier_str_setor_label, color, fumante]
     missing_values: training_fold_median_for_numeric_and_mode_for_categorical
     group_column: null
+    partition_index: 2
+    partition_sha256: 053927bcfba84d557879688ea3807ebf41f4a766b1ec55ec1ae0671fd62c3086
+    anchors: [SANEAMENTO, SOCIO_ECON, alcabu, q6, civil, q35, q47, q70, adultos, af, q7, hortareg, sucodia, flvreco, atiocu, freq, cruadia, atidom, frutareg, diab, atitrans, tv_d_3, hart, saruim, cozidadi_cozidadia, sofrutad_sofrutadia, q8_anos]
     applicable: [augmentation, tstr, fidelity, coverage_diversity, exact_match, membership_proxy, calibration]
     non_applicable:
-      anchor_factorial: no independently prespecified clinical anchors are available
+      anchor_factorial: no clinical anchors; profile compatibility uses the full user-prespecified predictor list (anchor registry, 2026-10-09)
       temporal_validation: supplied file contains no survey-year field
 
   kidney_mortality:
@@ -116,6 +132,9 @@ tasks:
     leakage_exclusions: [patient_id, death_date, index_date, horizon_end, death_365d]
     missing_values: structural_zero_for_absent_prelandmark_event_counts
     group_column: patient_id
+    partition_index: 3
+    partition_sha256: a3e4884679ad2d7c160648dc8743a3636507bb91e92a61d346bd10ec15dfb4ea
+    anchors: [baseline_event_count, baseline_unique_event_count, baseline_active_days, diagnosis_count, medication_count, dialysis_hd_count, dialysis_dp_count, diag_n180_count, diag_n189_count, diag_n188_count, transplant_z940_count, transplant_event_count, vascular_access_count, hospitalization_count, erythropoietin_count]
     applicable: [augmentation, tstr, fidelity, coverage_diversity, exact_match, membership_proxy, calibration]
     non_applicable:
-      anchor_factorial: no independently prespecified clinical anchors are available
+      anchor_factorial: no clinical anchors; profile compatibility uses the full user-prespecified predictor list (anchor registry, 2026-10-09)

@@ -9,3 +9,12 @@ main.bbl
 main.blg
 main.log
 main.out
+
+# Rebuild pipeline (2026-11-24)
+.venv/
+__pycache__/
+.pytest_cache/
+catboost_info/
+# Per-record locked/dev predictions with test labels: patient-level derived, never committed
+results/rebuild/_predictions/
+*.egg-info/

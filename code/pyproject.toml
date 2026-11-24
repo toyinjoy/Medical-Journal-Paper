@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "sepaware-study"
-version = "0.1.0"
+version = "2.0.0"
 requires-python = ">=3.12,<3.13"
 dependencies = [
   "numpy==1.26.4",
@@ -13,6 +13,11 @@ dependencies = [
   "scikit-learn==1.6.1",
   "imbalanced-learn==0.12.3",
   "sdv==1.17.2",
+  "ctgan==0.10.2",
+  "rdt==1.20.0",
+  "torch==2.5.1",
+  "joblib==1.4.2",
+  "threadpoolctl==3.6.0",
   "catboost==1.2.10",
   "xgboost==3.2.0",
   "statsmodels==0.14.2",
