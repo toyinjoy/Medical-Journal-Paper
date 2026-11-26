@@ -21,6 +21,34 @@ STAGES = {
 }
 
 
+ALL_FOLDS = (0, 1, 2, 3, 4)
+
+
+def nested_stage(outer: int, inner: int | None = None) -> str:
+    """Stage name for nested CV. Outer 0 is the locked split and its inner fold 1 the development split."""
+    if inner is None:
+        return "locked" if outer == 0 else f"outer{outer}"
+    if outer == 0 and inner == 1:
+        return "dev"
+    return f"outer{outer}_inner{inner}"
+
+
+def stage_folds(stage: str) -> tuple[tuple[int, ...], int]:
+    """(training folds, test fold) for a named stage, including nested-CV stages."""
+    if stage in STAGES:
+        return STAGES[stage]
+    if stage.startswith("outer"):
+        parts = stage[5:].split("_inner")
+        outer = int(parts[0])
+        if len(parts) == 1:
+            return tuple(f for f in ALL_FOLDS if f != outer), outer
+        inner = int(parts[1])
+        if inner == outer:
+            raise ValueError(stage)
+        return tuple(f for f in ALL_FOLDS if f not in (outer, inner)), inner
+    raise KeyError(stage)
+
+
 def stable_seed(base: int, *parts) -> int:
     value = "|".join(map(str, (base,) + parts)).encode()
     return int.from_bytes(hashlib.sha256(value).digest()[:4], "little") % (2**31 - 1)
@@ -76,7 +104,7 @@ def load_split(task_key: str, stage: str, manifest: dict | None = None, root: Pa
     if digest != task["partition_sha256"]:
         raise ValueError(f"Partition changed for {task_key}: {digest}")
     groups = feature_groups(frame, features)
-    train_folds, test_fold = STAGES[stage]
+    train_folds, test_fold = stage_folds(stage)
     train_ids = np.flatnonzero(np.isin(folds, train_folds)); test_ids = np.flatnonzero(folds == test_fold)
     train, test = preprocess(frame.iloc[train_ids], frame.iloc[test_ids], features, target)
     return Split(task_key, stage, features, task["categorical"], task["anchors"], target, train, test,

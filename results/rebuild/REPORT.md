@@ -213,3 +213,46 @@ Minority class, 30 epochs, locked (`selection_overlap.csv`):
   requested 30/100/300 were.
 - The locked fold had been used by the original study, so this is not a fresh
   external test.
+
+## 12. Balanced augmentation with a tuned cut-off (2026-11-24, secondary)
+
+Protocol: `experiments/protocol/AUGMENTATION_ADDENDUM.md`. Real training rows
+plus d = n0 − n1 synthetic minority rows; every condition uses the real-row OOF
+cut-off. Locked macro-F1, real-only / SepAware-aug / Standard-aug: COVID-19
+.442 / .486 / .484, kidney .546 / .538 / .534, obesity .561 / .557 / .541,
+smoking .582 / .574 / .561. SepAware augmentation is statistically tied with
+real-only on every task; random oversampling and class weighting are also tied.
+SepAware beats Standard augmentation on obesity (+.017 macro-F1, 9/9, Holm .016).
+Files: `results/rebuild/{dev,locked}/augmentation_{summary,tests}.csv`.
+
+## 13. Nested five-fold cross-validation (2026-11-25)
+
+Protocol: `experiments/protocol/NESTED_CV_PROTOCOL.md` (written before the run).
+Every patient is tested once; for each outer fold the SepAware configuration is
+chosen from six candidates by a written rule on inner folds only. 300 units,
+none failed. Outer fold 0 reproduces §3 exactly.
+
+**Selection.** The rule kept the frozen method in folds 1, 2 and 4, chose
+"no repair" in fold 0 and "separability only" in fold 3. Selected and frozen
+SepAware do not differ materially (largest gap .008). The frozen method stands.
+
+**Pooled outer results, frozen SepAware vs Standard** (9 seed × classifier pairs;
+record-level swap test, Holm across tasks; 95% CI from feature-group bootstrap):
+
+| Task | n (positives) | Minority-F1 Std → SepAware | Difference [95% CI] | Wins | Holm p | Macro-F1 Std → SepAware | Holm p (Wilcoxon) |
+|---|---|---|---|---|---|---|---|
+| Obesity | 5000 (851) | .224 → .356 | +.132 [.115, .149] | 9/9 | .0004 | .482 → .556 | .016 |
+| Smoking | 5000 (616) | .185 → .327 | +.143 [.124, .161] | 9/9 | .0004 | .488 → .570 | .016 |
+| Kidney | 5000 (267) | .055 → .127 | +.071 [.049, .118] | 9/9 | .0004 | .491 → .494 | .91 |
+| COVID-19 | 334 (83) | .324 → .396 | +.072 [.009, .132] | 9/9 | .018 | .455 → .555 | .016 |
+
+**Per outer fold** (minority-F1 difference): obesity .125/.128/.126/.162/.135,
+smoking .122/.154/.121/.163/.168, kidney .087/.128/.035/.182/.118 (fold 3 has 34
+patients), COVID-19 .053/−.038/.172/.028/.123. The untouched locked fold (first
+value) is in line with the other folds.
+
+**Caveats.** Folds 1–4 were used during the October development of the method,
+so only fold 0 is untouched; the agreement of fold 0 with the pooled estimate
+is the evidence that this did not inflate the result. Kidney macro-F1 is
+unchanged. Files: `results/rebuild/nested/` (selection_rule, nested_summary,
+nested_comparisons, locked_fold_comparisons, nested_decision.json).

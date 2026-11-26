@@ -1,0 +1,20 @@
+{
+  "task": "vigitel_smoking",
+  "stage": "outer2_inner4",
+  "seed_index": 1,
+  "classifier_seed": 846871996,
+  "geometry_seed": 1384020302,
+  "selection_seed": 1808957147,
+  "train_n": 3000,
+  "test_n": 1000,
+  "train_positives": 370,
+  "epochs": 30,
+  "generator_seed": 390619104,
+  "fit_seconds": 111.72800278663635,
+  "sample_seconds": 105.93938612937927,
+  "pool_n0": 13150,
+  "pool_n1": 11300,
+  "quota_n0": 2630,
+  "quota_n1": 370,
+  "sizing": "legacy"
+}

@@ -226,6 +226,8 @@ VARIANTS = {
     "anchor_only": (("A",), "top", False),
 }
 WEIGHTS = {"R": 1.0, "S": 1.0, "A": 0.5}
+# Minority-only curation: the base variant on the minority class, Standard rows for the majority.
+MINORITY_ONLY = {"sepaware_minority": "sepaware", "separability_minority": "separability_only"}
 
 
 def class_objectives(geometry: Geometry, anchor01: np.ndarray, ids: np.ndarray) -> dict[str, np.ndarray]:
@@ -244,11 +246,14 @@ def select(variant: str, pool: pd.DataFrame, labels: np.ndarray, quotas: dict[in
         if len(ids) < quota:
             raise RuntimeError(f"Candidate shortfall for class {label}: {len(ids)} < {quota}")
         standard = ids[:quota]
-        if variant == "standard":
+        effective = variant
+        if variant in MINORITY_ONLY:
+            effective = MINORITY_ONLY[variant] if label == 1 else "standard"
+        if effective == "standard":
             div = diversity(pool, standard, scale, features, seed + label)
             out[label] = ClassSelection(standard, standard, 0.0, div, div, standard)
             continue
-        names, ordering, use_repair = VARIANTS[variant]
+        names, ordering, use_repair = VARIANTS[effective]
         obj = class_objectives(geometry, anchor01, ids)
         values = [obj[n] for n in names]
         if ordering == "pareto":

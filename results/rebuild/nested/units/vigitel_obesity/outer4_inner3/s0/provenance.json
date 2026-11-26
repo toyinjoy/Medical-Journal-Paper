@@ -1,0 +1,20 @@
+{
+  "task": "vigitel_obesity",
+  "stage": "outer4_inner3",
+  "seed_index": 0,
+  "classifier_seed": 452877030,
+  "geometry_seed": 1406924754,
+  "selection_seed": 222001342,
+  "train_n": 3009,
+  "test_n": 998,
+  "train_positives": 498,
+  "epochs": 30,
+  "generator_seed": 303605142,
+  "fit_seconds": 924.7287921905518,
+  "sample_seconds": 34.03921031951904,
+  "pool_n0": 12555,
+  "pool_n1": 10065,
+  "quota_n0": 2511,
+  "quota_n1": 498,
+  "sizing": "legacy"
+}

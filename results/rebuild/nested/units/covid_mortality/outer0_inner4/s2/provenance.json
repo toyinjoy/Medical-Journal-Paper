@@ -1,0 +1,20 @@
+{
+  "task": "covid_mortality",
+  "stage": "outer0_inner4",
+  "seed_index": 2,
+  "classifier_seed": 1701921526,
+  "geometry_seed": 1131966785,
+  "selection_seed": 1026251437,
+  "train_n": 201,
+  "test_n": 66,
+  "train_positives": 49,
+  "epochs": 30,
+  "generator_seed": 1958203318,
+  "fit_seconds": 2.26949405670166,
+  "sample_seconds": 0.7909040451049805,
+  "pool_n0": 760,
+  "pool_n1": 515,
+  "quota_n0": 152,
+  "quota_n1": 49,
+  "sizing": "legacy"
+}

@@ -1,0 +1,20 @@
+{
+  "task": "kidney_mortality",
+  "stage": "outer0_inner4",
+  "seed_index": 1,
+  "classifier_seed": 890663501,
+  "geometry_seed": 631580715,
+  "selection_seed": 1658661804,
+  "train_n": 2950,
+  "test_n": 1233,
+  "train_positives": 140,
+  "epochs": 30,
+  "generator_seed": 697654415,
+  "fit_seconds": 87.94862508773804,
+  "sample_seconds": 12.00615382194519,
+  "pool_n0": 14050,
+  "pool_n1": 13350,
+  "quota_n0": 2810,
+  "quota_n1": 140,
+  "sizing": "legacy"
+}

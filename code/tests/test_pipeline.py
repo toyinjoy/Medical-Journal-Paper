@@ -102,3 +102,29 @@ def test_holm_and_jaccard_expectation():
     j = jaccard_overlap(np.arange(10), np.arange(5, 15), pool_size=50)
     assert j["shared"] == 5 and np.isclose(j["expected_shared"], 2.0)
     assert np.isclose(j["expected_jaccard"], 2 / 18)
+
+
+def test_nested_stage_folds():
+    from sepaware.study import ALL_FOLDS, nested_stage, stage_folds
+    assert stage_folds(nested_stage(0)) == ((1, 2, 3, 4), 0)
+    assert stage_folds(nested_stage(0, 1)) == ((2, 3, 4), 1)
+    assert stage_folds(nested_stage(3, 1)) == ((0, 2, 4), 1)
+    for k in ALL_FOLDS:
+        tested = {stage_folds(nested_stage(k, j))[1] for j in ALL_FOLDS if j != k}
+        assert tested == set(ALL_FOLDS) - {k}
+
+
+def test_minority_only_keeps_standard_majority():
+    import numpy as np
+    import pandas as pd
+    from sepaware.selection import Geometry, select
+    rng = np.random.default_rng(0)
+    pool = pd.DataFrame({"a": rng.normal(size=60), "b": rng.normal(size=60), "y": [0] * 40 + [1] * 20})
+    labels = pool["y"].to_numpy()
+    geo = Geometry(rng.random(60), rng.random(60), rng.random(60), {})
+    a01 = rng.random(60); scale = np.ones(2)
+    std = select("standard", pool, labels, {0: 8, 1: 4}, geo, a01, scale, ["a", "b"], 1)
+    mino = select("separability_minority", pool, labels, {0: 8, 1: 4}, geo, a01, scale, ["a", "b"], 1)
+    full = select("separability_only", pool, labels, {0: 8, 1: 4}, geo, a01, scale, ["a", "b"], 1)
+    assert np.array_equal(mino[0].chosen, std[0].chosen)
+    assert np.array_equal(mino[1].chosen, full[1].chosen)
