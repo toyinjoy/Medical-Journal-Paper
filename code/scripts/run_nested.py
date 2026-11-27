@@ -126,7 +126,7 @@ def main() -> None:
     stages = args.stages or all_stages()
     weight = {"kidney_mortality": 4, "vigitel_smoking": 4, "vigitel_obesity": 4, "covid_mortality": 1}
     jobs = sorted(((t, st, s) for t in args.tasks for st in stages for s in range(study["generator_seeds"])),
-                  key=lambda j: -weight[j[0]])
+                  key=lambda j: -weight.get(j[0], 4))
     log = OUT / "run_log.jsonl"; log.parent.mkdir(parents=True, exist_ok=True)
     failures = 0
     executor = ProcessPoolExecutor(max_workers=args.workers)

@@ -138,3 +138,47 @@ tasks:
     applicable: [augmentation, tstr, fidelity, coverage_diversity, exact_match, membership_proxy, calibration]
     non_applicable:
       anchor_factorial: no clinical anchors; profile compatibility uses the full user-prespecified predictor list (anchor registry, 2026-10-09)
+
+  # External replication (experiments/protocol/BRFSS_REPLICATION_PROTOCOL.md)
+  brfss_obesity:
+    display_name: BRFSS obesity
+    source_name: BRFSS 2023 public file (CDC)
+    path: BRFSS_2023/brfss2023_obesity.parquet
+    sha1: 88c7dee6c6c885209276ef71ed8b57d1843ca527
+    loader: parquet
+    outcome: obese
+    positive_definition: BMI >= 30 kg/m2 (_BMI5CAT = 4)
+    inclusion: respondents with observed outcome; reproducible stratified analytic sample
+    exclusion: survey weights and design variables
+    sample_n: 5000
+    expected_positive: 1654
+    expected_negative: 3346
+    features: [age, female, current_smoker, former_smoker, no_leisure_activity, meets_aerobic_guideline, meets_strength_guideline, diabetes, hypertension, high_cholesterol, education]
+    categorical: [female, current_smoker, former_smoker, no_leisure_activity, meets_aerobic_guideline, meets_strength_guideline, diabetes, hypertension, high_cholesterol]
+    numerical: [age, education]
+    missing_values: training_fold_median
+    group_column: null
+    partition_index: 4
+    partition_sha256: 1de6a7bbe5596f697f08cef6dc58802a2188c5bcfbf7955cbdb5f0eec37d5dc7
+    anchors: [age, female, current_smoker, former_smoker, no_leisure_activity, meets_aerobic_guideline, meets_strength_guideline, diabetes, hypertension, high_cholesterol, education]
+  brfss_smoking:
+    display_name: BRFSS current smoking
+    source_name: BRFSS 2023 public file (CDC)
+    path: BRFSS_2023/brfss2023_smoking.parquet
+    sha1: 68c2facf7b02935d2c9ed02ad880adf326ed9afe
+    loader: parquet
+    outcome: current_smoker
+    positive_definition: current smoker (_RFSMOK3 = 2)
+    inclusion: respondents with observed outcome; reproducible stratified analytic sample
+    exclusion: survey weights and design variables
+    sample_n: 5000
+    expected_positive: 550
+    expected_negative: 4450
+    features: [age, female, marital, education, income, home_tenure, employment, adults_in_household, binge_drinking, heavy_drinking, no_leisure_activity, meets_aerobic_guideline, diabetes, hypertension, fair_poor_health, health_insurance]
+    categorical: [female, marital, home_tenure, employment, binge_drinking, heavy_drinking, no_leisure_activity, meets_aerobic_guideline, diabetes, hypertension, fair_poor_health, health_insurance]
+    numerical: [age, education, income, adults_in_household]
+    missing_values: training_fold_median
+    group_column: null
+    partition_index: 5
+    partition_sha256: 9f555324e6eb7ca4fb76631464c519635475b581947630098280461858b5b3d2
+    anchors: [age, female, marital, education, income, home_tenure, employment, adults_in_household, binge_drinking, heavy_drinking, no_leisure_activity, meets_aerobic_guideline, diabetes, hypertension, fair_poor_health, health_insurance]
