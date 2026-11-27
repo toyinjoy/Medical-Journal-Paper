@@ -1,0 +1,79 @@
+\section{Results}
+\label{sec:results}
+
+The results are organized by research question. Sections~\ref{sec:res-locked}--\ref{sec:res-tabpfn} answer RQ1 with the locked evaluation, nested cross-validation and an alternative learner; Sections~\ref{sec:res-drivers} and~\ref{sec:res-costs} answer RQ2; and Section~\ref{sec:res-conditions} answers RQ3. All 36 locked fitted-model comparisons, all 300 nested-CV generator fits and all secondary units completed, and every regenerated synthetic training set reproduced the saved predictions of the run it was taken from.
+
+\subsection{RQ1: Prespecified Locked Evaluation}
+\label{sec:res-locked}
+
+Table~\ref{tab:locked} gives the primary results. \sepa{} improved minority-class F1 over Standard CTGAN in all four tasks. The improvement was 0.125 for Vigitel obesity (0.204 to 0.329; 95\% CI 0.087--0.163) and 0.122 for Vigitel smoking (0.156 to 0.278; 0.079--0.164), with all nine paired models favoring \sepa{} and Holm-adjusted $p<0.001$ in both tasks. Macro-F1 increased by 0.045 and 0.060, and AUPRC by 0.075 and 0.113. The prespecified success rule was therefore met. Kidney mortality improved by 0.087 (0.058 to 0.145; 0.036--0.139; 8 of 9 pairs; $p=0.010$), with a macro-F1 gain of 0.044. The COVID-19 difference was 0.053 ($-$0.093 to 0.191; 7 of 9 pairs; $p=0.449$). Its interval was wide because the locked COVID-19 partition contained 13 positive records, so that one additional true positive changes F1 by about 0.05; the macro-F1 difference for COVID-19 was 0.159 (0.055--0.258). Swapping whole feature-profile groups instead of records gave nearly identical $p$ values (unadjusted 0.0001, 0.0001, 0.003 and 0.455).
+
+\input{tables/locked_primary}
+
+\subsection{RQ1: Nested Cross-Validation}
+\label{sec:res-nested}
+
+Table~\ref{tab:nested} reports the nested evaluation, in which all 5,000 records of the three larger tasks and all 334 COVID-19 records were tested once. The inner-loop rule retained the frozen configuration for outer folds 1, 2 and 4, chose the variant without diversity repair for fold~0 and separability alone for fold~3. The six candidates' inner scores were close for the four multi-objective and separability variants (mean improvement over Standard 0.080--0.113 across folds) and lower for the two variants that curated only the minority class (0.046--0.092), indicating that curating both classes contributes to the effect.
+
+The selected configuration improved minority-class F1 over Standard CTGAN in every task: by 0.136 for obesity, 0.143 for smoking, 0.076 for kidney mortality and 0.064 for COVID-19 (95\% CI 0.004--0.125; Holm-adjusted $p=0.034$), with all nine paired models favoring curation in each task. The frozen configuration gave the same picture (0.132, 0.143, 0.071 and 0.072; COVID-19 $p=0.018$), and the selected and frozen configurations did not differ materially (largest absolute difference 0.008). Macro-F1 improved for obesity, smoking and COVID-19 (Holm-adjusted $p=0.016$ each, the smallest value attainable with nine pairs) but not for kidney mortality (0.491 to 0.494). AUPRC increased in all four tasks; for kidney mortality, Standard CTGAN ranked at the level of chance (AUPRC 0.051 against a prevalence of 0.053), and \sepa{} raised it to 0.076.
+
+\input{tables/nested}
+
+Figure~\ref{fig:effects} shows the effect in each outer fold. The minority-class F1 difference was positive in 19 of the 20 task--fold combinations; the exception was COVID-19 fold~1 ($-$0.038). The untouched locked fold gave effects in line with those of the folds that had been used during method development (obesity 0.125 against 0.126--0.162 in folds 1--4; smoking 0.122 against 0.121--0.168; kidney 0.087 against 0.035--0.182; COVID-19 0.053 against $-$0.038 to 0.172), so reuse of folds 1--4 did not inflate the pooled estimate.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig2_effects.pdf}
+\caption{Difference in minority-class F1 between \sepa{} and Standard CTGAN from the same candidate pool. Squares: prespecified locked fold with 95\% CI. Circles: nested cross-validation pooled over all records with 95\% CI; small dots: individual outer folds (fold~0 is the locked fold). BRFSS: external replication with the frozen configuration, all respondents tested once. Diamonds: TabPFN as the downstream learner, nested cross-validation. Positive values favor \sepa{}.}
+\label{fig:effects}
+\end{figure}
+
+\subsection{RQ1: External Replication on BRFSS}
+\label{sec:res-brfss}
+
+The frozen method replicated on both BRFSS tasks (Table~\ref{tab:brfss}). Minority-class F1 improved by 0.067 for obesity (0.447 to 0.514; 95\% CI 0.054--0.080) and by 0.153 for current smoking (0.162 to 0.314; 0.133--0.172), with all nine paired models favoring \sepa{} and Holm-adjusted $p<0.001$ in both tasks, so the prespecified criterion was met for both. The difference was positive in all ten task--fold combinations (obesity 0.038--0.105; smoking 0.117--0.172; Figure~\ref{fig:effects}). Macro-F1 increased from 0.436 to 0.587 and from 0.509 to 0.572 (Holm-adjusted Wilcoxon $p=0.008$ for both), and AUPRC from 0.330 to 0.469 and from 0.124 to 0.250. As in the development tasks, randomly selected CTGAN records ranked respondents at chance for obesity (AUPRC 0.330 against a prevalence of 0.331), whereas \sepa{} recovered 93\% and 80\% of the train-on-real AUPRC gap for obesity and smoking (minority-class F1: 91\% and 82\%).
+
+\input{tables/brfss}
+
+\subsection{RQ1: Robustness to the Downstream Learner}
+\label{sec:res-tabpfn}
+
+\input{sections/results_tabpfn}
+
+\subsection{RQ2: What Drives the Effect}
+\label{sec:res-drivers}
+
+\input{sections/results_drivers}
+
+\subsection{RQ2: Coverage, Diversity, and Calibration}
+\label{sec:res-costs}
+
+\input{sections/results_costs}
+
+\subsection{RQ3: Conditions Under Which Curation Adds Value}
+\label{sec:res-conditions}
+
+Table~\ref{tab:gap} places the locked results on the scale defined by chance and by training on real data. At 30 epochs, randomly selected CTGAN records carried little transferable signal: Standard CTGAN's AUPRC equalled the prevalence for obesity (0.163 against 0.162) and kidney mortality (0.072 against 0.069), its balanced accuracy was below 0.5 for both (0.489), and its minority-class F1 was below that of predicting every record positive in all four tasks. Curation of the same pools recovered most of the real-data performance. Measured from chance, \sepa{} recovered 98\% and 90\% of the train-on-real minority-class F1 for obesity and smoking (Standard: 24\% and 27\%) and 62\% for kidney mortality (Standard: $-$9\%), and 89\%, 83\% and 71\% of the train-on-real AUPRC (Standard: 1\%, 9\% and 6\%). For COVID-19, the model trained on 267 real records did not exceed the all-positive F1, and gap recovery could not be interpreted.
+
+\input{tables/references_gap}
+
+Because the locked partition is a single fold, and for COVID-19 too small for a reliable comparison, we repeated the comparison with real-data training over all records, training the same classifiers on the real training rows of each outer fold (Table~\ref{tab:real}). Training on real records remained better than curated synthetic training for obesity (minority-class F1 0.375 against 0.356; difference $-$0.019, 95\% CI $-$0.029 to $-$0.008), smoking (0.344 against 0.327; $-$0.017, $-$0.029 to $-$0.004) and kidney mortality (0.178 against 0.126; $-$0.052, $-$0.075 to $-$0.006), with Holm-adjusted $p\le0.014$. Curated synthetic training thus reached 95\%, 95\% and 71\% of the real-data minority-class F1, against 59\%, 54\% and 31\% for Standard CTGAN. For COVID-19, the smallest task, with about 267 real training records per fold, curated synthetic training matched real-data training on minority-class F1 (0.396 against 0.382; 0.013, $-$0.029 to 0.058; $p=0.545$) and exceeded it on macro-F1 (0.555 against 0.518; 0.037, 0.004 to 0.070; $p=0.027$). Both minority-class F1 values were close to that of predicting every record positive (0.398), so the macro-F1 advantage came mainly from better classification of survivors.
+
+\input{tables/real_vs_sepa}
+
+The threshold rule determined the direction of this comparison (Table~\ref{tab:app-cutoff}). At a fixed threshold of 0.5, models trained on real records predicted almost no positives (minority-class F1 0.014 for obesity, 0.064 for smoking and 0.000 for kidney mortality), because few real records reach a predicted risk of 0.5 when the outcome is uncommon. Models trained on curated records assigned higher probabilities, in line with the overestimated risks reported in Section~\ref{sec:res-costs}, and still detected positives at 0.5 (0.314, 0.297 and 0.005). A fixed threshold would therefore have shown curated synthetic training outperforming real-data training on obesity, smoking and COVID-19 for reasons unrelated to the information in the training set. With each model's threshold learned from its own training data, as in all other analyses, that apparent advantage disappeared except for COVID-19. Under both threshold rules, \sepa{} improved on Standard CTGAN in minority-class F1 in every task (Holm-adjusted $p\le0.018$; Table~\ref{tab:app-cutoff}).
+
+Figure~\ref{fig:budget} shows how the curation advantage depended on generator training. Standard CTGAN improved with longer training, whereas \sepa{} changed little. For obesity, the advantage fell from 0.125 at 30 epochs to 0.072 at 100 epochs and vanished at 300 epochs ($-$0.007; 4 of 9 pairs). For smoking it persisted at 300 epochs at a smaller size (0.053; 9 of 9 pairs). For kidney mortality it fell to 0.028 at 100 and 0.006 at 300 epochs. COVID-19 differences were positive at every budget (0.053, 0.138 and 0.057). Curation at 30 epochs matched or exceeded Standard CTGAN at 300 epochs in every task (obesity 0.329 against 0.301; smoking 0.278 against 0.241; kidney 0.145 against 0.133; COVID-19 0.365 against 0.300) at about one-fifth of the generator compute: for obesity, fitting CTGAN for 30 epochs, sampling the pool and scoring candidates took 31, 13 and 3 seconds, against 238 seconds to fit CTGAN for 300 epochs; the corresponding times were 27, 18 and 4 against 301 seconds for smoking and 26, 7 and 3 against 236 seconds for kidney mortality.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{fig3_budget.pdf}
+\caption{Minority-class F1 on the locked fold as a function of CTGAN training epochs (mean of nine models). Dashed line: same classifiers and threshold rule trained on the real training partition. Dotted line: predicting every record positive. Only the 30-epoch comparison is confirmatory.}
+\label{fig:budget}
+\end{figure}
+
+Synthetic records did not improve on real data when real data were available (Table~\ref{tab:augmentation}). With the threshold learned on real records, real-only training, class weighting and random oversampling performed similarly. Adding synthetic positive records did not significantly increase macro-F1 or minority-class F1 relative to real-only training in any task; the only numerical macro-F1 gains occurred for COVID-19 (0.486 with curated and 0.484 with random synthetic positives, against 0.442; Holm-adjusted $p\ge0.10$). Among the augmentation conditions, curated synthetic positives were better than random ones for obesity (macro-F1 difference 0.017, 9 of 9 pairs, Holm-adjusted $p=0.016$; minority-class F1 0.025, $p=0.031$), and the direction favored curation in the other tasks without reaching significance. For obesity, augmentation reduced minority-class F1 relative to real-only training with both random (0.270 against 0.332; $p=0.016$) and curated synthetic positives (0.295; $p=0.031$).
+
+\input{tables/augmentation}
+
+\input{sections/results_difficulty}

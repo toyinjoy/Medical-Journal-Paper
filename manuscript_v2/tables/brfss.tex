@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{External replication on BRFSS 2023: the frozen configuration applied unchanged to data not used at any earlier stage of the study. Every respondent is tested once (five folds; 5,000 respondents per task, with 1,654 obese and 550 current smokers); values are means of nine paired models. Minority-class F1 differences with feature-group bootstrap 95\% CIs and Holm-adjusted record-level prediction-swap $p$ values (two tasks); macro-F1 and AUPRC are given as Standard CTGAN $\rightarrow$ \sepa{}. TRTR: same classifiers and threshold rule trained on the real training folds.}
+\label{tab:brfss}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Minority-class F1} & & & \\
+\cmidrule(lr){2-4}
+Task & Std $\rightarrow$ \sepa{} & Difference (95\% CI) & Holm $p$ & Macro-F1 & AUPRC & TRTR F1\\
+\midrule
+Obesity & 0.447 $\rightarrow$ 0.514 & 0.067 (0.054, 0.080) & $<$0.001 & 0.436 $\rightarrow$ 0.587 & 0.330 $\rightarrow$ 0.469 & 0.531\\
+Smoking & 0.162 $\rightarrow$ 0.314 & 0.153 (0.133, 0.172) & $<$0.001 & 0.509 $\rightarrow$ 0.572 & 0.124 $\rightarrow$ 0.250 & 0.361\\
+\bottomrule
+\end{tabular}
+\end{table}

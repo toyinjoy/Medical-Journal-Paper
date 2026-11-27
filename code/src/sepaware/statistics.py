@@ -43,8 +43,9 @@ def _pair_differences(weights, y, standard, sepaware, metric):
 
 
 def prediction_swap_test(y, standard: list, sepaware: list, *, permutations: int = 10000, seed: int = 0,
-                         groups: np.ndarray | None = None, chunk: int = 1000) -> tuple[float, float]:
-    """Two-sided paired prediction-swap permutation test of the mean minority-F1 difference.
+                         groups: np.ndarray | None = None, chunk: int = 1000,
+                         metric: str = "minority") -> tuple[float, float]:
+    """Two-sided paired prediction-swap permutation test of the mean minority-F1 (or macro-F1) difference.
 
     Under H0 the two methods are exchangeable per test record, so each record's
     (Standard, SepAware) predictions are swapped with probability 1/2, jointly
@@ -52,7 +53,7 @@ def prediction_swap_test(y, standard: list, sepaware: list, *, permutations: int
     Returns (observed mean difference, p-value with the +1 correction).
     """
     y = np.asarray(y, float); n = len(y)
-    observed = mean_pair_difference(y, standard, sepaware)
+    observed = mean_pair_difference(y, standard, sepaware, metric)
     rng = np.random.default_rng(seed)
     if groups is None:
         unit = np.arange(n); n_units = n
@@ -73,7 +74,11 @@ def prediction_swap_test(y, standard: list, sepaware: list, *, permutations: int
             su = swap @ (d * y); sv = swap @ (d * (1 - y))
             tpa_s, fpa_s = tpa + su, fpa + sv          # Standard gets SepAware's prediction where swapped
             tpb_s, fpb_s = tpb - su, fpb - sv
-            stats += _f1(tpb_s, fpb_s, positives - tpb_s) - _f1(tpa_s, fpa_s, positives - tpa_s)
+            fb = _f1(tpb_s, fpb_s, positives - tpb_s); fa = _f1(tpa_s, fpa_s, positives - tpa_s)
+            if metric != "minority":  # negative class: tp = negatives - fp, fp = positives - tp, fn = fp
+                fb = (fb + _f1(n - positives - fpb_s, positives - tpb_s, fpb_s)) / 2
+                fa = (fa + _f1(n - positives - fpa_s, positives - tpa_s, fpa_s)) / 2
+            stats += fb - fa
         stats /= len(deltas)
         exceed += int(np.sum(np.abs(stats) >= abs(observed) - 1e-12))
         done += size

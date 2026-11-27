@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Locked minority-class F1 differences in the earlier implementation of the frozen configuration and in the present reimplementation: difference (95\% CI), paired wins, Holm-adjusted $p$. The two runs used different generator seeds; the earlier run also sized the minority candidate pool as five times the larger of $q_1$ and $q_0-q_1$, which with the present seeds changes the Vigitel effects by less than 0.01.}
+\label{tab:app-earlier}
+\small
+\begin{tabularx}{\textwidth}{lXX}
+\toprule
+Task & Earlier implementation & Present analysis\\
+\midrule
+Vigitel obesity & 0.112 (0.074, 0.150), 9/9, $<$0.001 & 0.125 (0.087, 0.163), 9/9, $<$0.001\\
+Vigitel smoking & 0.143 (0.096, 0.190), 9/9, $<$0.001 & 0.122 (0.079, 0.164), 9/9, $<$0.001\\
+Kidney mortality & 0.056 (0.013, 0.107), 8/9, 0.057 & 0.087 (0.036, 0.139), 8/9, 0.010\\
+COVID-19 mortality & 0.006 ($-$0.121, 0.131), 5/9, 0.925 & 0.053 ($-$0.093, 0.191), 7/9, 0.449\\
+\bottomrule
+\end{tabularx}
+\end{table}

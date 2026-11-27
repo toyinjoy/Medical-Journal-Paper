@@ -1,0 +1,2 @@
+task,n_train,n_train_positive,prevalence,n_features,events_per_feature,positive_knn_overlap
+vigitel_obesity,4002,689,0.1721639180409795,15,45.93333333333333,0.8548621190130624

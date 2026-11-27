@@ -1,0 +1,11 @@
+task,stage,difference_minority_f1
+brfss_obesity,locked,0.055013495775397894
+brfss_obesity,outer1,0.06707378318382659
+brfss_obesity,outer2,0.1047856577354865
+brfss_obesity,outer3,0.03810932008400029
+brfss_obesity,outer4,0.06508612643991898
+brfss_smoking,locked,0.17175783057369792
+brfss_smoking,outer1,0.16437192083823934
+brfss_smoking,outer2,0.15499846011778556
+brfss_smoking,outer3,0.11667857030807717
+brfss_smoking,outer4,0.16470985801235952

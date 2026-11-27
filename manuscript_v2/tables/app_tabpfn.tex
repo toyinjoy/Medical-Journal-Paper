@@ -1,0 +1,21 @@
+\begin{table}[htbp]
+\centering
+\caption{Nested cross-validation with TabPFN as the downstream learner, alone (three seed pairs) and pooled with the three original classifiers (twelve seed--learner pairs). $p_{\mathrm{swap}}$: Holm-adjusted record-level prediction-swap test; $p_{\mathrm{W}}$: Holm-adjusted exact Wilcoxon test over twelve pairs; with three pairs the smallest attainable two-sided value is 0.25, so it is not reported (--). Macro-F1: Standard $\rightarrow$ \sepa{}.}
+\label{tab:app-tabpfn}
+\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{llrrlrrrl}
+\toprule
+Learners & Task & Std & \sepa{} & Difference (95\% CI) & Wins & $p_{\mathrm{swap}}$ & $p_{\mathrm{W}}$ & Macro-F1\\
+\midrule
+TabPFN & Obesity & 0.164 & 0.362 & 0.199 (0.176, 0.220) & 3/3 & $<$0.001 & -- & 0.489 $\rightarrow$ 0.559\\
+ & Smoking & 0.136 & 0.333 & 0.197 (0.172, 0.221) & 3/3 & $<$0.001 & -- & 0.516 $\rightarrow$ 0.568\\
+ & Kidney & 0.024 & 0.142 & 0.118 (0.093, 0.143) & 3/3 & $<$0.001 & -- & 0.473 $\rightarrow$ 0.528\\
+ & COVID-19 & 0.296 & 0.392 & 0.096 (0.023, 0.167) & 3/3 & 0.008 & -- & 0.462 $\rightarrow$ 0.552\\
+All four learners & Obesity & 0.209 & 0.357 & 0.149 (0.131, 0.166) & 12/12 & $<$0.001 & 0.002 & 0.484 $\rightarrow$ 0.557\\
+ & Smoking & 0.173 & 0.329 & 0.156 (0.137, 0.174) & 12/12 & $<$0.001 & 0.002 & 0.495 $\rightarrow$ 0.569\\
+ & Kidney & 0.048 & 0.130 & 0.083 (0.062, 0.122) & 12/12 & $<$0.001 & 0.002 & 0.486 $\rightarrow$ 0.503\\
+ & COVID-19 & 0.317 & 0.395 & 0.078 (0.018, 0.136) & 12/12 & 0.008 & 0.002 & 0.456 $\rightarrow$ 0.555\\
+\bottomrule
+\end{tabular}
+\end{table}

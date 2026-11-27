@@ -1,0 +1,69 @@
+To: Marcos; Jussara
+Cc: Alex
+Subject: SepAware: results with the fair cut-off, statistical tests and decisions needed
+Attachment: cutoff_results.pdf
+
+Dear Professor Marcos and Professor Jussara,
+
+Following my WhatsApp message, here is a fuller summary of the new results, with Alex in copy. Alex has already read them and sent comments, which I include at the end at his request.
+
+1. The issue
+In the earlier experiments, every model classified patients at a fixed cut-off of 0.5. This is unfair to the model trained on real data: the outcomes are rare, so it seldom predicts a risk above 0.5, predicts almost no positive cases and looks much worse than it is. The models trained on SepAware data assign higher probabilities, so 0.5 happened to suit them.
+
+2. Two scenarios, as Alex suggested
+I now report both scenarios for every model, including the model trained on real data:
+- Scenario 1 (page 1 of the PDF): fixed cut-off of 0.5 for all models.
+- Scenario 2 (page 2): each model sets its own cut-off from its training data only (same rule for every model; test data never used).
+Every patient is tested once (five-fold cross-validation), and each value is the mean of 9 models (3 generator seeds x 3 classifiers).
+
+3. Statistical test (page 3)
+For each dataset, the two methods being compared are tested on the same patients, giving 9 paired models. I use a two-sided paired permutation test: each patient's predictions from the two models are randomly swapped, 10,000 times, and the mean difference in macro-F1 or minority F1 is recomputed. P-values are Holm-adjusted across the four datasets, and 95% confidence intervals come from a bootstrap over patients. Page 3 gives every comparison (SepAware vs pure CTGAN, SepAware vs real data, real data vs pure CTGAN) under both scenarios.
+
+4. Main results
+- SepAware is significantly better than pure CTGAN on all four datasets under both scenarios (minority F1).
+- With the fixed 0.5 cut-off, SepAware appears better than real data almost everywhere, but this comes from the cut-off.
+- With the fair cut-off, real data is significantly better than SepAware on obesity, smoking and kidney. SepAware reaches 95%, 95% and 71% of the real-data minority F1 there, against 59%, 54% and 31% for pure CTGAN.
+- On COVID-19, the smallest dataset (334 patients), SepAware matches real data on minority F1 (0.396 vs 0.382, p = 0.56) and is better on macro-F1 (0.555 vs 0.518, p = 0.027).
+
+5. Additional checks
+- TabPFN as a fourth classifier: SepAware beats pure CTGAN on all four datasets, by 0.10 to 0.20 in minority F1.
+- External replication on BRFSS 2023 (an independent US health survey), with the protocol fixed before running: SepAware beats pure CTGAN on both obesity and current smoking.
+
+6. Proposed line of the story
+SepAware is for settings where real data cannot be used directly or are scarce, such as records that cannot leave the hospital or very small datasets like COVID-19. There it consistently outperforms pure CTGAN and recovers most of the real-data performance from synthetic data alone. It does not replace real data when plenty of real data are available.
+
+7. Decisions I need from you
+a) Do you agree with this new line of the story?
+b) Target journal. My first suggestion is JMIR Medical Informatics, which recommends at most 10,000 words. The revised draft has about 10,300 words of main text, so I would move some tables to multimedia appendices. Alternatives: Journal of Biomedical Informatics or Artificial Intelligence in Medicine.
+c) As Alex asked, I will start resolving his review comments in Overleaf only after we agree on the new scenario. His notes will be kept in the source and marked as LaTeX comments (%) once resolved, not deleted.
+
+8. Alex's comments (sent to me on WhatsApp, forwarded at his request)
+
+"Hi Joy, good morning.
+
+First, please, I would like to request that you don't delete/remove my review notes in the overleaf. You should just put them in latex comment using "%" when them were solved.
+
+Another point, you should to start to solve the review comments after that we decide about the new scenario that you bring to us.
+
+About the cut-off of 0.5, I want to know: Do you mean threshold decison? If so, I agree that can it make seen unfair to use a threshold decison at 0.5 for comparison the classfication models in real and synthetic data. However, I think that is better and indeed fair if we have two scenarios to compare experiments:
+1. Standard Threeshold decison of 0.5 for real and synthetic datasets.
+2. Adjusted threshold where each model sets its own cut-off including the real dataset and synthetic dataset.
+
+I particularly always advocate an adjusted threshold decision in classification problems, but to be transprent we need to report the two scenarios.
+
+These two scenarios make the experimental design more fair.
+
+Finally, for these two results of pdf file, what is the statistical test for performance metrics reported?"
+
+"Yesterday I think also about to use TabPFN, it is a great ideia. I like also of more one new dataset for the experiments."
+
+"The results reported in the pdf file show an evidence that the new findings will be hold, but we need to finish them in the aforementioned two fair scenarios."
+
+"Now, I would want to request that when you send an email to Marcos and Jussara, please let me know in copy too."
+
+"Can you send on the email my comments which I made here? I think that is important that Marcos and Jussara know that I'm aware of this new information that you bring to us."
+
+Thank you, Alex, for the careful review. Both scenarios and the statistical tests are now in the attached PDF.
+
+Best regards,
+Joy

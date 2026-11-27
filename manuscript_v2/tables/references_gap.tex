@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Locked results on an interpretable scale. Chance AUPRC equals the test prevalence (0.162, 0.104, 0.069 and 0.194); ``All positive'' is the minority-class F1 of predicting every record positive. TRTR: same classifiers and threshold rule trained on the real training partition. Gap recovered $=(\mathrm{TSTR}-\mathrm{chance})/(\mathrm{TRTR}-\mathrm{chance})$, here for AUPRC, with chance equal to the test prevalence, which is both the AUPRC of a random ranking and the expected minority-class F1 of random predictions at the prevalence rate. For COVID-19 (267 training and 13 positive test records), TRTR minority-class F1 was below the all-positive F1, and gap recovery is not reported.}
+\label{tab:gap}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Minority-class F1} & \multicolumn{3}{c}{AUPRC}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Task & All pos. & TRTR & Std $\rightarrow$ \sepa{} & TRTR & Std $\rightarrow$ \sepa{} & Gap recovered\\
+\midrule
+Obesity & 0.279 & 0.332 & 0.204 $\rightarrow$ 0.329 & 0.247 & 0.163 $\rightarrow$ 0.238 & 1\% $\rightarrow$ 89\%\\
+Smoking & 0.188 & 0.298 & 0.156 $\rightarrow$ 0.278 & 0.257 & 0.118 $\rightarrow$ 0.231 & 9\% $\rightarrow$ 83\%\\
+Kidney & 0.128 & 0.191 & 0.058 $\rightarrow$ 0.145 & 0.121 & 0.072 $\rightarrow$ 0.106 & 6\% $\rightarrow$ 71\%\\
+COVID-19 & 0.325 & 0.290 & 0.311 $\rightarrow$ 0.365 & 0.276 & 0.218 $\rightarrow$ 0.296 & --\\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,6 +1,9 @@
 """Decide stage: downstream classifiers, synthetic-training-only thresholds and metrics."""
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 from scipy.special import logit
@@ -13,6 +16,7 @@ from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 
 CLASSIFIERS = ("LogisticRegression", "RandomForest", "CatBoost")
+TABPFN_WEIGHTS = Path.home() / "Library" / "Caches" / "tabpfn" / "tabpfn-v2.6-classifier-v2.6_default.ckpt"
 
 
 def models(seed: int, threads: int = 1, balanced: bool = False) -> dict:
@@ -31,6 +35,22 @@ def models(seed: int, threads: int = 1, balanced: bool = False) -> dict:
                                        random_seed=seed, thread_count=threads, verbose=False, allow_writing_files=False,
                                        auto_class_weights="Balanced" if balanced else None),
     }
+
+
+def tabpfn(seed: int, threads: int = 1):
+    """TabPFN v2.6 on CPU, 8 estimators, otherwise default (sensitivity analysis only).
+
+    Weights come from ``SEPAWARE_TABPFN_WEIGHTS`` or the local TabPFN cache; nothing is downloaded.
+    """
+    os.environ.setdefault("TABPFN_ALLOW_CPU_LARGE_DATASET", "1")
+    os.environ.setdefault("TABPFN_DISABLE_TELEMETRY", "1")
+    from tabpfn import TabPFNClassifier
+    weights = os.environ.get("SEPAWARE_TABPFN_WEIGHTS", str(TABPFN_WEIGHTS))
+    return TabPFNClassifier(model_path=weights, device="cpu", n_estimators=8, random_state=seed, n_jobs=threads)
+
+
+def make_model(name: str, seed: int, threads: int = 1, balanced: bool = False):
+    return tabpfn(seed, threads) if name == "TabPFN" else models(seed, threads, balanced)[name]
 
 
 def ece(y, probability) -> float:
@@ -92,21 +112,21 @@ def test_metrics(y: np.ndarray, probability: np.ndarray, threshold: float) -> di
 
 
 def fit_with_training_threshold(train: pd.DataFrame, test: pd.DataFrame, features: list[str], target: str,
-                                seed: int, threads: int = 1):
+                                seed: int, threads: int = 1, classifiers=CLASSIFIERS):
     """Grouped 3-fold OOF threshold on the training set, refit on all of it, score the test set once."""
     x = train[features]; y = train[target].to_numpy(dtype=int)
     groups = pd.util.hash_pandas_object(x, index=False).to_numpy()
     splitter = StratifiedGroupKFold(n_splits=3, shuffle=True, random_state=seed)
     test_x = test[features]; test_y = test[target].to_numpy(dtype=int)
     rows, arrays = [], {}
-    for name in CLASSIFIERS:
+    for name in classifiers:
         oof = np.full(len(train), np.nan)
         for inner, (tr, va) in enumerate(splitter.split(x, y, groups)):
-            model = models(seed + inner + 1, threads)[name]
+            model = make_model(name, seed + inner + 1, threads)
             model.fit(x.iloc[tr], y[tr])
             oof[va] = model.predict_proba(x.iloc[va])[:, 1]
         threshold, oof_f1, oof_ba, oof_rate = select_threshold(y, oof)
-        model = models(seed, threads)[name]
+        model = make_model(name, seed, threads)
         model.fit(x, y)
         probability = model.predict_proba(test_x)[:, 1]
         rows.append({"classifier": name, "threshold": threshold, "training_oof_minority_f1": oof_f1,

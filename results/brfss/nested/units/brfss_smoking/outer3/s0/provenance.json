@@ -1,0 +1,20 @@
+{
+  "task": "brfss_smoking",
+  "stage": "outer3",
+  "seed_index": 0,
+  "classifier_seed": 1848607252,
+  "geometry_seed": 1876649509,
+  "selection_seed": 771385845,
+  "train_n": 3989,
+  "test_n": 1011,
+  "train_positives": 442,
+  "epochs": 30,
+  "generator_seed": 667205143,
+  "fit_seconds": 19.023228883743286,
+  "sample_seconds": 7.735832691192627,
+  "pool_n0": 17735,
+  "pool_n1": 15525,
+  "quota_n0": 3547,
+  "quota_n1": 442,
+  "sizing": "legacy"
+}

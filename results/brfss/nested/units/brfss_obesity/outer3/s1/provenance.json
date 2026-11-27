@@ -1,0 +1,20 @@
+{
+  "task": "brfss_obesity",
+  "stage": "outer3",
+  "seed_index": 1,
+  "classifier_seed": 1068511780,
+  "geometry_seed": 1108992752,
+  "selection_seed": 605237186,
+  "train_n": 4015,
+  "test_n": 985,
+  "train_positives": 1322,
+  "epochs": 30,
+  "generator_seed": 1276436668,
+  "fit_seconds": 42.05487680435181,
+  "sample_seconds": 2.6064248085021973,
+  "pool_n0": 13465,
+  "pool_n1": 6855,
+  "quota_n0": 2693,
+  "quota_n1": 1322,
+  "sizing": "legacy"
+}

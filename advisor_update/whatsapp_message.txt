@@ -1,0 +1,17 @@
+Good evening, Professors,
+
+While revising the paper, I gave it to an AI model to act as a reviewer and check my process. One issue it raised was the cut-off: in my experiments every model used a fixed cut-off of 0.5. This is unfair to the model trained on real data. Because the outcomes are rare, it seldom scores anyone above 0.5, so it predicted almost no positive cases and looked much worse than it is.
+
+I re-ran the experiments so that each model sets its own cut-off from its training data only (same rule for every model; test data never used). The attached PDF shows the results with the fixed 0.5 cut-off (page 1) and with the fair cut-off (page 2). Every patient is tested once (five-fold cross-validation).
+
+What changed:
+• SepAware still beats pure CTGAN on all four datasets.
+• Real data is now better than SepAware on obesity, smoking and kidney. On COVID-19, the smallest dataset (334 patients), SepAware matches or slightly exceeds real data.
+• I also replicated SepAware vs pure CTGAN on an independent US survey (BRFSS 2023): SepAware was better on both obesity and smoking.
+
+New line of the story: SepAware is for settings where real data cannot be used directly or are scarce, such as records that cannot leave the hospital or very small datasets like COVID-19. There it consistently outperforms pure CTGAN and recovers most of the real-data performance from synthetic data.
+
+I am currently updating the paper along these lines.
+
+Best regards,
+Joy

@@ -1,0 +1,22 @@
+{
+  "task": "vigitel_smoking",
+  "stage": "outer3",
+  "seed_index": 0,
+  "classifier_seed": 456565697,
+  "reproduced": true,
+  "lr_max_abs_diff": {
+    "standard": 0.0,
+    "sepaware": 0.0
+  },
+  "tabpfn_weights_sha256": "0578fa56f97e11024e31735aaec2c4e7332584b7730242fbaf6c0bbd0299206a",
+  "seconds": 1734.2473809719086,
+  "epochs": 30,
+  "generator_seed": 1055893682,
+  "fit_seconds": 21.437605142593384,
+  "sample_seconds": 9.534263849258423,
+  "pool_n0": 17590,
+  "pool_n1": 15180,
+  "quota_n0": 3518,
+  "quota_n1": 482,
+  "sizing": "legacy"
+}

@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{Generator-budget sensitivity on the locked fold. Only the 30-epoch comparison is confirmatory; $p$ values are unadjusted record-level prediction-swap tests.}
+\label{tab:app-budget}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrlrrr}
+\toprule
+Task & Epochs & Std & \sepa{} & Difference (95\% CI) & Wins/9 & $p$ & $\Delta$AUPRC\\
+\midrule
+Obesity & 30 & 0.204 & 0.329 & 0.125 (0.087, 0.163) & 9 & $<$0.001 & 0.075\\
+ & 100 & 0.241 & 0.313 & 0.072 (0.041, 0.104) & 9 & $<$0.001 & 0.059\\
+ & 300 & 0.301 & 0.294 & $-$0.007 ($-$0.026, 0.012) & 4 & 0.458 & 0.001\\
+Smoking & 30 & 0.156 & 0.278 & 0.122 (0.078, 0.164) & 9 & $<$0.001 & 0.113\\
+ & 100 & 0.171 & 0.294 & 0.122 (0.077, 0.167) & 9 & $<$0.001 & 0.102\\
+ & 300 & 0.241 & 0.293 & 0.053 (0.022, 0.084) & 9 & $<$0.001 & 0.048\\
+Kidney & 30 & 0.058 & 0.145 & 0.087 (0.036, 0.139) & 8 & 0.005 & 0.034\\
+ & 100 & 0.092 & 0.120 & 0.028 ($-$0.007, 0.062) & 7 & 0.121 & 0.018\\
+ & 300 & 0.133 & 0.139 & 0.006 ($-$0.011, 0.022) & 6 & 0.540 & 0.005\\
+COVID-19 & 30 & 0.311 & 0.365 & 0.053 ($-$0.093, 0.191) & 7 & 0.449 & 0.078\\
+ & 100 & 0.271 & 0.409 & 0.138 (0.024, 0.246) & 9 & 0.018 & 0.115\\
+ & 300 & 0.300 & 0.356 & 0.057 ($-$0.044, 0.156) & 7 & 0.272 & 0.053\\
+\bottomrule
+\end{tabular}
+\end{table}

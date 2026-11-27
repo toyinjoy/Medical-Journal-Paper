@@ -18,3 +18,9 @@ catboost_info/
 # Per-record locked/dev predictions with test labels: patient-level derived, never committed
 results/rebuild/_predictions/
 *.egg-info/
+results/brfss/_predictions/
+# LaTeX build files in subfolders
+*.aux
+*.bbl
+*.blg
+*.out
