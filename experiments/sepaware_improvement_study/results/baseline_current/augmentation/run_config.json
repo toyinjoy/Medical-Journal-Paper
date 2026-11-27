@@ -1,0 +1,23 @@
+{
+  "mode": "full",
+  "datasets": [
+    "covid",
+    "vigitel",
+    "vigitel_smoking",
+    "kidney_mortality"
+  ],
+  "seed": 42,
+  "splits": 5,
+  "repeats": 3,
+  "epochs": 100,
+  "append_existing": false,
+  "resume": false,
+  "output_dir": "experiments/sepaware_improvement_study/results/baseline_current/augmentation",
+  "pool_multiplier": 5,
+  "generators": [
+    "CTGAN",
+    "TVAE"
+  ],
+  "data_root_from_environment": "SEPAWARE_DATA_ROOT",
+  "output_directory": "experiments/sepaware_improvement_study/results/baseline_current/augmentation"
+}

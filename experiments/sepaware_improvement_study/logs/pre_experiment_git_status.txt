@@ -1,0 +1,8 @@
+Recorded before study files were created.
+Repository: Medical-Journal-Paper
+Commit: 89898a7fd75b8d8b59c5aef2a06612e6872ee3ec
+Status:
+## main...origin/main
+
+Protected-file commitment:
+No manuscript, Overleaf, LaTeX, paper PDF, existing paper table, or existing paper figure will be modified.

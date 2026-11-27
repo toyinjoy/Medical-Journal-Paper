@@ -1,0 +1,42 @@
+study_version: 1.0.0
+outer_folds: 5
+outer_repeats: 3
+partition_seeds: [42, 43, 44]
+classifiers: [LogisticRegression, RandomForest, CatBoost]
+generators: [CTGAN, TVAE]
+regimes: [augmentation, TSTR]
+primary_endpoint: auprc
+generator_epochs:
+  augmentation: 100
+  TSTR: 30
+candidate_pool_multipliers: [5, 10, 20]
+covid_diagnostic_pool_multiplier: 50
+lambda_separability_grid: [0, 0.1, 0.25, 0.5, 1, 2]
+lambda_diversity_grid: [0, 0.1, 0.25, 0.5]
+boundary_quotas:
+  - {core: 0.70, intermediate: 0.20, boundary: 0.10}
+  - {core: 0.50, intermediate: 0.30, boundary: 0.20}
+  - {core: 0.40, intermediate: 0.30, boundary: 0.30}
+distance_variants:
+  - standardized_euclidean
+  - gower
+  - block_weighted
+  - shrinkage_mahalanobis_categorical
+confidence_variants:
+  - in_sample_random_forest
+  - cross_fitted_random_forest
+  - logistic_regression
+  - catboost
+diversity_constraints:
+  minimum_distance_quantile: 0.10
+  cluster_count: 5
+  cluster_minimum_representation: 1
+missing_values:
+  numerical: training_fold_median
+  categorical: training_fold_mode
+statistics:
+  procedure: Nadeau-Bengio corrected repeated-cross-validation t interval
+  classifier_aggregation: mean paired difference within outer repeat-fold
+  multiplicity: Holm
+  alpha: 0.05
+
