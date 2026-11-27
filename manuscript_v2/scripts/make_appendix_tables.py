@@ -34,6 +34,7 @@ def table(name, caption, label, header, rows, spec, sep=4):
 def by_classifier():
     b = pd.read_csv(RES / "locked" / "locked_by_classifier.csv")
     b = b[b.epochs == 30]
+    tp = pd.read_csv(RES / "tabpfn" / "tabpfn_locked.csv")
     rows = []
     for t in TASKS:
         for c in CLF:
@@ -41,7 +42,13 @@ def by_classifier():
             a = b[(b.task == t) & (b.classifier == c) & (b.method == "methods__sepaware")].iloc[0]
             rows.append([LABEL[t] if c == "LogisticRegression" else "", CLF[c], f(s.minority_f1), f(a.minority_f1),
                          f(s.macro_f1), f(a.macro_f1), f(s.auprc), f(a.auprc)])
-    table("app_by_classifier", "Locked results by downstream classifier (30 epochs; mean of three generator seeds).",
+        k = tp[tp.task == t].iloc[0]
+        rows.append(["", "TabPFN$^{\\mathrm{a}}$", f(k.reference_minority_f1), f(k.method_minority_f1), f(k.reference_macro_f1),
+                     f(k.method_macro_f1), f(k.reference_auprc), f(k.method_auprc)])
+    table("app_by_classifier", "Locked results by downstream classifier (30 epochs; mean of three generator seeds). "
+          "$^{\\mathrm{a}}$TabPFN was added after the locked evaluation as a sensitivity analysis of the downstream learner "
+          "(Section~\\ref{sec:res-tabpfn}); it was trained on the same Standard and \\sepa{} training sets and is not part of "
+          "the prespecified primary analysis.",
           "tab:app-classifier", "Task & Classifier & \\multicolumn{2}{c}{Minority-class F1} & \\multicolumn{2}{c}{Macro-F1} & "
           "\\multicolumn{2}{c}{AUPRC}\\\\\n & & Std & \\sepa{} & Std & \\sepa{} & Std & \\sepa{}", rows, "llcccccc")
 
