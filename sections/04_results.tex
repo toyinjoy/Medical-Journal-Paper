@@ -9,7 +9,7 @@ All 36 locked method comparisons completed (4 tasks $\times$ 3 generator seeds $
 
 For Vigitel obesity, minority-F1 increased from 0.199 to 0.311 (difference 0.112, 95\% CI 0.074--0.150), and for current smoking it increased from 0.134 to 0.276 (difference 0.143, 95\% CI 0.096--0.190). Both effects occurred in all nine seed--classifier pairs. The corresponding Macro-F1 differences were 0.067 and 0.090, and AUPRC differences were 0.082 and 0.130.
 
-COVID-19 minority-F1 changed by 0.006 with a wide interval spanning material benefit and harm. Its Macro-F1 increased by 0.089, but only five of nine minority-F1 pairs favored \sepa{}; the primary classification claim was therefore not supported. Kidney minority-F1 increased by 0.056 and favored \sepa{} in eight of nine pairs, but the four-test Holm adjustment gave $p=.057$. Kidney Macro-F1 changed by only 0.009. These two outcomes are boundary conditions rather than required wins.
+COVID-19 minority-F1 changed by 0.006 with a wide interval spanning material benefit and harm. Its Macro-F1 increased by 0.089, but only five of nine minority-F1 pairs favored \sepa{}; the primary classification claim was therefore not supported. Kidney minority-F1 increased by 0.056 and favored \sepa{} in eight of nine pairs, but the four-test Holm adjustment gave $p=0.057$. Kidney Macro-F1 changed by only 0.009. These two outcomes are boundary conditions rather than required wins.
 
 \subsection{Decision thresholds and calibration}
 
@@ -25,13 +25,13 @@ Selected rows differed substantially from quota-matched Standard CTGAN rows. Bef
 
 The kidney result clarifies the role of the diversity repair. Pure Pareto selection shared 1.03\% of minority rows with Standard CTGAN but retained only 57.6\% of Standard diversity. The frozen repair consequently restored Standard-selected rows in every kidney block, replacing an average of 55\% of the final minority subset and raising final overlap to 55.5\%. The final kidney method was therefore a heavily repaired hybrid, which limited the contrast between training sets.
 
-\subsection{Coverage and distributional trade-offs}
+\subsection{Coverage and Distributional Trade-offs}
 
 Across the five saved diagnostic folds, curation increased local $k$-nearest-neighbor precision from 0.611 to 0.988 for COVID-19, 0.315 to 0.552 for kidney mortality, 0.437 to 0.870 for obesity, and 0.599 to 0.803 for smoking. At the same time, $k$-nearest-neighbor recall decreased from 0.943 to 0.804, 0.898 to 0.789, 0.839 to 0.729, and 0.874 to 0.727, respectively. Rare-mode coverage decreased in all four tasks.
 
 This pattern is consistent with prototype concentration: the selected cases are more locally plausible, but they span less of the positive-class support. The Vigitel gains occurred despite worse coverage, so broader support did not mediate their classification improvement. In kidney mortality, coverage of high erythropoietin-count profiles fell from 0.770 under Standard CTGAN to 0.558 under \sepa{}, although the shared pool reached 0.816. Some clinically relevant trajectories were therefore available at generation but lost during curation.
 
-\subsection{Generator-budget sensitivity}
+\subsection{Generator-budget Sensitivity}
 
 The epoch study showed that curation advantage and generator maturity are not interchangeable. Thirty epochs were sufficient for the tested COVID-19 endpoints and did not explain its instability. Longer kidney training did not rescue augmentation and produced substantial duplication and exact-training-row matches at 300--1,024 epochs. For Vigitel obesity, Standard CTGAN improved strongly by 300 epochs, narrowing the curation advantage. For smoking TSTR, Standard Macro-F1 increased from 0.486 at 30 epochs to 0.605 at 1,024 epochs and matched \sepa{} at 1,024 (difference $-0.001$). In smoking augmentation, a smaller \sepa{} advantage persisted.
 

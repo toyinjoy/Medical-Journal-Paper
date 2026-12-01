@@ -3,7 +3,7 @@
 
 \subsection{Study design: Generate--Curate--Decide}
 
-The primary study is a matched-pool, internal locked evaluation of synthetic-only training. The generator family, candidate definition, primary endpoint, success rule, and inference plan were frozen before locked outcomes were accessed. Standard CTGAN and \sepa{} used the same fitted generator, pool, class quotas, downstream models, and training-only threshold policy; only row curation differed. Figure~\ref{fig:gcd} shows the conceptual and experimental separation.
+The primary study is a matched-pool, internal locked evaluation of synthetic-only training. The generator family, candidate definition, primary endpoint, success rule, and inference plan were frozen before locked outcomes were accessed. Standard CTGAN and \sepa{} used the same fitted generator, pool, class quotas, downstream models, and training-only threshold policy, only row curation differed. Figure~\ref{fig:gcd} shows the conceptual and experimental separation. \alex{It is also necessary to describe this figure and its elements. In addition, what is the definition of the OOF acronym? I infer that it refers to out-of-fold; is that correct? In the figure description, it is necessary to define it.}
 
 \begin{figure}[htbp]
 \centering
@@ -25,13 +25,13 @@ The primary study is a matched-pool, internal locked evaluation of synthetic-onl
 \draw[arrow,dashed] (cur) -- (cq);
 \draw[arrow,dashed] (dec) -- (dq);
 \end{tikzpicture}
-\caption{Generate--Curate--Decide framework. Generator adequacy sets the candidate-pool ceiling; curation changes representation within that ceiling; the decision stage converts synthetic ranking information into minority classifications. Held-out real outcomes are used only after all three stages are fixed.}
+\caption{Generate--Curate--Decide framework: ($i$) \textit{Generator} adequacy sets the candidate-pool ceiling; ($ii$) \textit{Curation} changes representation within that ceiling; ($iii$) the \textit{Decision} stage converts synthetic ranking information into minority classifications. Held-out real outcomes are used only after all three stages are fixed.}
 \label{fig:gcd}
 \end{figure}
 
-\subsection{Outcome tasks}
+\subsection{Outcome Tasks}
 
-Four binary tasks from three health-data sources were used (Table~\ref{tab:datasets}). Vigitel obesity and current smoking share one Brazilian telephone-surveillance source and are not independent cohorts \citep{bernal2017}. The COVID-19 task contains de-identified hospital admissions. The kidney task uses a patient-level landmark with predictors constructed before the landmark and recorded mortality within 365 days. The outcomes span different positive-class frequencies and feature structures; only kidney mortality is below 10\% prevalence, so we use \emph{minority outcome} rather than treating every task as rare.
+Four binary classification tasks from three health-data sources were used as follows. Vigitel obesity and current smoking share one Brazilian telephone-surveillance source and are not independent cohorts \citep{bernal2017}. The COVID-19 task contains de-identified hospital admissions \alex{It is very important to put the reference for dataset!}. The kidney task uses a patient-level landmark with predictors constructed before the landmark and recorded mortality within 365 days \alex{It is very important to put the reference for dataset!}. The outcomes span different positive-class frequencies and feature structures, only kidney mortality is below 10\% prevalence, so we use \emph{minority outcome} rather than treating every task as rare. Table~\ref{tab:datasets} shows the main characteristics of each type of classification task, including sample size ($n$), the number and rate of positive cases, feature dimensionality, and structural characteristics.
 
 \begin{table}[htbp]
 \centering
@@ -40,30 +40,30 @@ Four binary tasks from three health-data sources were used (Table~\ref{tab:datas
 \small
 \begin{tabularx}{\textwidth}{lrrrrX}
 \toprule
-Task & $n$ & Positive & Rate & Features & Structural characteristic\\
+Task & \multicolumn{1}{c}{$n$} & Positive & Rate & Features & Structural characteristic\\
 \midrule
-COVID-19 mortality & 334 & 83 & 24.9\% & 33 & Small sample relative to dimensionality\\
-Kidney 365-day mortality & 5,000 & 267 & 5.3\% & 15 & Sparse event counts; repeated feature profiles\\
-Vigitel obesity & 5,000 & 851 & 17.0\% & 15 & Survey risk-factor profile\\
-Vigitel smoking & 5,000 & 616 & 12.3\% & 27 & Survey task with several high-cardinality fields\\
+COVID-19 mortality & 334 & 83 & 24.9\% & 33 & Small sample relative to dimensionality.\\
+Kidney 365-day mortality & 5,000 & 267 & 5.3\% & 15 & Sparse event counts and repeated feature profiles.\\
+Vigitel obesity & 5,000 & 851 & 17.0\% & 15 & Survey risk-factor profile.\\
+Vigitel smoking & 5,000 & 616 & 12.3\% & 27 & Survey task with several high-cardinality fields.\\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-Missing numerical values were replaced by training-set medians; binary values were normalized to $\{0,1\}$. All preprocessing, generator fitting, scoring, curation, threshold selection, and classifier fitting occurred inside the training partition. Generated numerical values were clipped to real-training ranges and binary fields were rounded and clipped. No held-out feature or outcome fitted preprocessing parameters.
+Missing numerical values were replaced by training-set medians, binary values were normalized to $\{0, 1\}$ \alex{This phrase is a little bit confuse, how binary values were normalized to values between 0 an 1? In addition, what does support the decision of use median to fill missing numerical values? Did you make some tests for this?}. All preprocessing, generator fitting, scoring, curation, threshold selection, and classifier fitting occurred inside the training partition. Generated numerical values were clipped to real-training ranges and binary fields were rounded and clipped \alex{I did not understand the last part about binary fields, how is it?}. No held-out feature or outcome fitted preprocessing parameters \alex{This last sentence is confusing. I do not understand it. Can you rewrite it?}.
 
-\subsection{Partition roles and leakage control}
+\subsection{Partition Roles and Leakage Control}
 
-Each task was partitioned once by five-way stratified group splitting: fold 0 was locked, fold 1 was reserved for confirmation, and folds 2--4 were used for screening. Records with identical feature profiles were kept in the same group to prevent exact-profile leakage. Final locked training combined the screening and confirmation partitions; the locked test contained 67 COVID-19, 817 kidney, 998 Vigitel-obesity, and 1,000 Vigitel-smoking records. Feature-profile groups are leakage safeguards rather than verified patient identifiers. The source datasets had also been explored in earlier research, so the lock is internal and untouched by this study's final selection, not an external validation cohort.
+Each task was partitioned once by five-way stratified group splitting: fold 0 was locked, fold 1 was reserved for confirmation, and folds 2--4 were used for screening. Records with identical feature profiles \alex{What is an ``identical feature profiles''? Does it refer only to profiles that contain exactly the same values, or also to those with the closest values?} were kept in the same group to prevent exact-profile leakage. Final locked training combined the screening and confirmation partitions. In turn, the locked test contained: ($i$) 67 records for COVID-19; ($ii$) 817 records for kidney-cohort; ($iii$) 998 records for Vigitel-obesity; and ($iv$) 1,000 records for Vigitel-smoking. Feature-profile groups are leakage safeguards rather than verified patient identifiers. The source datasets had also been explored in earlier research, so the lock is internal and untouched by this study's final selection, not an external validation cohort.
 
-\subsection{Generate: fixed CTGAN candidate pools}
+\subsection{Generate: Fixed CTGAN Candidate Pools}
 
 CTGAN was fixed before confirmation and was not a study factor. For each task, three independently seeded CTGAN models were trained for 30 epochs on the real training partition. Each model produced a shuffled class-conditional pool five times larger than the required synthetic quota. The final \tstr{} dataset reproduced the real training partition's class counts. Standard CTGAN retained the first quota-matched records after the fixed pool shuffle. This makes Standard and \sepa{} a paired comparison within one realized pool rather than a comparison between independent generator fits.
 
-\subsection{Curate: SepAware Pareto selection}
+\subsection{Curate: SepAware Pareto Selection}
 \label{sec:selection}
 
-Let $\mathcal D_R=\{(x_i,y_i)\}_{i=1}^{n}$ be the real training set and $\mathcal C=\{(\tilde x_j,\tilde y_j)\}_{j=1}^{m}$ the CTGAN pool. A mixed-type distance gives numerical and categorical blocks equal weight; high-cardinality numeric-looking fields are excluded from the categorical block. For each class, up to 128 real training prototypes are sampled with the recorded seed.
+Let $\mathcal D_R=\{(x_i,y_i)\}_{i=1}^{n}$ be the real training set and $\mathcal C=\{(\tilde x_j,\tilde y_j)\}_{j=1}^{m}$ the CTGAN pool. A mixed-type distance gives numerical and categorical blocks equal weight, high-cardinality numeric-looking fields are excluded from the categorical block. For each class, up to 128 real training prototypes are sampled with the recorded seed.
 
 For candidate $j$, realism rewards proximity to a same-class prototype,
 \begin{equation}
@@ -71,8 +71,8 @@ R_j=1-U\!\left(d(\tilde x_j,\mathcal P_{\tilde y_j})\right),
 \end{equation}
 where $U(\cdot)$ is a robust median/MAD transformation clipped to three robust standard deviations and mapped to $[0,1]$. Separability combines a nearest-prototype margin and class confidence,
 \begin{equation}
-S_j=\tfrac12 U\!\left(d_{\mathrm{miss},j}-d_{\mathrm{hit},j}\right)
-    +\tfrac12 U(P_{\mathrm{cf}}(\tilde y_j\mid\tilde x_j)).
+S_j=\tfrac12 U\!\Big(d_{\mathrm{miss},j}-d_{\mathrm{hit},j}\Big)
+    +\tfrac12 U \Big( P_{\mathrm{cf}} (\tilde y_j\mid\tilde x_j) \Big).
 \end{equation}
 The confidence term averages predictions from three class-balanced random forests trained on disjoint group folds of the real training set. It reduces direct in-sample confidence inflation but is not a fully nested preprocessing pipeline.
 
@@ -80,11 +80,11 @@ Profile compatibility $A_j$ evaluates prespecified predictor profiles using trai
 
 The three objectives $(R_j,S_j,A_j)$ are discretized to a fixed $100^3$ grid. Candidates are ordered by the number of occupied cells that dominate their cell, with realism, separability, profile compatibility, and stable candidate index breaking ties. This epsilon-Pareto rule avoids reducing the three objectives to one tuned weighted sum.
 
-After quota selection, diversity is the mean pairwise standardized distance in a seeded sample of the selected class. If it is below 80\% of Standard CTGAN diversity, 25\% increments of the Pareto selection are replaced with nonoverlapping Standard-selected rows until the floor is met. This repair is part of the frozen method and means that a final selected set can be a hybrid when pure Pareto curation is too concentrated.
+After quota selection, diversity is the mean pairwise standardized distance in a seeded sample of the selected class. If it is below 80\% of Standard CTGAN diversity, 25\% increments of the Pareto selection are replaced with non-overlapping Standard-selected rows until the floor is met. This repair is part of the frozen method and means that a final selected set can be a hybrid when pure Pareto curation is too concentrated.
 
-\subsection{Decide: synthetic-training-only thresholds}
+\subsection{Decide: Synthetic-Training-Only Thresholds}
 
-Logistic regression, random forest, and CatBoost \citep{prokhorenkova2018} were trained only on the selected synthetic dataset. For each classifier, grouped three-fold out-of-fold predictions on the synthetic training set defined candidate thresholds at the 1st--99th probability quantiles plus 0.5. Eligible thresholds produced a predicted-positive rate between one half and twice the synthetic training prevalence. The threshold maximizing minority-F1 was chosen, with balanced accuracy and proximity to 0.5 as tie-breakers. The classifier was then refitted on all synthetic training records and evaluated once on the locked real set.
+Logistic Regression, Random Forest, and CatBoost \citep{prokhorenkova2018} were trained only on the selected synthetic dataset. For each classifier, grouped three-fold out-of-fold predictions on the synthetic training set defined candidate thresholds at the 1st--99th probability quantiles plus 0.5. Eligible thresholds produced a predicted-positive rate between one half and twice the synthetic training prevalence. The threshold maximizing minority-F1 was chosen, with balanced accuracy and proximity to 0.5 as tie-breakers. The classifier was then refitted on all synthetic training records and evaluated once on the locked real set.
 
 Minority-F1 was the prespecified primary endpoint. Secondary endpoints were Macro-F1, minority precision and recall, balanced accuracy, AUPRC, Brier score, and expected calibration error (ECE; 10 equal-width bins). AUPRC measures ranking and is threshold independent; minority-F1 measures classification at the learned operating point. The learned threshold is not a clinically validated decision threshold.
 
