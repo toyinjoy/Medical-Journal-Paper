@@ -1,40 +1,114 @@
 \section{Related Work}
 \label{sec:related-work}
+%% ---------------------------------------------------------------------------
+%% Alex's September 2026 review notes on this section, restored as comments.
+%% They refer to an earlier version of the text; line numbers are of that version.
+%% Original extraction: ALEX_INLINE_COMMENTS.md. Current notes appear inline below.
+%% ---------------------------------------------------------------------------
+% [Alex review, Sept 2026, #17, sections/02_related_work.tex former line 4] Here, the strategy that can works is to introduce and explain the general context to thematic of each section, the existing methods and models and their respective advantages, at end emphasize the literature gap and to discuss how this work fill these gaps.
+% Resolved: Related Work opens with an overview, and each subsection ends with the gap this study addresses.
+% [Alex review, Sept 2026, #18, sections/02_related_work.tex former line 8] What is the relationship between microdata with tabular data? I think that lacks an introduction for tabular health-data, because the title of section is about this, but here have no descriptions or concepts for tabular data. Also, the most important is to emphasize that the models mentioned here are related to synthetic tabular data! An objective phrase at the beginning can solve this easily.
+% Resolved: Subsection opens by defining tabular health data; 'microdata' wording removed.
+% [Alex review, Sept 2026, #19, sections/02_related_work.tex former line 10] I think that ``extensions'' is better than ``baselines'' here...
+% Resolved: Term no longer used.
+% [Alex review, Sept 2026, #20, sections/02_related_work.tex former line 12] Here we need to emphasize why your work complement or is better than those ones mentioned here! So, give a little bit more of details (in a objective way)...
+% Resolved: Each subsection now states how this study differs; see Positioning subsection and Table 2.
+% [Alex review, Sept 2026, #21, sections/02_related_work.tex former line 18] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #22, sections/02_related_work.tex former line 18] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #23, sections/02_related_work.tex former line 18] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #24, sections/02_related_work.tex former line 20] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #25, sections/02_related_work.tex former line 20] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #26, sections/02_related_work.tex former line 20] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #27, sections/02_related_work.tex former line 22] It is need to describe the relation of your work with these existing researches, where your work fill these gaps? This will increase the value of your work.
+% Resolved: Relation to existing work stated at the end of each subsection and in the Positioning subsection.
+% [Alex review, Sept 2026, #28, sections/02_related_work.tex former line 26] It is need to put some references!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #29, sections/02_related_work.tex former line 28] We need to change this for ``A study make a comparison...''. It is not good to make direct mention to the name of journal.
+% Resolved: Journal name removed.
+% [Alex review, Sept 2026, #30, sections/02_related_work.tex former line 30] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #31, sections/02_related_work.tex former line 30] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #32, sections/02_related_work.tex former line 30] This is a good argument to include your discussions: \textit{We need to add some discussions about how this work address this issues!}
+% Resolved: Discussion of how this work addresses the issue added at the end of the subsection.
+% [Alex review, Sept 2026, #33, sections/02_related_work.tex former line 34] It is necessary to add some references!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #34, sections/02_related_work.tex former line 34] It is necessary to add some references!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #35, sections/02_related_work.tex former line 34] Therefore, taking this into account, ... we need to discuss how this work will address this...
+% Resolved: Discussion of how this work addresses the issue added at the end of the subsection.
+% [Alex review, Sept 2026, #36, sections/02_related_work.tex former line 38] The idea of this sections is good, because it can discusses/summarizes the research gap and also aggregate value
+% Resolved: Kept: the Positioning subsection summarizes the gap.
+% [Alex review, Sept 2026, #37, sections/02_related_work.tex former line 42] I think we can add a comparison table for each work mentioned in this section. The table can be divided into different areas where each work addresses existing gaps. Each row of the table can represent a work, and each column can represent a feature that the work covers. You will then mark the feature columns (with a checkmark symbol) for each row or work that includes that feature. The final row will represent this work, and we will mark each column to show that our proposal covers all features.\\ / \textbf{NOTE:} I will send you an example of this comparison table to help you build it.\\ / Next, we can reference this table and describe their features at end of this section.
+% Resolved: Comparison table added (Table 2, tab:related).
+%% --- end of September notes ---
+
+This section reviews three bodies of work that meet in the present study: generation and evaluation of synthetic tabular health data, sample-level quality assessment and curation of generated records, and learning under class imbalance and overlap, including the choice of operating thresholds and calibration. It closes by positioning \sepa{} relative to the closest approaches (Table~\ref{tab:related}).
 
 \subsection{Synthetic Tabular Health Data}
 
-Statistical microdata synthesis, graphical models, and copulas generate records from an estimated joint distribution and remain useful when their assumptions are inspectable \citep{raghunathan2003,wang2021}. Generative Adversarial Networks (GAN) instead learn through a discriminator--generator game \citep{goodfellow2014}. Medical Generative Adversarial Network (MedGAN) adapted this idea to discrete patient records \citep{choi2017}, while CTGAN introduced mode-specific normalization, conditional vectors, and training-by-sampling for mixed-type tabular data \citep{xu2019}. Those properties make CTGAN a suitable fixed generator for the present question, which concerns curation within a generator rather than comparison between generator families.
+Tabular health data, such as survey responses, registry extracts and features derived from electronic health records, consist of records described by mixed numerical, binary and categorical variables. Synthetic versions of such data have been produced by sequential regression and multiple-imputation synthesis \citep{raghunathan2003}, copula and graphical models \citep{wang2021}, and, more recently, deep generative models. Generative adversarial networks learn a generator against a discriminator \citep{goodfellow2014}; medGAN adapted the idea to discrete patient records \citep{choi2017}, and CTGAN introduced mode-specific normalization, a conditional vector and training-by-sampling for mixed-type tables with imbalanced categories \citep{xu2019}. Variational autoencoders \citep{kingma2014}, diffusion models \citep{kotelnikov2023,zhang2024tabsyn}, class-specific energy-based models \citep{margeloiu2024tabebm} and large language model prompting \citep{kim2024epic} extend the range of generators. Benchmark toolkits compare these generators across many datasets \citep{qian2023synthcity}, and deep generators have been shown to produce lower-quality samples for the minority class than for the majority class \citep{dsouza2025overlap}.
 
-Synthetic health data are commonly evaluated through resemblance, utility, and disclosure risk \citep{goncalves2020,hernandez2023,kaabachi2025}. While marginal and correlation measures assess selected distributional properties, origin classifiers test multivariate distinguishability, and Train-on-Synthetic, Test-on-Real (\tstr{}) evaluation asks whether predictive structure transfers to untouched real observations%
-% \alex{reference!}
-% [Resolved in manuscript_v2] TSTR now cited (esteban2017).
-. No single measure establishes fitness for use. Aggregate fidelity can be dominated by the majority class, and strong downstream classification can result from a narrow set of easy synthetic prototypes rather than adequate representation of positive-class heterogeneity \citep{ghosheh2024,pezoulas2024}.%
-% \alex{In the end, how does all this information relate to this work? This connection is missing here, and it is very important.}
-% [Resolved in manuscript_v2] Paragraph now ends by linking to this work ('Our study holds the generator fixed and asks...'); each subsection closes the same way.
+% [Alex review, v1 sections/02_related_work.tex:8] reference!
+% Resolved: TSTR now cited (esteban2017).
+% [Alex review, v1 sections/02_related_work.tex:8] In the end, how does all this information relate to this work? This connection is missing here, and it is very important.
+% Resolved: Paragraph now ends by linking to this work ('Our study holds the generator fixed and asks...'); each subsection closes the same way.
+Synthetic health data are typically evaluated along resemblance, utility and privacy \citep{goncalves2020,hernandez2023,hernandez2025,kaabachi2025}. Marginal and correlation statistics describe selected distributional properties; discriminators test whether real and synthetic records can be told apart; TSTR asks whether predictive structure transfers to real records \citep{esteban2017}; and nearest-record distances, membership inference and attribute inference probe disclosure risk \citep{yale2019,stadler2022,hyrup2025}. Toolkits such as Synthcity and SynthEval implement these measures \citep{qian2023synthcity,lautrup2024syntheval}. Two observations from this literature motivate our design. First, aggregate fidelity is dominated by the majority class and can be high while minority-class utility is poor \citep{ghosheh2024,pezoulas2024}. Second, synthetic data are not anonymous by construction, and privacy requires an explicit attack model or a formal guarantee such as differential privacy \citep{dwork2006,stadler2022}. Our study holds the generator fixed and asks a question these frameworks leave open: given one fitted generator, which of its outputs should be used for training?
 
-\subsection{Minority-class Prediction and Operating Thresholds}
+\subsection{Sample-Level Quality and Curation of Synthetic Records}
 
-Imbalanced learning methods alter sample frequency, interpolation, decision costs, or operating thresholds \citep{chawla2002,he2009}. Area under Precision-Recall Curve (AUPRC) is valuable for ranking under unequal prevalence, whereas Minority-class F1 evaluates classification at one operating point \citep{saito2015}. These endpoints answer different questions. In \tstr{}, the probability scale learned on synthetic records may not transfer to real records, so a fixed threshold of 0.5 can produce almost no positive predictions despite nontrivial ranking information%
-% \alex{reference!}
-% [Resolved in manuscript_v2] Threshold dependence cited (lipton2014, esposito2021ghost); the 0.5 claim in Methods cites esposito2021ghost and is shown in Table app-cutoff.
-. Threshold selection must therefore be contained within training data and evaluated jointly with calibration%
-% \alex{reference!}
-% [Resolved in manuscript_v2] Calibration alongside discrimination cited (vandengoorbergh2022, carriero2025, vancalster2019, collins2024tripodai).
-% \alex{It is important to use a footnote to define what is calibration for this work!}
-% [Resolved in manuscript_v2] Calibration is defined in the text at first use (Introduction) and in Methods (Outcomes), instead of a footnote (JMIR style avoids footnotes).
-.
+Precision and recall for generative models separate the fraction of generated samples that fall within the support of the real data from the fraction of the real support that the generated samples cover \citep{kynkaanniemi2019}; density and coverage make these estimates less sensitive to outliers \citep{naeem2020}. Alaa et al.\ extended the idea to sample-level $\alpha$-precision, $\beta$-recall and authenticity, which can be used to audit a synthetic dataset and discard individual low-quality records \citep{alaa2022}. Discriminator rejection sampling uses a trained discriminator to accept or reject generated samples \citep{azadi2019}. These criteria judge resemblance to the real distribution as a whole; they do not consider whether a record helps separate the classes.
 
-% \alex{This paragraph is disconnected from the previous one, so we need to link them. In addition, this paragraph itself needs to be rewritten because it is internally inconsistent...}
-% [Resolved in manuscript_v2] Related work rewritten into subsections; the candidate-selection material is now in 'Sample-Level Quality and Curation of Synthetic Records' and is internally consistent.
-Candidate selection adds a distinct intervention. A generator defines what records are available, a selector determines which available modes and boundary regions are represented in the final training set%
-% \alex{reference!}
-% [Resolved in manuscript_v2] Selection literature cited in that subsection (alaa2022, azadi2019, hansen2023, seedat2024cllm, christoforou2025, rizzi2026fogs, yu2026rubric).
-. An oncology framework has similarly treated synthetic-dataset selection as a multi-dimensional decision rather than assuming that the first generated dataset is fit for purpose \citep{christoforou2025}. Our study differs by holding one candidate pool fixed within each comparison and intervening directly on its selected rows, which permits a cleaner separation of generation from curation.
+% [Alex review, v1 sections/02_related_work.tex:14] This paragraph is disconnected from the previous one, so we need to link them. In addition, this paragraph itself needs to be rewritten because it is internally inconsistent...
+% Resolved: Related work rewritten into subsections; the candidate-selection material is now in 'Sample-Level Quality and Curation of Synthetic Records' and is internally consistent.
+% [Alex review, v1 sections/02_related_work.tex:14] reference!
+% Resolved: Selection literature cited in that subsection (alaa2022, azadi2019, hansen2023, seedat2024cllm, christoforou2025, rizzi2026fogs, yu2026rubric).
+Data-centric methods judge records by how a model learns them. Dataset cartography groups training examples into easy, ambiguous and hard regions from training dynamics and shows that the regions contribute differently to generalization \citep{swayamdipta2020}; Data-IQ applies a similar characterization to tabular data \citep{seedat2022dataiq}. Hansen et al.\ showed that such characterizations can guide the generation and evaluation of synthetic tabular data \citep{hansen2023}, and CLLM curates records generated by large language models with the confidence and uncertainty of a classifier trained on the small real dataset, improving downstream performance in low-data regimes \citep{seedat2024cllm}. In oncology, synthetic-dataset selection has been treated as a multicriteria decision \citep{christoforou2025}. Two recent preprints are close to our setting: one filters a pool produced by several generators with models trained on real data to build fully synthetic survival training sets \citep{rizzi2026fogs}, and another ranks synthetic minority samples by realism and proximity to the decision boundary \citep{yu2026rubric}.
 
-\subsection{Study Positioning}
+Classical instance selection and boundary-aware resampling address related questions for real data. Edited nearest neighbors and Tomek links remove records whose labels disagree with their neighborhood \citep{wilson1972,tomek1976}, prototype selection keeps a representative subset \citep{garcia2012}, and Borderline-SMOTE and ADASYN concentrate synthetic minority records near the class boundary \citep{han2005,he2008adasyn}. The nearest-hit and nearest-miss contrast that \sepa{} uses as a margin originates in Relief feature weighting \citep{kira1992}.
 
-%The unresolved gap is...
-The knowledge gap is not whether synthetic data can be scored after generation, but when transparent post-generation curation changes held-out-real minority utility and whether that change survives coverage and calibration checks. \sepa{} addresses this gap through a matched-pool design. Its contribution is an auditable selection operator and an empirical applicability envelope, not a claim that CTGAN or synthetic training is universally preferable to real-data modeling. Privacy is also outside the performance claim: synthetic data are not anonymous by construction, and nearest-record diagnostics cannot replace an explicit attack model or formal guarantee \citep{yale2019,dwork2006}.
+\subsection{Class Imbalance, Class Overlap, Thresholds, and Calibration}
 
-% \alex{Where is the table that compares the related work with this work? Where the rows represent related work, and the columns represent the features they cover. I remember it being here in earlier versions of the paper. It is important to emphasize this work’s contribution to the literature, so we need the table restored here. That table is important to states a critical analysis of related work.}
-% [Resolved in manuscript_v2] Comparison table restored (Table 2, tab:related): rows = related approaches, columns = design features.
+Imbalanced learning methods change sample frequencies, generate interpolated minority records, reweight errors or move the decision threshold \citep{chawla2002,he2009}. Class overlap, the presence of regions where both classes are dense, degrades minority-class performance more than imbalance alone, and the two interact \citep{vuttipittayamongkol2021,santos2022,santos2023}; complexity measures such as neighborhood disagreement quantify it \citep{lorena2019}. Generators trained on overlapping data reproduce the overlap, and recent work reports that explicitly modeling the overlap region improves synthetic minority samples \citep{dsouza2025overlap}.
+
+% [Alex review, v1 sections/02_related_work.tex:12] reference!
+% Resolved: Threshold dependence cited (lipton2014, esposito2021ghost); the 0.5 claim in Methods cites esposito2021ghost and is shown in Table app-cutoff.
+% [Alex review, v1 sections/02_related_work.tex:12] reference!
+% Resolved: Calibration alongside discrimination cited (vandengoorbergh2022, carriero2025, vancalster2019, collins2024tripodai).
+The evidence that rebalancing improves prediction is mixed. Balancing often helps weak learners but adds little for strong learners once the threshold is tuned \citep{elor2022}; synthetic augmentation helped under low or moderate covariate bias in health data but not consistently under strong bias \citep{juwara2024}; simple resampling is often competitive with deep generative augmentation in health data \citep{huetdastarac2026}; and interpolated minority records can be unreliable when classes overlap \citep{tarawneh2022}. Rebalancing also distorts risk: imbalance corrections worsened calibration in simulation and clinical case studies without improving discrimination \citep{vandengoorbergh2022,carriero2025}, which is why calibration should be reported alongside discrimination \citep{vancalster2019,collins2024tripodai}. Because F1 depends strongly on the threshold \citep{lipton2014}, thresholds learned from out-of-bag or out-of-fold predictions on training data are a principled alternative to resampling \citep{esposito2021ghost}. AUPRC is informative under imbalance, and its chance level equals the prevalence \citep{saito2015}.
+
+TabPFN is a transformer pretrained on a large prior of synthetic tabular tasks that predicts in context, without task-specific training, and outperforms tuned gradient-boosted trees on many small tables \citep{hollmann2025,grinsztajn2025tabpfn25}. It is therefore a strong and methodologically independent learner for testing whether a training-set effect depends on the choice of classifier.
+
+\subsection{Positioning of This Study}
+
+% [Alex review, v1 sections/02_related_work.tex:21] Where is the table that compares the related work with this work? Where the rows represent related work, and the columns represent the features they cover. I remember it being here in earlier versions of the paper. It is important to emphasize this work’s contribution to the literature, so we need the table restored here. That table is important to states a critical analysis of related work.
+% Resolved: Comparison table restored (Table 2, tab:related): rows = related approaches, columns = design features.
+Table~\ref{tab:related} compares the design of \sepa{} with the closest approaches. Existing curation methods select generated records by resemblance or by the learning dynamics of a classifier, and resampling methods act on real records. \sepa{} combines class-conditional realism, a separability score that uses both geometry and cross-fitted real-data classifiers, and an explicit diversity safeguard, and it is paired with a decision stage that learns the operating threshold without real labels. The evaluation design is equally central to the contribution: the generator and its candidate pool are held fixed so that the selection rule is the only difference between the compared training sets; the configuration is chosen by a written rule before locked evaluation and again inside nested cross-validation; and the analysis reports what curation costs in coverage and calibration, not only what it gains. Privacy is outside the scope of the performance claims.
+
+\begin{table}[htbp]
+\centering
+\caption{Design characteristics of approaches related to \sepa{}. \checkmark: part of the method's design; $\times$: not part of the design; --: not applicable or not described. TSTR: train on synthetic, test on real.}
+\label{tab:related}
+\small
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xcccccc}
+\toprule
+Approach & \shortstack{Selects\\from a\\pool} & \shortstack{Class-\\boundary\\information} & \shortstack{Real-data\\model\\agreement} & \shortstack{Diversity\\safeguard} & \shortstack{Targets\\TSTR} & \shortstack{Threshold\\without\\real labels}\\
+\midrule
+Instance editing (ENN, Tomek links) \citep{wilson1972,tomek1976} & $\times$ & \checkmark & \checkmark & $\times$ & $\times$ & $\times$\\
+Boundary-aware oversampling \citep{han2005,he2008adasyn} & $\times$ & \checkmark & $\times$ & $\times$ & $\times$ & $\times$\\
+Discriminator rejection sampling \citep{azadi2019} & \checkmark & $\times$ & $\times$ & $\times$ & -- & $\times$\\
+Sample-level fidelity auditing \citep{alaa2022} & \checkmark & $\times$ & $\times$ & $\times$ & -- & $\times$\\
+Learning-dynamics curation \citep{hansen2023,seedat2024cllm} & \checkmark & \checkmark & \checkmark & $\times$ & -- & $\times$\\
+Overlap-aware generation \citep{dsouza2025overlap} & $\times$ & \checkmark & $\times$ & $\times$ & -- & $\times$\\
+Filtered mixture of generators \citep{rizzi2026fogs} & \checkmark & -- & \checkmark & $\times$ & \checkmark & --\\
+Realism--boundary ranking \citep{yu2026rubric} & \checkmark & \checkmark & -- & $\times$ & $\times$ & $\times$\\
+\textbf{\sepa{} (this work)} & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark & \checkmark\\
+\bottomrule
+\end{tabularx}
+\end{table}

@@ -1,0 +1,95 @@
+\documentclass[11pt]{article}
+
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{amsmath,amssymb}
+\usepackage{enumitem}
+\usepackage{float}
+\usepackage{placeins}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning, fit, shapes.geometric}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\setlength{\emergencystretch}{2em}
+
+\graphicspath{{figures/}}
+\newcommand{\sepa}{\textsc{SepAware}}
+\newcommand{\tstr}{\textsc{TSTR}}
+\newcommand{\sr}{Synthetic$\rightarrow$Real}
+\newcommand{\NA}{--}
+
+\newcommand{\review}[1]{{\textbf{\color{red}{#1}}}}
+\newcommand{\alex}[1]{{\color{red}[Alex: #1]}}
+
+
+\title{Separability-Aware Curation of Synthetic Health Data:\\Conditional Utility, Coverage, and Calibration in Minority-Class Prediction}
+\author{
+Oluwatoyin Joy Omole$^{1}$,
+Alexandre Magno de Sousa$^{1}$,
+Marcos André Gonçalves$^{1}$,\\
+Jussara M. Almeida$^{1}$\\
+\small $^{1}$Graduate Program in Computer Science, Universidade Federal de Minas Gerais, Belo Horizonte, Brazil
+}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\textbf{Background:} Synthetic health data may support model development when real records cannot leave a trusted environment, but a synthetic data generator can produce a large candidate pool without preserving the class-conditional structure required for minority-case detection. Evaluation commonly treats generation as the final step and does not isolate the effect of curating which synthetic records are retained.
+
+\textbf{Objective:} We tested when separability-aware post-generation curation improves Train-on-Synthetic, Test-on-Real (TSTR) minority classification relative to matched standard sampling, and whether gains are accompanied by losses in coverage or calibration.
+
+\textbf{Methods:} We organized the study as Generate--Curate--Decide. As the generator, we used a fixed Conditional Tabular Generative Adversarial Network (CTGAN) that produced a fivefold class-conditional candidate pool. Next, our proposal, Separability-Aware Curation of Synthetic Data  (\sepa{}), curated records using epsilon-Pareto ordering of class-conditional realism, cross-fitted separability, and prespecified profile compatibility, followed by a diversity repair that require at least 80\% of the matched standard-sampling diversity. Logistic Regression, Random Forest, and CatBoost learned operating thresholds from grouped out-of-fold predictions on synthetic training data only. Thus, four outcome tasks were evaluated, with and without separability-aware post-generation curation: Vigitel obesity, Vigitel current smoking, COVID-19 hospital mortality, and kidney-cohort 365-day mortality. The Vigitel tasks share a single data source. The candidate, endpoint, and inference plan were frozen before the internal locked outcomes were accessed. Minority-class F1 is the primary performance evaluation metric, and Macro-F1, Area under Precision-Recall Curve (AUPRC), calibration, coverage, and diversity are secondary metrics.
+
+\textbf{Results:} Locked minority-class F1 differences %
+% \alex{how this difference is defined? we need to state it here!}
+% [Resolved in current manuscript (repository root)] Abstract now defines the outcome: difference in minority-class F1 between SepAware and Standard CTGAN, averaged over paired models (Methods).
+were 0.006 for COVID-19 (95\% CI $-0.121$ to 0.131; Holm $p=0.925$), 0.056 for kidney mortality (0.013 to 0.107; $p=0.057$), 0.112 for Vigitel obesity (0.074 to 0.150; $p<0.001$), and 0.143 for Vigitel smoking (0.096 to 0.190; $p<0.001$). Both Vigitel effects won all 9 generator-seed--classifier pairs %
+% \alex{this information appears suddenly here, not exist previous information about it, so, it is important to give some context about it! Remember that there are 3 generators seeds $\times$ 3 classifiers for each task!!!}
+% [Resolved in current manuscript (repository root)] Abstract Methods now states that 3 generator seeds x 3 classifiers (LR, RF, CatBoost) give nine paired models per task before any pair count is reported.
+and were accompanied by Macro-F1 and AUPRC gains. Expected calibration error increased by 0.099 and 0.085, respectively%
+% \alex{Why are there two values? This needs to be explained more clearly. How does this work?}
+% [Resolved in current manuscript (repository root)] The two ECE values are no longer in the abstract; calibration is reported per task in Results (RQ2: Coverage, Diversity, and Calibration).
+. In saved-pool diagnostics, curation increased local minority precision but reduced nearest-neighbor recall and rare-mode coverage in all four tasks%
+% \alex{How large are this increase in precision and this reduction in recall? We need the quantitative information.}
+% [Resolved in current manuscript (repository root)] Abstract now quantifies the change: k-NN precision +0.06 to +0.23, coverage +0.08 to +0.18, recall -0.04 to -0.09 (Table of coverage).
+. Progressive replacement of standard-selected rows with \sepa{} rows changed the held-out utility without regenerating the pool, supporting a selection effect while identifying COVID-19 and kidney mortality as boundary conditions.
+
+\textbf{Conclusions:} Post-generation curation can recover decision-useful minority prototypes when the candidate pool contains adequate class-conditional structure, but it is not a universal improvement and does not produce calibrated risk estimates. Utility must be interpreted jointly with support coverage, diversity, and training-budget sensitivity. This internal locked study does not establish external transportability, clinical benefit, or privacy.
+\end{abstract}
+
+% \noindent\textbf{Keywords:} synthetic health data; tabular data; minority-class prediction; candidate selection; CTGAN; train on synthetic test on real; calibration
+
+\noindent\textbf{Keywords:} synthetic health data; CTGAN; candidate selection; separability; post-generation curation; \sepa{}; train on synthetic test on real; calibration; minority-class prediction
+
+\input{sections/01_introduction}
+\input{sections/02_related_work}
+\input{sections/03_methods}
+\input{sections/04_results}
+\input{sections/05_discussion}
+\input{sections/06_limitations_future_work}
+\input{sections/07_conclusion}
+\input{sections/08_declarations}
+
+\section*{Abbreviations}
+\begin{description}[leftmargin=3cm]
+\item[AUPRC] area under the precision-recall curve
+\item[AUROC] area under the receiver operating characteristic curve
+\item[CTGAN] conditional tabular generative adversarial network
+\item[ECE] expected calibration error
+\item[TSTR] train on synthetic, test on real
+\end{description}
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

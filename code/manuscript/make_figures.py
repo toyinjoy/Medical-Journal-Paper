@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Figures for manuscript_v2 from results/rebuild (no new modeling).
+"""Figures for the manuscript (repository root) from results/rebuild (no new modeling).
 
 fig2_effects.pdf     minority-F1 difference (SepAware - Standard): locked fold, nested pooled, per outer fold
 fig3_budget.pdf      minority-F1 vs CTGAN epochs (locked), with train-on-real and all-positive references
@@ -21,7 +21,7 @@ sys.path.insert(0, str(ROOT / "code" / "src")); sys.path.insert(0, str(ROOT / "c
 from analyze_nested import minority, pooled  # noqa: E402
 
 RES = ROOT / "results" / "rebuild"
-OUT = ROOT / "manuscript_v2" / "figures"
+OUT = ROOT / "figures"
 TASKS = ["vigitel_obesity", "vigitel_smoking", "kidney_mortality", "covid_mortality"]
 LABEL = {"vigitel_obesity": "Vigitel obesity", "vigitel_smoking": "Vigitel smoking",
          "kidney_mortality": "Kidney mortality", "covid_mortality": "COVID-19 mortality"}

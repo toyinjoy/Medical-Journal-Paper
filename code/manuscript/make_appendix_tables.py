@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Appendix tables for manuscript_v2, generated from results/rebuild."""
+"""Appendix tables for the manuscript (repository root), generated from results/rebuild."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -8,7 +8,7 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[2]
 RES = ROOT / "results" / "rebuild"
-OUT = ROOT / "manuscript_v2" / "tables"
+OUT = ROOT / "tables"
 TASKS = ["vigitel_obesity", "vigitel_smoking", "kidney_mortality", "covid_mortality"]
 LABEL = {"vigitel_obesity": "Obesity", "vigitel_smoking": "Smoking", "kidney_mortality": "Kidney", "covid_mortality": "COVID-19"}
 CLF = {"LogisticRegression": "Logistic regression", "RandomForest": "Random forest", "CatBoost": "CatBoost"}
