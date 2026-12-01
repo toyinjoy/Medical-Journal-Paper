@@ -3,7 +3,9 @@
 
 \subsection{Study design: Generate--Curate--Decide}
 
-The primary study is a matched-pool, internal locked evaluation of synthetic-only training. The generator family, candidate definition, primary endpoint, success rule, and inference plan were frozen before locked outcomes were accessed. Standard CTGAN and \sepa{} used the same fitted generator, pool, class quotas, downstream models, and training-only threshold policy, only row curation differed. Figure~\ref{fig:gcd} shows the conceptual and experimental separation. \alex{It is also necessary to describe this figure and its elements. In addition, what is the definition of the OOF acronym? I infer that it refers to out-of-fold; is that correct? In the figure description, it is necessary to define it.}
+The primary study is a matched-pool, internal locked evaluation of synthetic-only training. The generator family, candidate definition, primary endpoint, success rule, and inference plan were frozen before locked outcomes were accessed. Standard CTGAN and \sepa{} used the same fitted generator, pool, class quotas, downstream models, and training-only threshold policy, only row curation differed. Figure~\ref{fig:gcd} shows the conceptual and experimental separation.%
+% \alex{It is also necessary to describe this figure and its elements. In addition, what is the definition of the OOF acronym? I infer that it refers to out-of-fold; is that correct? In the figure description, it is necessary to define it.}
+% [Resolved in manuscript_v2] Text now walks through the figure (Generate, Curate, Decide and the RQ located at each); the caption defines OOF as out-of-fold.
 
 \begin{figure}[htbp]
 \centering
@@ -31,7 +33,13 @@ The primary study is a matched-pool, internal locked evaluation of synthetic-onl
 
 \subsection{Outcome Tasks}
 
-Four binary classification tasks from three health-data sources were used as follows. Vigitel obesity and current smoking share one Brazilian telephone-surveillance source and are not independent cohorts \citep{bernal2017}. The COVID-19 task contains de-identified hospital admissions \alex{It is very important to put the reference for dataset!}. The kidney task uses a patient-level landmark with predictors constructed before the landmark and recorded mortality within 365 days \alex{It is very important to put the reference for dataset!}. The outcomes span different positive-class frequencies and feature structures, only kidney mortality is below 10\% prevalence, so we use \emph{minority outcome} rather than treating every task as rare. Table~\ref{tab:datasets} shows the main characteristics of each type of classification task, including sample size ($n$), the number and rate of positive cases, feature dimensionality, and structural characteristics.
+Four binary classification tasks from three health-data sources were used as follows. Vigitel obesity and current smoking share one Brazilian telephone-surveillance source and are not independent cohorts \citep{bernal2017}. The COVID-19 task contains de-identified hospital admissions%
+% \alex{It is very important to put the reference for dataset!}
+% [Open in manuscript_v2] dataset reference for the COVID-19 cohort to be supplied by the authors; marked placeholder in the text.
+. The kidney task uses a patient-level landmark with predictors constructed before the landmark and recorded mortality within 365 days%
+% \alex{It is very important to put the reference for dataset!}
+% [Open in manuscript_v2] dataset reference for the kidney cohort to be supplied by the authors; marked placeholder in the text.
+. The outcomes span different positive-class frequencies and feature structures, only kidney mortality is below 10\% prevalence, so we use \emph{minority outcome} rather than treating every task as rare. Table~\ref{tab:datasets} shows the main characteristics of each type of classification task, including sample size ($n$), the number and rate of positive cases, feature dimensionality, and structural characteristics.
 
 \begin{table}[htbp]
 \centering
@@ -50,11 +58,23 @@ Vigitel smoking & 5,000 & 616 & 12.3\% & 27 & Survey task with several high-card
 \end{tabularx}
 \end{table}
 
-Missing numerical values were replaced by training-set medians, binary values were normalized to $\{0, 1\}$ \alex{This phrase is a little bit confuse, how binary values were normalized to values between 0 an 1? In addition, what does support the decision of use median to fill missing numerical values? Did you make some tests for this?}. All preprocessing, generator fitting, scoring, curation, threshold selection, and classifier fitting occurred inside the training partition. Generated numerical values were clipped to real-training ranges and binary fields were rounded and clipped \alex{I did not understand the last part about binary fields, how is it?}. No held-out feature or outcome fitted preprocessing parameters \alex{This last sentence is confusing. I do not understand it. Can you rewrite it?}.
+Missing numerical values were replaced by training-set medians, binary values were normalized to $\{0, 1\}$%
+% \alex{This phrase is a little bit confuse, how binary values were normalized to values between 0 an 1? In addition, what does support the decision of use median to fill missing numerical values? Did you make some tests for this?}
+% [Resolved in manuscript_v2] Rewritten: binary predictors are stored as 0/1; missing rates reported; median (= most frequent value for binary) justified; missing-indicator sensitivity analysis added (Appendix, Missing-Data Sensitivity).
+. All preprocessing, generator fitting, scoring, curation, threshold selection, and classifier fitting occurred inside the training partition. Generated numerical values were clipped to real-training ranges and binary fields were rounded and clipped%
+% \alex{I did not understand the last part about binary fields, how is it?}
+% [Resolved in manuscript_v2] Rewritten in plain terms: generated binary values rounded to 0 or 1; generated numerical values outside the real training range set to the nearest end of the range.
+. No held-out feature or outcome fitted preprocessing parameters%
+% \alex{This last sentence is confusing. I do not understand it. Can you rewrite it?}
+% [Resolved in manuscript_v2] Replaced by 'Every operation that learns from data ... was performed inside the training partition of the corresponding split.'
+.
 
 \subsection{Partition Roles and Leakage Control}
 
-Each task was partitioned once by five-way stratified group splitting: fold 0 was locked, fold 1 was reserved for confirmation, and folds 2--4 were used for screening. Records with identical feature profiles \alex{What is an ``identical feature profiles''? Does it refer only to profiles that contain exactly the same values, or also to those with the closest values?} were kept in the same group to prevent exact-profile leakage. Final locked training combined the screening and confirmation partitions. In turn, the locked test contained: ($i$) 67 records for COVID-19; ($ii$) 817 records for kidney-cohort; ($iii$) 998 records for Vigitel-obesity; and ($iv$) 1,000 records for Vigitel-smoking. Feature-profile groups are leakage safeguards rather than verified patient identifiers. The source datasets had also been explored in earlier research, so the lock is internal and untouched by this study's final selection, not an external validation cohort.
+Each task was partitioned once by five-way stratified group splitting: fold 0 was locked, fold 1 was reserved for confirmation, and folds 2--4 were used for screening. Records with identical feature profiles %
+% \alex{What is an ``identical feature profiles''? Does it refer only to profiles that contain exactly the same values, or also to those with the closest values?}
+% [Resolved in manuscript_v2] Defined: exactly the same value on every predictor; similar but not identical records were not grouped.
+were kept in the same group to prevent exact-profile leakage. Final locked training combined the screening and confirmation partitions. In turn, the locked test contained: ($i$) 67 records for COVID-19; ($ii$) 817 records for kidney-cohort; ($iii$) 998 records for Vigitel-obesity; and ($iv$) 1,000 records for Vigitel-smoking. Feature-profile groups are leakage safeguards rather than verified patient identifiers. The source datasets had also been explored in earlier research, so the lock is internal and untouched by this study's final selection, not an external validation cohort.
 
 \subsection{Generate: Fixed CTGAN Candidate Pools}
 
