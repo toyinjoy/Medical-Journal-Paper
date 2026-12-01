@@ -1,5 +1,69 @@
 \section{Methods}
 \label{sec:methods}
+%% ---------------------------------------------------------------------------
+%% Alex's September 2026 review notes on this section, restored as comments.
+%% They refer to an earlier version of the text; line numbers are of that version.
+%% Original extraction: ALEX_INLINE_COMMENTS.md. Current notes appear inline below.
+%% ---------------------------------------------------------------------------
+% [Alex review, Sept 2026, #38, sections/03_methods.tex former line 6] We need to add a paragraph that makes an introduction of this section! It is very important to give a overall view of section for readers!!! Beyond that, a introductory paragraph organizes the topics that will be described in this section.
+% Resolved: Methods opens with an overview paragraph and Figure 1.
+% [Alex review, Sept 2026, #39, sections/03_methods.tex former line 8] Important note: we need to add an introductory paragraph for each of the following subsections to explain its purpose in these major sections; the title alone is not sufficient to do this.
+% Resolved: Subsections begin by stating their purpose.
+% [Alex review, Sept 2026, #40, sections/03_methods.tex former line 15] Would not it be ``\textit{dyslipidemia}''
+% Resolved: Spelled 'dyslipidemia'.
+% [Alex review, Sept 2026, #41, sections/03_methods.tex former line 15] How many predictors are in the Vigitel dataset? Are all of them used? We need to emphasize this here.
+% Resolved: All predictors are listed with counts (15 for obesity, 27 for smoking).
+% [Alex review, Sept 2026, #42, sections/03_methods.tex former line 33] We need to include a paragraph that makes reference to Table 1 which summarizes the information about datasets!
+% Resolved: Datasets table (tab:datasets) introduced in the text.
+% [Alex review, Sept 2026, #43, sections/03_methods.tex former line 37] This table should be referenced in the text!
+% Resolved: Datasets table referenced in the text.
+% [Alex review, Sept 2026, #44, sections/03_methods.tex former line 54] We need to add information about what is the type of cross-validation used before to do mention about the stratification of folds. For example: For the experiments, we use a 5-fold cross-validation.
+% Resolved: Five-fold stratified group splitting is stated before stratification details.
+% [Alex review, Sept 2026, #45, sections/03_methods.tex former line 54] how the continous variables are scaled? What is the type of scale used here?
+% Resolved: Logistic regression uses inputs standardized with training statistics; distances use range scaling (Methods).
+% [Alex review, Sept 2026, #46, sections/03_methods.tex former line 54] wouldn't it be ``hold-out'' instead ``held-out''? In general, it is more common to use ``hold-out''. We need to revise/replace the use of this terms in all text.
+% Resolved: 'held-out' kept as the standard adjective (decision recorded in the September resolution log).
+% [Alex review, Sept 2026, #47, sections/03_methods.tex former line 56] I think the word ``factorial'' should not be used here, the correct term is simply ``fold.''
+% Resolved: Term removed.
+% [Alex review, Sept 2026, #48, sections/03_methods.tex former line 56] Note to me: Pay attention here!!!
+% Resolved: Reviewer's own reminder; no action needed.
+% [Alex review, Sept 2026, #49, sections/03_methods.tex former line 56] It is really need to use the term ``laboratory''?
+% Resolved: Term removed.
+% [Alex review, Sept 2026, #50, sections/03_methods.tex former line 58] I think that work ``\textit{notebook}'' it is not necessary here!
+% Resolved: Term removed.
+% [Alex review, Sept 2026, #51, sections/03_methods.tex former line 70] The term minority is not common in machine learning are, do you want to say ``micro'' in the sense of global metrics?
+% Resolved: 'minority-class' kept as the established term for the less frequent (positive) class; 'positive class' used where clearer.
+% [Alex review, Sept 2026, #52, sections/03_methods.tex former line 70] I did not understand this phrase, can you explain it better?
+% Resolved: Passage rewritten; the original sentence no longer exists.
+% [Alex review, Sept 2026, #53, sections/03_methods.tex former line 75] we need to explain what is this, for instance, whether is this a version or library of to explain the acronym, that is, Synthetic Data Vault - SDV.
+% Resolved: SDV defined as Synthetic Data Vault, version 1.17.2.
+% [Alex review, Sept 2026, #54, sections/03_methods.tex former line 75] what is ``\textit{earlier analysis}''? what means it here?
+% Resolved: Rewritten as 'our earlier development experiments on the same tasks', not used as evidence.
+% [Alex review, Sept 2026, #55, sections/03_methods.tex former line 85] It was missing the definition of what lambda parameters are, that is, $\lambda_{sep}$ and $\lambda_{anchor}$!!!
+% Resolved: Lambda-weighted design is no longer part of the paper; not applicable.
+% [Alex review, Sept 2026, #56, sections/03_methods.tex former line 135] why use the word ``attack'' here?
+% Resolved: 'attack' is the standard privacy term (membership and attribute inference attacks); kept.
+% [Alex review, Sept 2026, #57, sections/03_methods.tex former line 140] It is necessary to define the acronym!
+% Resolved: Acronyms are defined at first use in the rewritten passage.
+% [Alex review, Sept 2026, #58, sections/03_methods.tex former line 145] Would be interesting to add a paragraph to describe the type of factorial experiments beyond the title of this section and, hence, to add some referentes!
+% Resolved: Factorial design is no longer part of the paper; not applicable.
+% [Alex review, Sept 2026, #59, sections/03_methods.tex former line 153] The equation is bit confusing, we should define each variable for factorial model equation, for example, we need to explain what is $i$, $j$, $k$, $q_A$, $A_i$, etc...
+% Resolved: Factorial model is no longer part of the paper; not applicable.
+% [Alex review, Sept 2026, #60, sections/03_methods.tex former line 157] include references!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #61, sections/03_methods.tex former line 157] include references!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #62, sections/03_methods.tex former line 157] include references!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #63, sections/03_methods.tex former line 157] include references!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #64, sections/03_methods.tex former line 157] include references!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #65, sections/03_methods.tex former line 164] Wouldn't it be better to use ``replications''??
+% Resolved: Factorial design is no longer part of the paper; not applicable.
+% [Alex review, Sept 2026, #66, sections/03_methods.tex former line 176] As previously mentioned, we need to check the term ``minority''.
+% Resolved: See note on 'minority' above: kept as the established term.
+%% --- end of September notes ---
 
 This section describes the study design, the four outcome tasks, the three stages of the Generate--Curate--Decide protocol, the evaluation designs used to answer the research questions, and the statistical analysis. All analyses were implemented in a single version-controlled code base; the analysis protocol and each later addendum were committed before the corresponding analysis was run (Section~\ref{sec:reproducibility}).
 
@@ -8,6 +72,8 @@ This section describes the study design, the four outcome tasks, the three stage
 
 The study compares two ways of building a synthetic training set from the same generated candidates. In the comparator, Standard CTGAN, the required number of records per class is drawn at random from a CTGAN candidate pool. In \sepa{}, the same number of records per class is selected from the same pool by separability-aware curation. The generator fit, the candidate pool, the class counts, the downstream classifiers, and the threshold rule are shared, so the only difference between the paired training sets is which candidates were retained. The design is therefore a matched-pool contrast rather than a comparison between independently trained generators.
 
+% [Alex review, Overleaf sections/03_methods.tex:6] It is also necessary to describe this figure and its elements. In addition, what is the definition of the OOF acronym? I infer that it refers to out-of-fold; is that correct? In the figure description, it is necessary to define it.
+% Resolved: Text now walks through the figure (Generate, Curate, Decide and the RQ located at each); the caption defines OOF as out-of-fold.
 Figure~\ref{fig:gcd} summarizes the protocol and locates each research question. The \emph{Generate} stage fits CTGAN inside the training partition and produces an oversized class-conditional candidate pool (RQ3 concerns the conditions under which this pool contains usable signal). The \emph{Curate} stage selects records from the pool (RQ2 concerns what curation selects and what it loses). The \emph{Decide} stage trains classifiers on the selected synthetic records only and learns their operating threshold from synthetic data; real held-out outcomes are used only after these three stages are fixed (RQ1 concerns the resulting minority-class detection in real patients).
 
 \begin{figure}[htbp]
@@ -47,9 +113,13 @@ We used four binary prediction tasks from three health data sources for developm
 
 \emph{Vigitel obesity} and \emph{Vigitel current smoking} come from Vigitel, the Brazilian telephone-based surveillance system of risk and protective factors for chronic diseases \citep{bernal2017}. The obesity task uses the survey's obesity indicator as the outcome and 15 predictors: age, sex, current and former smoking, physical inactivity, two leisure-time physical activity indicators, self-reported diabetes, hypertension and dyslipidemia, four dietary indicators, and years of schooling. The smoking task uses current smoking as the outcome and 27 predictors describing household sanitation and socioeconomic status, alcohol use, demographic and household characteristics, diet, physical activity in leisure, work, transport and domestic domains, television time, self-reported diabetes and hypertension, and self-rated health. All predictors available in the analytic extracts were used except identifiers and survey-year, city and cluster-label fields. The two Vigitel tasks share a source and are not treated as independent replications.
 
-\emph{COVID-19 hospital mortality} uses a de-identified institutional cohort of 334 hospital admissions of patients with COVID-19, with recorded in-hospital death as the outcome. Its 33 predictors are age, sex, alcohol use, smoking, 14 grouped reasons for admission, the number of comorbidities and 14 individual comorbidities. Treatment, discharge and length-of-stay fields were excluded to prevent leakage.
+% [Alex review, Overleaf sections/03_methods.tex:34] It is very important to put the reference for dataset!
+% Status: OPEN: dataset reference for the COVID-19 cohort to be supplied by the authors; marked placeholder in the text.
+\emph{COVID-19 hospital mortality} uses a de-identified institutional cohort of 334 hospital admissions of patients with COVID-19 \textbf{[dataset reference to be added]}, with recorded in-hospital death as the outcome. Its 33 predictors are age, sex, alcohol use, smoking, 14 grouped reasons for admission, the number of comorbidities and 14 individual comorbidities. Treatment, discharge and length-of-stay fields were excluded to prevent leakage.
 
-\emph{Kidney-cohort 365-day mortality} was constructed from the longitudinal event log of a kidney-care cohort of 67,267 patients. For each patient, a landmark was set 365 days after the first recorded event. Patients were eligible if they were alive at the landmark and either died within the following 365 days or had recorded activity through the end of that horizon. The outcome is recorded death within 365 days after the landmark. Fifteen predictors summarize events before the landmark: total, distinct and active-day event counts; diagnosis and medication counts; hemodialysis and peritoneal dialysis counts; counts of three chronic kidney disease diagnosis codes; kidney transplant status and transplant-related events; vascular access procedures; hospitalizations; and erythropoietin administrations. No event at or after the landmark contributes to a predictor.
+% [Alex review, Overleaf sections/03_methods.tex:34] It is very important to put the reference for dataset!
+% Status: OPEN: dataset reference for the kidney cohort to be supplied by the authors; marked placeholder in the text.
+\emph{Kidney-cohort 365-day mortality} was constructed from the longitudinal event log of a kidney-care cohort of 67,267 patients \textbf{[dataset reference to be added]}. For each patient, a landmark was set 365 days after the first recorded event. Patients were eligible if they were alive at the landmark and either died within the following 365 days or had recorded activity through the end of that horizon. The outcome is recorded death within 365 days after the landmark. Fifteen predictors summarize events before the landmark: total, distinct and active-day event counts; diagnosis and medication counts; hemodialysis and peritoneal dialysis counts; counts of three chronic kidney disease diagnosis codes; kidney transplant status and transplant-related events; vascular access procedures; hospitalizations; and erythropoietin administrations. No event at or after the landmark contributes to a predictor.
 
 For external replication, we added two tasks from the 2023 Behavioral Risk Factor Surveillance System (BRFSS), the United States telephone survey of adult health behaviors and chronic conditions conducted by the Centers for Disease Control and Prevention, on which the Vigitel system was modeled. \emph{BRFSS obesity} uses body mass index $\ge30$ kg/m$^2$ as the outcome and 11 predictors covering the Vigitel obesity domains available in the 2023 survey: age, sex, current and former smoking, no leisure-time physical activity, meeting the aerobic and the muscle-strengthening guidelines, diabetes, hypertension, high cholesterol and education; the 2023 survey has no diet module. \emph{BRFSS current smoking} uses current smoking as the outcome and 16 predictors: age, sex, marital status, education, income, home tenure, employment, adults in the household, binge and heavy drinking, no leisure-time physical activity, meeting the aerobic guideline, diabetes, hypertension, fair or poor self-rated health and health insurance. No tobacco, e-cigarette, cannabis or smoking-related disease variables were used. Don't-know and refused answers were treated as missing, and survey weights were not used.
 
@@ -78,16 +148,24 @@ BRFSS smoking & 5,000 & 550 (11.0) & 16 & five folds & -- & External replication
 \subsection{Partitions, Preprocessing, and Leakage Control}
 \label{sec:partitions}
 
-Each task was partitioned once into five folds by stratified group five-fold splitting, with groups defined by exact feature profiles so that records with identical predictor values never appear on both sides of a split. Fold~0 is the locked test partition. For development, models were trained on folds 2--4 and tested on fold~1. For the locked evaluation, models were trained on folds 1--4 and tested once on fold~0. The same five folds define the outer loop of the nested cross-validation (Section~\ref{sec:nested}). The partition vectors are stored as cryptographic hashes and verified at every run. Because repeated count profiles are grouped, the kidney folds are unequal in size (817, 906, 2,010, 34 and 1,233 records).
+% [Alex review, Overleaf sections/03_methods.tex:57] What is an ``identical feature profiles''? Does it refer only to profiles that contain exactly the same values, or also to those with the closest values?
+% Resolved: Defined: exactly the same value on every predictor; similar but not identical records were not grouped.
+Each task was partitioned once into five folds by stratified group five-fold splitting, with groups defined by exact feature profiles: records with exactly the same value on every predictor formed one group, so that such records never appear on both sides of a split. Records with similar but not identical values were not grouped. Fold~0 is the locked test partition. For development, models were trained on folds 2--4 and tested on fold~1. For the locked evaluation, models were trained on folds 1--4 and tested once on fold~0. The same five folds define the outer loop of the nested cross-validation (Section~\ref{sec:nested}). The partition vectors are stored as cryptographic hashes and verified at every run. Because repeated count profiles are grouped, the kidney folds are unequal in size (817, 906, 2,010, 34 and 1,233 records).
 
-Missing numerical values were imputed with the training-partition median. Binary fields were coded $\{0,1\}$. Standardization, where a method required it, used training-partition statistics only. Every operation that learns from data, including imputation, generator fitting, candidate scoring, curation, threshold selection and classifier fitting, was performed inside the training partition of the corresponding split.
+% [Alex review, Overleaf sections/03_methods.tex:53] This phrase is a little bit confuse, how binary values were normalized to values between 0 an 1? In addition, what does support the decision of use median to fill missing numerical values? Did you make some tests for this?
+% Resolved: Rewritten: binary predictors are stored as 0/1; missing rates reported; median (= most frequent value for binary) justified; missing-indicator sensitivity analysis added (Appendix, Missing-Data Sensitivity).
+% [Alex review, Overleaf sections/03_methods.tex:53] This last sentence is confusing. I do not understand it. Can you rewrite it?
+% Resolved: Replaced by 'Every operation that learns from data ... was performed inside the training partition of the corresponding split.'
+Binary predictors were stored as 0 (absent) and 1 (present). Missing values occurred only in Vigitel obesity (dyslipidemia 46.8\% of records, leisure-time physical activity 21.3\%) and in the two BRFSS tasks (at most 12.7\% and 17.2\% for any predictor). They were replaced by the training-partition median, which for a binary predictor is its most frequent value. The same imputed records were used by every compared method, so the imputation rule cannot favor one of them. Because missingness was associated with the outcome in Vigitel obesity (obesity prevalence 18.2\% when dyslipidemia was missing against 16.0\% when it was recorded), we repeated the locked analysis of the three affected tasks with a missing-value indicator added for each incomplete predictor, which can retain information carried by the missingness itself in prediction models \citep{groenwold2012,sperrin2020,vansmeden2020mim} (Appendix~\ref{app:imputation}). Standardization, where a method required it, used training-partition statistics only. Every operation that learns from data, including imputation, generator fitting, candidate scoring, curation, threshold selection and classifier fitting, was performed inside the training partition of the corresponding split.
 
 \subsection{Generate: CTGAN Candidate Pools}
 \label{sec:generate}
 
 The generator is the conditional tabular generative adversarial network (CTGAN) \citep{xu2019} as implemented in the Synthetic Data Vault (SDV, version 1.17.2), with its default architecture and optimizer. Predictors with at most ten integer values were declared categorical. CTGAN was fixed as the generator before this study on the basis of our earlier development experiments on the same tasks, in which a preliminary version of the selector was applied to CTGAN and TVAE pools and produced its clearest effects with CTGAN. Those experiments informed the choice of generator and are not used as evidence here.
 
-For each split, three CTGAN models with different seeds were fitted to the real training partition. The training budget (30 epochs) was chosen on the development split by a rule fixed in advance (Section~\ref{sec:locked}); 100 and 300 epochs were evaluated as sensitivity analyses. Class-conditional candidates were obtained by rejection sampling: unconditional samples were drawn and kept when the generated label matched the requested class. Numerical values were clipped to the training range and binary values were rounded. For each class $c$ with $q_c$ real training records, the pool contained $5q_c$ candidates in a fixed random order. Standard CTGAN takes the first $q_c$ candidates of each class, which is a uniform random sample of the pool; \sepa{} selects $q_c$ candidates per class from the same $5q_c$. Both synthetic training sets therefore reproduce the real class counts.
+% [Alex review, Overleaf sections/03_methods.tex:53] I did not understand the last part about binary fields, how is it?
+% Resolved: Rewritten in plain terms: generated binary values rounded to 0 or 1; generated numerical values outside the real training range set to the nearest end of the range.
+For each split, three CTGAN models with different seeds were fitted to the real training partition. The training budget (30 epochs) was chosen on the development split by a rule fixed in advance (Section~\ref{sec:locked}); 100 and 300 epochs were evaluated as sensitivity analyses. Class-conditional candidates were obtained by rejection sampling: unconditional samples were drawn and kept when the generated label matched the requested class. Generated values were then mapped to values that can occur in the real data: a generated value of a binary predictor was rounded to 0 or 1, and a generated numerical value outside the range observed in the real training partition was set to the nearest end of that range. For each class $c$ with $q_c$ real training records, the pool contained $5q_c$ candidates in a fixed random order. Standard CTGAN takes the first $q_c$ candidates of each class, which is a uniform random sample of the pool; \sepa{} selects $q_c$ candidates per class from the same $5q_c$. Both synthetic training sets therefore reproduce the real class counts.
 
 \subsection{Curate: Separability-Aware Selection}
 \label{sec:selection}
@@ -113,14 +191,14 @@ where $d_{\mathrm{miss},j}$ is the distance to the nearest prototype of the othe
 \subsection{Decide: Synthetic-Only Classifiers and Thresholds}
 \label{sec:decide}
 
-Three classifiers were trained on each synthetic training set: logistic regression (L2 penalty, $C=1$, standardized inputs), random forest (300 trees, minimum leaf size 3), and CatBoost \citep{prokhorenkova2018} (300 iterations, depth 4, learning rate 0.05). No class weights were used. Because the probability scale learned from synthetic records need not transfer to real records, a fixed cut-off of 0.5 can produce almost no positive predictions on real data. Each classifier therefore received an operating threshold learned from synthetic data only. Grouped three-fold out-of-fold predictions on the synthetic training set were computed; candidate thresholds were the 1st to 99th percentiles of these predictions and 0.5; thresholds were eligible if the out-of-fold predicted-positive rate lay between one half and twice the training prevalence; the eligible threshold with the highest out-of-fold minority-class F1 was chosen, with balanced accuracy and proximity to 0.5 as tie-breakers. The classifier was then refitted on the whole synthetic training set and applied once to the real test partition.
+Three classifiers were trained on each synthetic training set: logistic regression (L2 penalty, $C=1$, standardized inputs), random forest (300 trees, minimum leaf size 3), and CatBoost \citep{prokhorenkova2018} (300 iterations, depth 4, learning rate 0.05). No class weights were used. Because the probability scale learned from synthetic records need not transfer to real records, a fixed cut-off of 0.5 can produce almost no positive predictions on real data \citep{esposito2021ghost}. Each classifier therefore received an operating threshold learned from synthetic data only. Grouped three-fold out-of-fold predictions on the synthetic training set were computed; candidate thresholds were the 1st to 99th percentiles of these predictions and 0.5; thresholds were eligible if the out-of-fold predicted-positive rate lay between one half and twice the training prevalence; the eligible threshold with the highest out-of-fold minority-class F1 was chosen, with balanced accuracy and proximity to 0.5 as tie-breakers. The classifier was then refitted on the whole synthetic training set and applied once to the real test partition.
 
 As a sensitivity analysis of the downstream learner, we added TabPFN \citep{hollmann2025}, a transformer pretrained on synthetic tabular tasks that performs in-context prediction without task-specific training. We used version~2.6 of the classifier weights on CPU with eight ensemble members and otherwise default settings, and applied the same synthetic-only threshold rule.
 
 \subsection{Outcomes}
 \label{sec:outcomes}
 
-The primary outcome is the F1 score of the minority (positive) class on real held-out records, which summarizes detection of the outcome at the learned operating point. Secondary outcomes are macro-averaged F1 (the mean of positive- and negative-class F1), minority-class precision and recall, balanced accuracy, the area under the precision--recall curve (AUPRC), the area under the receiver operating characteristic curve, the Brier score, expected calibration error (ECE; ten equal-width bins), and the calibration intercept and slope obtained by logistic recalibration \citep{vancalster2019}. AUPRC measures ranking independently of the threshold, and its chance level equals the test prevalence \citep{saito2015}. The learned threshold is a training-derived operating point, not a clinically validated decision threshold.
+The primary outcome is the F1 score of the minority (positive) class on real held-out records, which summarizes detection of the outcome at the learned operating point. Secondary outcomes are macro-averaged F1 (the mean of positive- and negative-class F1), minority-class precision and recall, balanced accuracy, the area under the precision--recall curve (AUPRC), the area under the receiver operating characteristic curve, the Brier score, expected calibration error (ECE; ten equal-width bins), and the calibration intercept and slope obtained by logistic recalibration \citep{vancalster2019}. AUPRC measures ranking independently of the threshold, and its chance level equals the test prevalence \citep{saito2015}. Calibration denotes the agreement between predicted risks and observed outcome frequencies; in a well-calibrated model, about 20\% of records assigned a risk of 0.2 have the outcome \citep{vancalster2019}. The learned threshold is a training-derived operating point, not a clinically validated decision threshold.
 
 \subsection{Evaluation Designs}
 \label{sec:evaluation}

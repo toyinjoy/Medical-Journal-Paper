@@ -1,0 +1,10 @@
+{
+  "task": "vigitel_obesity",
+  "seed": 2,
+  "indicators": [
+    "ati_livre",
+    "dislipidemia",
+    "years_schooling"
+  ],
+  "seconds": 46.6
+}

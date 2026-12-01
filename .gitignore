@@ -24,3 +24,4 @@ results/brfss/_predictions/
 *.bbl
 *.blg
 *.out
+results/rebuild/imputation/units/*/*/predictions.npz

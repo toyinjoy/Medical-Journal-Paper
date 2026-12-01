@@ -1,0 +1,19 @@
+\begin{table}[htbp]
+\centering
+\caption{Missing-data sensitivity analysis on the locked partition of the three tasks with missing predictor values. Median: training-partition median imputation, as in all other analyses. Median + indicators: the same imputation with a binary missing-value indicator added for every incomplete predictor (3, 9 and 14 indicators). Difference: \sepa{} minus Standard minority-class F1, mean of nine paired models, with feature-group bootstrap 95\% CI; $p$: Holm-adjusted record-level prediction-swap test.}
+\label{tab:app-imputation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrlrrr}
+\toprule
+Task & Imputation & Std & \sepa{} & Difference (95\% CI) & Wins & $p$ & $\Delta$Macro-F1\\
+\midrule
+Vigitel obesity & Median (primary) & 0.204 & 0.329 & 0.125 (0.088, 0.163) & 9/9 & $<$0.001 & 0.045\\
+ & + indicators & 0.195 & 0.335 & 0.139 (0.096, 0.181) & 9/9 & $<$0.001 & 0.057\\
+BRFSS obesity & Median (primary) & 0.443 & 0.498 & 0.055 (0.025, 0.083) & 9/9 & $<$0.001 & 0.168\\
+ & + indicators & 0.438 & 0.520 & 0.082 (0.055, 0.108) & 9/9 & $<$0.001 & 0.159\\
+BRFSS smoking & Median (primary) & 0.164 & 0.336 & 0.172 (0.128, 0.214) & 9/9 & $<$0.001 & 0.075\\
+ & + indicators & 0.143 & 0.321 & 0.178 (0.133, 0.222) & 9/9 & $<$0.001 & 0.063\\
+\bottomrule
+\end{tabular}
+\end{table}

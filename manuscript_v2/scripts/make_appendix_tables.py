@@ -161,5 +161,23 @@ def cutoff():
           "Task & Threshold & Real & Std & \\sepa{} & Real & Std & \\sepa{}", rows, "llrrrrrr")
 
 
+def imputation():
+    d = pd.read_csv(RES / "imputation" / "imputation_comparison.csv")
+    names = {"vigitel_obesity": "Vigitel obesity", "brfss_obesity": "BRFSS obesity", "brfss_smoking": "BRFSS smoking"}
+    rows = []
+    for t in names:
+        for v, label in (("median_only", "Median (primary)"), ("missing_indicator", "+ indicators")):
+            r = d[(d.task == t) & (d.variant == v)].iloc[0]
+            rows.append([names[t] if v == "median_only" else "", label, f(r.standard_minority_f1), f(r.sepaware_minority_f1),
+                         f"{f(r.difference_minority_f1)} ({f(r.ci_low)}, {f(r.ci_high)})", f"{int(r.wins)}/9", p(r.p_holm),
+                         f(r.difference_macro_f1)])
+    table("app_imputation", "Missing-data sensitivity analysis on the locked partition of the three tasks with missing predictor "
+          "values. Median: training-partition median imputation, as in all other analyses. Median + indicators: the same "
+          "imputation with a binary missing-value indicator added for every incomplete predictor (3, 9 and 14 indicators). "
+          "Difference: \\sepa{} minus Standard minority-class F1, mean of nine paired models, with feature-group bootstrap 95\\% CI; "
+          "$p$: Holm-adjusted record-level prediction-swap test.", "tab:app-imputation",
+          "Task & Imputation & Std & \\sepa{} & Difference (95\\% CI) & Wins & $p$ & $\\Delta$Macro-F1", rows, "llrrlrrr", sep=3)
+
+
 if __name__ == "__main__":
-    by_classifier(); budget(); inner_scores(); earlier(); tabpfn(); cutoff()
+    by_classifier(); budget(); inner_scores(); earlier(); tabpfn(); cutoff(); imputation()

@@ -1,0 +1,21 @@
+{
+  "task": "brfss_smoking",
+  "seed": 0,
+  "indicators": [
+    "marital",
+    "education",
+    "income",
+    "home_tenure",
+    "employment",
+    "adults_in_household",
+    "binge_drinking",
+    "heavy_drinking",
+    "no_leisure_activity",
+    "meets_aerobic_guideline",
+    "diabetes",
+    "hypertension",
+    "fair_poor_health",
+    "health_insurance"
+  ],
+  "seconds": 27.3
+}
