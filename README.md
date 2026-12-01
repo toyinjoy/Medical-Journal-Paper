@@ -25,6 +25,7 @@ The outcome tasks are Vigitel obesity, COVID-19 hospital mortality, Vigitel curr
 - `results/rebuild/dev/`, `results/rebuild/locked/`: development and locked results (all budgets, variants, TRTR, chance references, overlap, timing, comparison with the original lock). `results/rebuild/REPORT.md` summarizes them.
 - `results/ctgan_locked/`: the original 2026-10-19 locked results reported by the previous manuscript (`archive/manuscript_v1/`).
 - `results/rebuild/_predictions/` (not committed): per-record predictions with test labels, needed only to recompute the permutation tests.
+- `results/run_units.tar.gz`: the per-run outputs (`units/` folders of the development, locked, nested, TabPFN, mechanism, imputation and BRFSS runs; 1,921 files). They are stored as one archive so the repository stays under Overleaf's file limit. Restore them in place with `tar -xzf results/run_units.tar.gz` before rerunning or re-analyzing those runs.
 
 ## Repository map
 

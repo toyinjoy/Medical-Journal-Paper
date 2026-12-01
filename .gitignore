@@ -25,3 +25,8 @@ results/brfss/_predictions/
 *.blg
 *.out
 results/rebuild/imputation/units/*/*/predictions.npz
+
+# Per-run unit outputs are committed as one archive (results/run_units.tar.gz) to stay
+# under the Overleaf project file limit; extract it to restore them in place.
+results/rebuild/*/units/
+results/brfss/*/units/

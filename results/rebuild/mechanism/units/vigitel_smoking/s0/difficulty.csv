@@ -1,2 +1,0 @@
-task,n_train,n_train_positive,prevalence,n_features,events_per_feature,positive_knn_overlap
-vigitel_smoking,4000,512,0.128,27,18.962962962962962,0.9375

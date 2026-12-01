@@ -1,2 +1,0 @@
-task,n_train,n_train_positive,prevalence,n_features,events_per_feature,positive_knn_overlap
-covid_mortality,267,70,0.26217228464419473,33,2.121212121212121,0.7857142857142857
