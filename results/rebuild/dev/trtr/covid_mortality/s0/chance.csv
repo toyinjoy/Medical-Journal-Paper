@@ -1,2 +1,0 @@
-task,stage,test_n,test_positives,prevalence,chance_auprc,chance_auroc,chance_balanced_accuracy,all_positive_minority_f1,all_positive_macro_f1,prevalence_matched_random_minority_f1
-covid_mortality,dev,68,20,0.29411764705882354,0.29411764705882354,0.5,0.5,0.45454545454545453,0.22727272727272727,0.29411764705882354

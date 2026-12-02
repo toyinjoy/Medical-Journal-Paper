@@ -1,4 +1,0 @@
-task,seed_index,set,n_synthetic_positive,n_real_positive,precision,recall,density,coverage,diversity_ratio,dcr_median,exact_match_fraction,repair_fraction
-vigitel_smoking,0,standard,512,512,0.59375,0.861328125,0.280859375,0.599609375,1.0,3.8649293960349445,0.0,0.0
-vigitel_smoking,0,sepaware,512,512,0.76953125,0.818359375,0.542578125,0.78125,0.9211218736319164,3.4684673966325947,0.0,0.0
-vigitel_smoking,0,pool,2560,512,0.581640625,0.86328125,0.29375,0.89453125,1.0359627907273905,3.891710096740096,0.0,0.0
