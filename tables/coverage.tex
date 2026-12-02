@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\caption{Synthetic positive records relative to real training positives (locked split, mean of three generator seeds; $k=5$ in standardized predictor space). Pool: all $5q_1$ candidate positives. Diversity is relative to Standard CTGAN. DCR: median distance from a synthetic record to its closest real training record.}
+\label{tab:coverage}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llcccccc}
+\toprule
+Task & Set & Precision & Recall & Density & Coverage & Diversity & DCR\\
+\midrule
+\multirow{3}{*}{Obesity} & Standard & 0.672 & 0.891 & 0.387 & 0.556 & 1.000 & 2.09\\
+ & \sepa{} & 0.899 & 0.812 & 0.737 & 0.716 & 0.884 & 1.61\\
+ & Pool & 0.653 & 0.913 & 0.371 & 0.819 & -- & 2.12\\
+\addlinespace
+\multirow{3}{*}{Smoking} & Standard & 0.609 & 0.880 & 0.308 & 0.585 & 1.000 & 3.81\\
+ & \sepa{} & 0.780 & 0.829 & 0.557 & 0.766 & 0.918 & 3.46\\
+ & Pool & 0.614 & 0.870 & 0.317 & 0.874 & -- & 3.82\\
+\addlinespace
+\multirow{3}{*}{Kidney} & Standard & 0.363 & 0.954 & 0.128 & 0.237 & 1.000 & 2.73\\
+ & \sepa{} & 0.506 & 0.918 & 0.221 & 0.341 & 0.822 & 1.99\\
+ & Pool & 0.343 & 0.926 & 0.126 & 0.414 & -- & 2.74\\
+\addlinespace
+\multirow{3}{*}{COVID-19} & Standard & 0.710 & 0.924 & 0.699 & 0.886 & 1.000 & 4.75\\
+ & \sepa{} & 0.771 & 0.838 & 1.195 & 0.962 & 0.931 & 4.38\\
+ & Pool & 0.717 & 0.881 & 0.741 & 1.000 & -- & 4.75\\
+\bottomrule
+\end{tabular}
+\end{table}

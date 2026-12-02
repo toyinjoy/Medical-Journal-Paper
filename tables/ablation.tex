@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\caption{Ablation of the selection criteria on the locked fold (minority-class F1, mean of nine models; 30 epochs). Every variant selects the same number of records per class from the same pool. $R$: realism; $S$: separability; $A$: profile compatibility.}
+\label{tab:ablation}
+\small
+\begin{tabularx}{\textwidth}{Xcccc}
+\toprule
+Selection rule & Vigitel obesity & Vigitel smoking & Kidney mortality & COVID-19 mortality\\
+\midrule
+Standard CTGAN (random) & 0.204 & 0.156 & 0.058 & 0.311\\
+$R$ only & 0.307 & 0.246 & 0.151 & 0.293\\
+$S$ only & 0.333 & 0.280 & 0.151 & 0.293\\
+$A$ only & 0.301 & 0.242 & 0.153 & 0.371\\
+Weighted sum $R+S+0.5A$ & 0.332 & 0.277 & 0.173 & 0.321\\
+Pareto $R,S$ with repair & 0.330 & 0.278 & 0.126 & 0.258\\
+Pareto $R,S,A$ without repair & 0.329 & 0.278 & 0.168 & 0.327\\
+\sepa{} (Pareto $R,S,A$ with repair; frozen) & 0.329 & 0.278 & 0.145 & 0.365\\
+\bottomrule
+\end{tabularx}
+\end{table}

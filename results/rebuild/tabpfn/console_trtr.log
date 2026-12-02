@@ -1,0 +1,4 @@
+{"time": "2026-11-27T06:15:08", "unit": ["vigitel_obesity", "4"], "status": "ok", "done": 1, "total": 4, "message": "vigitel_obesity trtr: minority-F1 0.338"}
+{"time": "2026-11-27T06:20:06", "unit": ["vigitel_smoking", "4"], "status": "ok", "done": 2, "total": 4, "message": "vigitel_smoking trtr: minority-F1 0.348"}
+{"time": "2026-11-27T06:20:38", "unit": ["covid_mortality", "4"], "status": "ok", "done": 3, "total": 4, "message": "covid_mortality trtr: minority-F1 0.364"}
+{"time": "2026-11-27T06:23:21", "unit": ["kidney_mortality", "4"], "status": "ok", "done": 4, "total": 4, "message": "kidney_mortality trtr: minority-F1 0.207"}

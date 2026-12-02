@@ -1,0 +1,3 @@
+variant,quota,pool_size,repair_fraction,diversity_ratio,exact_duplicate_fraction
+standard,3761,18805,0.0,1.0,0.0
+sepaware,3761,18805,0.0,0.8000321393603328,0.0018612071257644244

@@ -1,29 +1,106 @@
 \section{Introduction}
 \label{sec:introduction}
+%% ---------------------------------------------------------------------------
+%% Alex's September 2026 review notes on this section, restored as comments.
+%% They refer to an earlier version of the text; line numbers are of that version.
+%% Original extraction: ALEX_INLINE_COMMENTS.md. Current notes appear inline below.
+%% ---------------------------------------------------------------------------
+% [Alex review, Sept 2026, #1, sections/01_introduction.tex former line 4] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #2, sections/01_introduction.tex former line 4] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #3, sections/01_introduction.tex former line 4] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #4, sections/01_introduction.tex former line 4] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #5, sections/01_introduction.tex former line 6] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #6, sections/01_introduction.tex former line 6] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #7, sections/01_introduction.tex former line 6] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #8, sections/01_introduction.tex former line 8] Here, I think that is necessary to emphasize the literature gap and after to explicitly to define the main goal of work before to describe what will be made/methodology! Also, it is important to explicitly to define the main goal for the research questions are well defined.
+% Resolved: Gap and objective are stated before the methods (objective paragraph), followed by RQ1-RQ3.
+% [Alex review, Sept 2026, #9, sections/01_introduction.tex former line 10] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #10, sections/01_introduction.tex former line 10] It is necessary to add some references.
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #11, sections/01_introduction.tex former line 12] It is need to put a referente!
+% Resolved: Passage rewritten with supporting citations (see the current text of this section).
+% [Alex review, Sept 2026, #12, sections/01_introduction.tex former line 16] we need to change ``questions'' to ``Research Questions (\textbf{RQ})''! To put the acronym ``\textbf{RQ}:'' before each question and remove the numbers: / - \textbf{RQ1}: Is class frequency correction sufficient, or does class overlap limit the utility of synthetic augmentation? / - \textbf{RQ2}: Does ... / - \textbf{RQ3}: When...
+% Resolved: Research questions formatted as RQ1-RQ3 (Section 1.1).
+% [Alex review, Sept 2026, #13, sections/01_introduction.tex former line 24] Here, ``class frequency'' is related to the imbalance-class problem? If so, wouldn't it be better to use the expression ``imbalance class correction'' instead of ``class frequency correction''? Is ``imbalance correction'' at level of data or algorithm? It should be clearer here...
+% Resolved: Phrase removed; the text distinguishes class imbalance from class overlap and names the corrections (oversampling, SMOTE, class weighting).
+% [Alex review, Sept 2026, #14, sections/01_introduction.tex former line 31] Maybe we could describe the main results before we discuss the contributions, this can substantiate and increase the value of contributions! However, the description of results should be more objective.
+% Resolved: Summary of findings now precedes the contributions (Section 1.2).
+% [Alex review, Sept 2026, #15, sections/01_introduction.tex former line 39] I have a question here, previously, the text states that will use factorial experiments to distinguish ``separability and anchor pressures'', so, what is ``separability pressures''? Are there how much concepts in this expression?
+% Resolved: Factorial design is no longer part of the paper; not applicable.
+% [Alex review, Sept 2026, #16, sections/01_introduction.tex former line 45] It is important to put a paragraph that describes the structure of paper, this help the reader to understand and give a general view of work.
+% Resolved: Paper-structure paragraph added at the end of the Introduction.
+%% --- end of September notes ---
 
-Synthetic tabular data are increasingly used when health records are sensitive, access is restricted, or the outcome of interest has relatively few positive observations \alex{reference!}. The intended benefit is not simply to create more rows, but to preserve enough class-conditional information for a model trained on synthetic records to perform on real patients or survey respondents. Generation alone does not guarantee that property, nor does it guarantee privacy \citep{goncalves2020,hernandez2023,kaabachi2025}. A generator can reproduce aggregate distributions while attenuating the decision structure of a minority outcome, omitting rare positive modes, or creating records that are easy to classify but unrepresentative of the positive population \citep{ghosheh2024,pezoulas2024}.
+% [Alex review, v1 sections/01_introduction.tex:4] reference!
+% Resolved: References added: giuffre2023, gonzales2023, vanbreugel2024nrbe, rujas2025.
+Synthetic tabular data are increasingly proposed for health research when records are sensitive, access is governed by data-use agreements, or the outcome of interest has few positive observations \citep{giuffre2023,gonzales2023,vanbreugel2024nrbe,rujas2025}. Rare and minority outcomes are a recurring motivation, because real positive cases are scarce and difficult to pool across institutions \citep{mendes2025}. A common test of whether synthetic records are useful is to train a model on them and evaluate it on real held-out records, known as train on synthetic, test on real (TSTR) \citep{esteban2017}. Passing that test is not guaranteed by generation alone. A generator can reproduce marginal distributions and pairwise correlations while attenuating the class-conditional structure that a minority outcome depends on, omitting rare positive modes, or producing records whose labels are inconsistent with their features \citep{ghosheh2024,pezoulas2024,dsouza2025overlap}. Nor does generation guarantee privacy \citep{goncalves2020,stadler2022,kaabachi2025}.
 
-Class imbalance and class overlap are related but different problems. Random oversampling, undersampling, SMOTE, class weighting, and conditional generation change the number or influence of positive observations \citep{chawla2002,he2009}. They do not necessarily determine which synthetic observations carry useful boundary information. Conversely, selecting only highly classifiable synthetic cases may improve minority detection by concentrating prototypes while removing difficult but legitimate cases \alex{reference!}. A useful synthetic-data intervention therefore has to be evaluated along at least three axes \alex{references!}: (1) predictive utility on untouched real data; (2) coverage of the positive-class support; and (3) calibration of the resulting predictions.
+% [Alex review, v1 sections/01_introduction.tex:6] reference!
+% Resolved: References added: swayamdipta2020, alaa2022.
+% [Alex review, v1 sections/01_introduction.tex:6] references!
+% Resolved: References added for each axis: esteban2017/hernandez2023 (utility), kynkaanniemi2019/naeem2020/alaa2022 (coverage), vancalster2019/vandengoorbergh2022/carriero2025 (calibration).
+% [Alex review, v1 sections/02_related_work.tex:12] It is important to use a footnote to define what is calibration for this work!
+% Resolved: Calibration is defined in the text at first use (Introduction) and in Methods (Outcomes), instead of a footnote (JMIR style avoids footnotes).
+Class imbalance and class overlap are related but distinct difficulties \citep{vuttipittayamongkol2021,santos2022,santos2023}. Random oversampling, the synthetic minority oversampling technique (SMOTE), class weighting and conditional generation change the number or the influence of positive records \citep{chawla2002,he2009}. They do not determine which records carry information about the boundary between classes. A generator trained on overlapping classes can produce many candidates that sit in the overlap region or carry a label that a model trained on real data would not assign, and a classifier trained on such records learns a weak boundary. The opposite strategy also has a cost: retaining only easy, highly classifiable cases concentrates the training set on prototypes and can remove difficult but legitimate cases \citep{swayamdipta2020,alaa2022}. A synthetic-data intervention for minority-outcome prediction should therefore be judged on at least three properties: (1)~predictive utility on untouched real data \citep{esteban2017,hernandez2023}; (2)~coverage of the real positive-class support \citep{kynkaanniemi2019,naeem2020,alaa2022}; and (3)~calibration of the resulting risk estimates, that is, the agreement between predicted risks and observed outcome frequencies, which rebalancing is known to distort \citep{vancalster2019,vandengoorbergh2022,carriero2025}.
 
-Most synthetic-health-data frameworks assess a completed synthetic dataset through fidelity, downstream utility, and privacy diagnostics \citep{goncalves2020,hernandez2023,hernandez2025}. Less attention has been paid to the intermediate curation decision \alex{is there reference(s) to support this claim? We need a reference here!}: \textit{given one fixed generator and an oversized candidate pool, which records should be retained, when does that choice change downstream utility, and what is lost because that choice?} This gap is practically important because a post-generation selector cannot create a mode that the generator failed to produce, but it can alter how available modes are represented.
+% [Alex review, v1 sections/01_introduction.tex:8] is there reference(s) to support this claim? We need a reference here!
+% Resolved: Claim narrowed and supported: hansen2023, seedat2024cllm, rizzi2026fogs, yu2026rubric; the gap is now stated as the missing matched-pool contrast.
+Evaluation frameworks for synthetic health data assess a completed synthetic dataset through fidelity, utility and privacy \citep{goncalves2020,hernandez2023,hernandez2025,qian2023synthcity,lautrup2024syntheval}. The step between generation and use, deciding which generated records to keep, has received less attention. Data-centric work has shown that filtering generated records by the learning dynamics of a classifier can improve downstream performance in low-data settings \citep{hansen2023,seedat2024cllm}, and recent preprints select synthetic records from a candidate pool using models trained on real data \citep{rizzi2026fogs,yu2026rubric}. These studies did not hold the generator and its candidate pool fixed while varying only the selection rule, and they did not examine what selection costs in positive-class coverage and calibration on clinical prediction tasks. Without that matched contrast, a gain attributed to curation cannot be separated from differences in generator fits, and its side effects remain unmeasured. The question matters in practice because a selector cannot create a mode that the generator failed to produce, but it can change how the available modes are represented.
 
-In order to address this knowledge gap, we propose Separability-Aware Curation of Synthetic Data (\sepa{}), a transparent post-generation curation method that operates on the output of a synthetic data generator, specifically Conditional Tabular Generative Adversarial Network (CTGAN) \citep{xu2019}. In this work, we fix CTGAN as the generator and do not compare it with other generator families.
-%We address this problem with \sepa{}, a transparent post-generation curation method. The present paper fixes CTGAN \citep{xu2019} as the generator and does not compare generator families. 
-CTGAN was chosen before the locked evaluation because an earlier development study in this research program found it to provide the strongest and most stable candidate pools for the selection hypothesis \alex{Questions: (a) What is the ``earlier development study''? Does it mean that it is related to a previous work by the authors of this study? If so, we need to rewrite this sentence to clarify that; (b) What does ``research program'' mean in this sentence? Maybe, it is better to remove this term.}. That development result motivates the generator choice but is not reused as confirmatory evidence here.
+% [Alex review, v1 sections/01_introduction.tex:12] Questions: (a) What is the ``earlier development study''? Does it mean that it is related to a previous work by the authors of this study? If so, we need to rewrite this sentence to clarify that; (b) What does ``research program'' mean in this sentence? Maybe, it is better to remove this term.
+% Resolved: Rewritten as 'our earlier development experiments on the same tasks', stated as not used as evidence; 'research program' removed (also in Methods, Generate subsection).
+The objective of this study was to determine whether, why and under which conditions separability-aware curation of a generated candidate pool improves minority-outcome prediction from synthetic health data, and what it costs. To that end, we propose Separability-Aware Curation of Synthetic Data (\sepa{}), a transparent post-generation selection method. \sepa{} scores every candidate by its realism relative to real records of the same class, its separability from the other class, and its compatibility with class-specific predictor profiles; orders candidates by $\epsilon$-Pareto dominance over the three scores; and restores diversity when the selection becomes too concentrated. We apply \sepa{} to the conditional tabular generative adversarial network (CTGAN) \citep{xu2019}, which we fixed as the generator on the basis of our earlier development experiments on the same tasks, in which a preliminary selector produced its clearest effects with CTGAN pools; those experiments are not used as evidence in this paper.
 
-The study is organized by a Generate--Curate--Decide framework. \emph{Generate} asks whether the oversized CTGAN pool contains useful class-conditional modes. \emph{Curate} applies Pareto ordering over realism, separability, and prespecified profile compatibility, then repairs diversity when the selected set becomes too concentrated. \emph{Decide} trains a classifier on the selected synthetic data and learns its operating threshold without access to real validation or test labels. This decomposition distinguishes generator adequacy, selection concentration, and synthetic-to-real probability shift.
+The study is organized as a Generate--Curate--Decide protocol (Figure~\ref{fig:gcd}). \emph{Generate} fits CTGAN inside the training partition and produces an oversized class-conditional candidate pool. \emph{Curate} selects the training records from that pool. \emph{Decide} trains classifiers on the selected synthetic records and learns their operating thresholds without access to real labels. Separating the three stages makes it possible to distinguish an inadequate pool, destructive concentration during curation, and a probability-scale shift between synthetic and real data, which are different failures with different remedies.
 
-\subsection{Research questions}
+\subsection{Research Questions}
+\label{sec:rq}
 
-The study addresses three Research Questions (RQ):
+The study addresses three research questions (RQs), each located at one stage of the protocol (Figure~\ref{fig:gcd} and Table~\ref{tab:rq-map}):
 \begin{description}[leftmargin=1.2cm,style=nextline]
-\item[\textbf{RQ1:}] Does separability-aware curation improve locked held-out-real minority-class F1 relative to quota-matched standard CTGAN sampling when the generator, candidate pool, class counts, classifiers, and threshold policy are held constant?
-\item[\textbf{RQ2:}] Are any gains accompanied by changes in Macro-F1, ranking utility, calibration, positive-class coverage, or diversity?
-\item[\textbf{RQ3:}] Which candidate-pool and dataset conditions distinguish successful curation from unstable or unhelpful selection?
+\item[\textbf{RQ1:}] When the generator, candidate pool, class counts, classifiers and threshold rule are held fixed, does separability-aware curation improve minority-class detection in real held-out patients relative to random selection from the same pool? (Decide)
+\item[\textbf{RQ2:}] Which records does curation retain, which selection criteria account for the effect, is the effect caused by the selected records themselves, and what does curation cost in positive-class coverage, diversity and calibration? (Curate)
+\item[\textbf{RQ3:}] Under which generator and data conditions does the pool contain signal that curation can recover, and how does curated synthetic training compare with training on real data? (Generate)
 \end{description}
 
-\alex{It will be useful to identify which research questions each contribution relate to!}
-%The contributions are fourfold. 
-The contributions of this work are as follows. First, we define an auditable curation operator that separates row selection from generator fitting and class counts. Second, we evaluate a frozen candidate and inference plan on an internal locked partition across four health outcome tasks. Third, a progressive replacement intervention isolates the effect of selected rows without regenerating the candidate pool. Fourth, we report the operating limits with the positive findings: calibration deterioration, support narrowing, training-budget sensitivity, and the failure of selection to recover modes absent from a pool. The goal is not to present a universally superior synthetic-data method, but to identify when curation is useful and when its apparent utility should not be trusted.
+RQ1 is located at the end of the protocol because it is the first point at which real outcomes are used; RQ2 and RQ3 explain the RQ1 result by examining the stages that precede it.
 
-The remainder of the paper situates these research questions within synthetic health data and imbalanced learning, defines the Generate--Curate--Decide protocol, reports locked and mechanism results, and discusses the resulting applicability envelope.
+\begin{table}[htbp]
+\centering
+\caption{Research questions, their location in the Generate--Curate--Decide protocol, the analyses that answer them, and the corresponding contributions.}
+\label{tab:rq-map}
+\small
+\begin{tabularx}{\textwidth}{p{0.8cm}p{1.45cm}Xp{2.0cm}p{2.1cm}}
+\toprule
+RQ & Stage & Analyses & Contribution & Results\\
+\midrule
+RQ1 & Decide & Prespecified locked evaluation; nested five-fold cross-validation with inner-loop configuration choice; external replication on BRFSS; TabPFN as an alternative learner & C1, C2 & Sections~\ref{sec:res-locked}--\ref{sec:res-tabpfn}\\
+RQ2 & Curate & Ablation of selection criteria; progressive replacement; minority-class coverage, diversity and calibration & C3 & Sections~\ref{sec:res-drivers}--\ref{sec:res-costs}\\
+RQ3 & Generate & Generator training budget; train-on-real and chance references; augmentation of real data; task difficulty & C4 & Section~\ref{sec:res-conditions}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Summary of Findings and Contributions}
+
+In the prespecified locked evaluation, \sepa{} improved minority-class F1 over Standard CTGAN by 0.125 for Vigitel obesity, 0.122 for Vigitel smoking and 0.087 for kidney mortality (Holm-adjusted $p\le0.010$), whereas the COVID-19 difference (0.053) was not significant with 13 positive test records. When nested cross-validation evaluated every record once, the improvement was significant for all four tasks, ranging from 0.064 to 0.143, and the configuration chosen by the inner loop was the frozen method or a variant within 0.008 of it. With a pretrained tabular foundation model, TabPFN, as the downstream learner, the improvement was larger (0.096 to 0.199) and significant in every task. Applied unchanged to an independent survey, the 2023 Behavioral Risk Factor Surveillance System (BRFSS), the frozen method improved minority-class F1 by 0.067 for obesity and 0.153 for current smoking, meeting the prespecified replication criterion for both. The gain was produced by the selected records themselves, grew as curated records replaced random ones, and was carried mainly by the separability criterion. Curated positives were concentrated near real positives, covering more of the real positive cases than random selection but with lower diversity, and the resulting risk estimates were poorly calibrated. The advantage was largest when the generator was trained briefly and shrank as Standard CTGAN received more training. Over all records, models trained on curated synthetic data reached 71\% to 95\% of the minority-class F1 of models trained on the real records in the three larger tasks, against 31\% to 59\% for random selection, and matched real-data training in the smallest task, COVID-19 mortality, where they also had a higher macro-F1.
+
+% [Alex review, v1 sections/01_introduction.tex:25] It will be useful to identify which research questions each contribution relate to!
+% Resolved: Each contribution C1-C4 is labeled with its RQ, and Table 1 (tab:rq-map) maps RQ -> stage -> analyses -> contribution -> results section.
+The contributions of this work are fourfold:
+\begin{enumerate}[label=\textbf{C\arabic*.},leftmargin=1.1cm]
+\item \textbf{A matched-pool curation protocol and method (RQ1).} We define Generate--Curate--Decide and \sepa{}, an auditable selection operator that separates which synthetic records are retained from how the generator is fitted, how many records are generated and how the decision threshold is learned.
+\item \textbf{Confirmatory, robustness and replication evidence (RQ1).} We evaluate a configuration fixed by a written development rule on a locked partition, confirm the result with nested cross-validation in which every record is tested once and the configuration is chosen without access to the test fold, replicate it on an independent survey from another country under a protocol registered in advance, and check it with a pretrained tabular foundation model as the downstream learner.
+\item \textbf{Mechanism and cost analysis (RQ2).} Through ablation, progressive replacement and coverage diagnostics, we show which criterion drives the effect, that it is caused by the selected records, and what it costs in positive-class coverage, diversity and calibration.
+\item \textbf{Applicability conditions (RQ3).} We relate the curation advantage to generator training budget, to the performance of models trained on real data, to augmentation of real data and to task characteristics, delimiting when curation is worth applying.
+\end{enumerate}
+
+The remainder of the paper is organized as follows. Section~\ref{sec:related-work} reviews synthetic tabular health data, sample-level curation, and imbalanced learning, and positions this study. Section~\ref{sec:methods} describes the data, the three stages of the protocol, the evaluation designs and the statistical analysis. Section~\ref{sec:results} reports the results by research question. Section~\ref{sec:discussion} interprets the findings, compares them with prior work and discusses limitations, and Section~\ref{sec:conclusion} concludes.
