@@ -1,5 +1,0 @@
-task,mean_slope_minority_f1,positive_slopes,n_pairs,p_wilcoxon,p_holm
-covid_mortality,0.04862549184577305,7,9,0.12890625,0.12890625
-kidney_mortality,0.07877990928790796,7,9,0.02734375,0.0546875
-vigitel_obesity,0.11674218626345653,9,9,0.00390625,0.015625
-vigitel_smoking,0.106722666318826,9,9,0.00390625,0.015625
