@@ -1,0 +1,9 @@
+{
+  "strongest_filter": "confidence_only",
+  "tasks": [
+    "brfss_obesity",
+    "brfss_smoking"
+  ],
+  "units_reproduced": 30,
+  "units": 30
+}

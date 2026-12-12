@@ -1,0 +1,112 @@
+{
+  "sex_orientation_match_rates": {
+    "q7_is_1_minus_sex=False": 0.8581602646572322,
+    "q7_is_1_minus_sex=True": 0.9717423267781657
+  },
+  "obesity_source_rows": 744116,
+  "obesity_years": [
+    2006,
+    2023
+  ],
+  "smoking_source_rows": 21764,
+  "identifier_fields": {
+    "smoking": "idx (row index of samples.pkl), cluster_hier_str_setor_num/label (area clusters); no year, city or respondent key",
+    "obesity": "chave (non-null in 355704 rows, 279676 distinct), ano, cidade"
+  },
+  "fractional_schooling_rows_smoking": 60,
+  "fractional_schooling_unique_matches_city_year": {
+    "cidade2_2008": 3,
+    "cidade2_2009": 7,
+    "cidade2_2010": 9,
+    "cidade2_2011": 5,
+    "cidade2_2013": 7
+  },
+  "obesity_city2_rows_by_year": {
+    "2006": 1840,
+    "2007": 1829,
+    "2008": 1856,
+    "2009": 1838,
+    "2010": 1819,
+    "2011": 1802,
+    "2012": 1621,
+    "2013": 1788,
+    "2014": 1368,
+    "2015": 1811,
+    "2016": 2004,
+    "2017": 1813,
+    "2018": 2072,
+    "2019": 1820,
+    "2020": 872,
+    "2021": 863,
+    "2022": 25,
+    "2023": 735
+  },
+  "smoking_unique_matches_in_city2_by_year": {
+    "2008": 976,
+    "2009": 840,
+    "2010": 976,
+    "2011": 937,
+    "2012": 798,
+    "2013": 906,
+    "2014": 536,
+    "2015": 688,
+    "2016": 1045,
+    "2017": 867,
+    "2018": 1066,
+    "2019": 67,
+    "2020": 21,
+    "2021": 31,
+    "2022": 2,
+    "2023": 16
+  },
+  "obesity_city2_2008_2018_rows": 19792,
+  "obesity_analytic_rows_city2_2008_2018": 132,
+  "expected_shared_analytic_respondents": 30.325307847822092,
+  "analytic_candidate_pairs_city2_window": 70,
+  "analytic_one_to_one_pairs_city2_window": 32,
+  "one_to_one_pairs_same_fold": 7,
+  "one_to_one_pairs_fold_crosstab": {
+    "obesity_fold0": {
+      "smoking_fold0": 1,
+      "smoking_fold1": 0,
+      "smoking_fold2": 1,
+      "smoking_fold3": 0,
+      "smoking_fold4": 0
+    },
+    "obesity_fold1": {
+      "smoking_fold0": 1,
+      "smoking_fold1": 0,
+      "smoking_fold2": 2,
+      "smoking_fold3": 4,
+      "smoking_fold4": 1
+    },
+    "obesity_fold2": {
+      "smoking_fold0": 3,
+      "smoking_fold1": 0,
+      "smoking_fold2": 3,
+      "smoking_fold3": 0,
+      "smoking_fold4": 1
+    },
+    "obesity_fold3": {
+      "smoking_fold0": 0,
+      "smoking_fold1": 4,
+      "smoking_fold2": 2,
+      "smoking_fold3": 2,
+      "smoking_fold4": 1
+    },
+    "obesity_fold4": {
+      "smoking_fold0": 0,
+      "smoking_fold1": 2,
+      "smoking_fold2": 0,
+      "smoking_fold3": 3,
+      "smoking_fold4": 1
+    }
+  },
+  "same_fold_expected_if_independent": 0.2,
+  "obesity_uses_smoking_outcome_as_predictor": true,
+  "partition_seeds": {
+    "vigitel_obesity": 20261006,
+    "vigitel_smoking": 20261008
+  },
+  "partition_grouping_features_differ": true
+}

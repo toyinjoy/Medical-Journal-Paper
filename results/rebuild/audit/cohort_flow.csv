@@ -1,0 +1,16 @@
+task,step,description,n,events
+brfss_obesity,9,analytic sample used in the study,5000,1654.0
+brfss_smoking,9,analytic sample used in the study,5000,550.0
+covid_mortality,1,records in the registry extract,334,83.0
+covid_mortality,9,analytic sample used in the study,334,83.0
+kidney_mortality,1,patients in the event log,67267,
+kidney_mortality,2,excluded: death at or before the landmark (first event + 365 days),4539,
+kidney_mortality,3,"excluded: alive at landmark, no death in horizon and no recorded activity through the horizon end",8962,
+kidney_mortality,4,eligible landmark cohort,53766,2870.0
+kidney_mortality,9,analytic sample used in the study,5000,267.0
+vigitel_obesity,1,records in the extract,744116,
+vigitel_obesity,2,with observed obesity outcome,744116,126679.0
+vigitel_obesity,9,analytic sample used in the study,5000,851.0
+vigitel_smoking,1,records in the supplied analytic file,21764,
+vigitel_smoking,2,with observed smoking outcome,21764,
+vigitel_smoking,9,analytic sample used in the study,5000,616.0

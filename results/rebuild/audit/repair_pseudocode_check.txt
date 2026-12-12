@@ -1,0 +1,3 @@
+random data sets: reference == selection.select in 20/20 (repair triggered in 7 of them)
+regenerated locked unit covid_mortality e30 s1 (class-0 repair 25%; geometry recomputed on the methods pool): reference == selection.select: True
+  (that unit's selection also matches the saved locked run: {'standard': True, 'sepaware': True, 'sepaware_no_repair': True})
