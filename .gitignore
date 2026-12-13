@@ -30,3 +30,14 @@ results/rebuild/imputation/units/*/*/predictions.npz
 # under the Overleaf project file limit; extract it to restore them in place.
 results/rebuild/*/units/
 results/brfss/*/units/
+
+# Advisor review documents (kept locally, not distributed)
+advisor_update/marcos_review/*.pdf
+# Reviewer-anticipation experiments (2026-12-07): separate TabDDPM venv and generated pools
+.venv-ddpm/
+results/rebuild/_pools/
+
+# per-record predictions refitted by review audits (contain test labels)
+results/rebuild/audit/_cache/
+results/rebuild/audit/logs/
+results/rebuild/audit/coverage_records.csv

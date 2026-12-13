@@ -1,0 +1,22 @@
+comparison,key,key_variables,n_left,n_right,left_rows_with_match,match_rate,left_rows_with_unique_match,mean_matches_per_matched_row
+smoking source vs obesity source (all cities),real,12,21764,744116,21149,0.9717423267781657,2317,48.702160858669444
+smoking source vs obesity source (all cities),decoy_age-1,12,21764,744116,18862,0.8666605403418489,1644,50.256335489343655
+smoking source vs obesity source (all cities),decoy_age+1,12,21764,744116,19123,0.8786528211725786,1562,49.87590859174816
+smoking source vs obesity city 2,real,12,21764,27776,18856,0.8663848557250505,9772,2.8823186253712345
+smoking source vs obesity city 2,decoy_age-1,12,21764,27776,9488,0.4359492740305091,3463,3.766547217537943
+smoking source vs obesity city 2,decoy_age+1,12,21764,27776,9754,0.44817129204190403,3734,3.7159114209555053
+smoking source vs obesity other cities (size-matched sample),real,12,21764,27776,9648,0.4433008638117993,3574,3.934805140961857
+smoking source vs obesity other cities (size-matched sample),decoy_age-1,12,21764,27776,9359,0.43002205476934385,3570,3.7612992841115505
+smoking source vs obesity other cities (size-matched sample),decoy_age+1,12,21764,27776,9512,0.43705201249770265,3538,3.758515559293524
+smoking rows with fractional (imputed) schooling vs obesity source,real,12,60,744116,31,0.5166666666666667,31,1.0
+smoking rows with fractional (imputed) schooling vs obesity source,decoy_age-1,12,60,744116,0,0.0,0,0.0
+smoking rows with fractional (imputed) schooling vs obesity source,decoy_age+1,12,60,744116,0,0.0,0,0.0
+"smoking source vs obesity city 2, 2008-2018 (+marital)",real,13,21764,19792,17893,0.8221374747289101,12442,1.8792824009389146
+"smoking source vs obesity city 2, 2008-2018 (+marital)",decoy_age-1,13,21764,19792,5769,0.2650707590516449,2753,2.7412029814525916
+"smoking source vs obesity city 2, 2008-2018 (+marital)",decoy_age+1,13,21764,19792,5941,0.27297371806653187,2864,2.6872580373674464
+smoking analytic vs obesity analytic (all),real,13,5000,5000,569,0.1138,397,1.546572934973638
+smoking analytic vs obesity analytic (all),decoy_age-1,13,5000,5000,494,0.0988,356,1.5020242914979758
+smoking analytic vs obesity analytic (all),decoy_age+1,13,5000,5000,498,0.0996,374,1.3855421686746987
+"smoking analytic vs obesity analytic restricted to city 2, 2008-2018",real,13,5000,132,66,0.0132,62,1.0606060606060606
+"smoking analytic vs obesity analytic restricted to city 2, 2008-2018",decoy_age-1,13,5000,132,41,0.0082,34,1.170731707317073
+"smoking analytic vs obesity analytic restricted to city 2, 2008-2018",decoy_age+1,13,5000,132,24,0.0048,24,1.0

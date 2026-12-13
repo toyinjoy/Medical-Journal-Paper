@@ -1,0 +1,7 @@
+task,steps,seed_index,method,pool_positives,pool_distinct_positive_profiles,pool_distinct_negative_profiles,selected_positives,selected_distinct_positive_profiles,largest_positive_profile_share,inner_train_fold_positives,scoreable
+covid_mortality,500,0,standard,350,9,19,70,3,0.5428571428571428,32/70/38,True
+covid_mortality,500,0,sepaware,350,9,19,70,4,0.5285714285714286,69/38/33,True
+covid_mortality,500,1,standard,350,20,59,70,7,0.5142857142857142,70/70/0,False
+covid_mortality,500,1,sepaware,350,20,59,70,16,0.44285714285714284,60/70/10,True
+covid_mortality,500,2,standard,350,9,12,70,6,0.45714285714285713,40/70/30,True
+covid_mortality,500,2,sepaware,350,9,12,70,7,0.6857142857142857,22/53/65,True

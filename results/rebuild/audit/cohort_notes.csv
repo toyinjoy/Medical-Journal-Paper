@@ -1,0 +1,20 @@
+task,note,value
+kidney_mortality,controls: activity through horizon end (survivor/in-care selection),50896
+kidney_mortality,eligible controls with a recorded death after the horizon,17663
+kidney_mortality,patients with no death record at all among eligible,33233
+kidney_mortality,event-log date range,1997-06-16 to 2015-12-01
+kidney_mortality,landmark date range (eligible),1998-06-16 to 2015-06-01
+kidney_mortality,duplicate patient_id rows in analytic cohort,0
+vigitel_obesity,analytic sample prevalence,0.1702
+vigitel_smoking,analytic sample prevalence,0.1232
+kidney_mortality,analytic sample prevalence,0.0534
+covid_mortality,analytic sample prevalence,0.2485
+brfss_obesity,analytic sample prevalence,0.3308
+brfss_smoking,analytic sample prevalence,0.11
+vigitel_obesity,survey years in extract,2006-2023 (18 years)
+vigitel_obesity,duplicate respondent keys (chave) in extract,464439
+vigitel_obesity,"survey years of the 5,000-record sample",2006: 321; 2007: 358; 2008: 353; 2009: 350; 2010: 330; 2011: 332; 2012: 263; 2013: 340; 2014: 230; 2015: 330; 2016: 376; 2017: 320; 2018: 339; 2019: 330; 2020: 139; 2021: 117; 2022: 39; 2023: 133
+vigitel_obesity,chave is not a unique respondent identifier (duplicates above),True
+vigitel_smoking,survey-year field present,False
+vigitel_smoking,duplicate idx values,0
+covid_mortality,distinct patient-hospital ids (idhosp_pcte),334

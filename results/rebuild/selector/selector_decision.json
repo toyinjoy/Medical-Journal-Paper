@@ -1,0 +1,14 @@
+{
+  "strongest_filter": "confidence_only",
+  "tasks_sepaware_better": 0,
+  "tasks_sepaware_worse": 0,
+  "verdict": "filter_matches_or_beats",
+  "tasks": [
+    "vigitel_obesity",
+    "vigitel_smoking",
+    "kidney_mortality",
+    "covid_mortality"
+  ],
+  "units_reproduced": 60,
+  "units": 60
+}
