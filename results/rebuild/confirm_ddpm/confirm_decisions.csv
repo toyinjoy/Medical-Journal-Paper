@@ -1,0 +1,3 @@
+experiment,rule_i_minority_f1,rule_ii_auprc,n_seeds,verdict,per_task_n250
+A,False,False,3,Not established,
+B,False,False,3,No scarcity advantage at these sizes,"{""vigitel_obesity"": false, ""vigitel_smoking"": false}"
