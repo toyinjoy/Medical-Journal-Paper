@@ -47,7 +47,7 @@ def saved_selection(path: Path) -> pd.DataFrame | None:
 def audit(task: str, seed_index: int) -> list[dict]:
     limit_threads(1)
     manifest = load_manifest(MANIFEST); base = manifest["study"]["seed_base"]
-    split = load_split(task, STAGE, manifest)
+    split = load_split(task, STAGE, manifest, types="frozen")  # compares against the saved pre-correction nested run
     features, target, train = split.features, split.target, split.train
     gseed = stable_seed(base, task, STAGE, "generator", seed_index)
     geo_seed = stable_seed(base, task, STAGE, "geometry", seed_index, EPOCHS)
@@ -56,7 +56,7 @@ def audit(task: str, seed_index: int) -> list[dict]:
     pool, _ = generate_pool(train, features, target, gseed, EPOCHS, manifest["study"]["candidate_pool_multiplier"], "legacy")
     labels_all = pool[target].to_numpy(int)
     geometry = compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a_raw = anchor_raw(train, pool, target, split.anchors)
+    a_raw = anchor_raw(train, pool, target, split.anchors, split.nominal)
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
 
     rows = []
@@ -64,7 +64,7 @@ def audit(task: str, seed_index: int) -> list[dict]:
     index = methods_prefix(pool, target, n0, n1)
     sub = pool.iloc[index].reset_index(drop=True); labels = sub[target].to_numpy(int)
     sel = {m: select(m, sub, labels, {0: n0, 1: n1}, geometry.subset(index), normalize01(a_raw[index]), scale,
-                     features, sel_seed) for m in ("standard", "sepaware")}
+                     features, sel_seed, nominal=split.nominal) for m in ("standard", "sepaware")}
     saved = saved_selection(SAVED / "nested" / "units" / task / STAGE / f"s{seed_index}" / "selection.csv")
     for m, s in sel.items():
         for c, quota in ((0, n0), (1, n1)):
@@ -83,7 +83,7 @@ def audit(task: str, seed_index: int) -> list[dict]:
     a01 = normalize01(a_raw)
     saved = saved_selection(SAVED / "locked" / "augmentation" / task / f"s{seed_index}" / "selection.csv")
     for m in ("standard", "sepaware"):
-        s = select(m, pool, labels_all, {1: deficit}, geometry, a01, scale, features, sel_seed)[1]
+        s = select(m, pool, labels_all, {1: deficit}, geometry, a01, scale, features, sel_seed, nominal=split.nominal)[1]
         ids = s.chosen
         ratio = s.diversity / s.standard_diversity if s.standard_diversity else 1.0
         dup = float(pool.iloc[ids][features].duplicated().mean())

@@ -75,13 +75,13 @@ def regenerate(task: str, seed_index: int):
     pool, info = generate_pool(train, features, target, seeds["generator"], EPOCHS,
                                manifest["study"]["candidate_pool_multiplier"], "legacy")
     geometry = compute_geometry(train, pool, features, split.categorical, target, seeds["geometry"], split.train_groups)
-    a_raw = anchor_raw(train, pool, target, split.anchors)
+    a_raw = anchor_raw(train, pool, target, split.anchors, split.nominal)
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     index = methods_prefix(pool, target, n0, n1)
     sub = pool.iloc[index].reset_index(drop=True)
     labels = sub[target].to_numpy(int)
     geo = geometry.subset(index); a01 = normalize01(a_raw[index])
-    chosen = {m: select(m, sub, labels, {0: n0, 1: n1}, geo, a01, scale, features, seeds["selection"])
+    chosen = {m: select(m, sub, labels, {0: n0, 1: n1}, geo, a01, scale, features, seeds["selection"], nominal=split.nominal)
               for m in ("standard", "sepaware")}
     return split, sub, labels, chosen, seeds, scale, base, info
 
@@ -108,13 +108,13 @@ def run_unit(task: str, seed_index: int) -> str:
     pool_pos = np.flatnonzero(labels == 1)
     sets = {"standard": chosen["standard"][1].chosen, "sepaware": chosen["sepaware"][1].chosen, "pool": pool_pos}
     cov_rows = []
-    std_div = diversity(sub, sets["standard"], scale, features, seeds["selection"] + 1)
+    std_div = diversity(sub, sets["standard"], scale, features, seeds["selection"] + 1, split.nominal)
     for name, ids in sets.items():
         synth = z(sub.iloc[ids])
         dcr = pairwise_distances(synth, real_all).min(axis=1)
         cov_rows.append({"task": task, "seed_index": seed_index, "set": name, "n_synthetic_positive": len(ids),
                          "n_real_positive": len(real_pos), **coverage_metrics(real_pos, synth, r_real),
-                         "diversity_ratio": diversity(sub, ids, scale, features, seeds["selection"] + 1) / std_div,
+                         "diversity_ratio": diversity(sub, ids, scale, features, seeds["selection"] + 1, split.nominal) / std_div,
                          "dcr_median": float(np.median(dcr)), "exact_match_fraction": float(np.mean(dcr < 1e-9)),
                          "repair_fraction": chosen["sepaware"][1].repair_fraction if name == "sepaware" else 0.0})
 

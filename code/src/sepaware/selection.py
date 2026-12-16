@@ -124,16 +124,20 @@ def compute_geometry(train: pd.DataFrame, pool: pd.DataFrame, features: list[str
     return Geometry(hit, miss - hit, confidence, prototypes)
 
 
-def anchor_raw(train: pd.DataFrame, pool: pd.DataFrame, target: str, anchors: list[str]) -> np.ndarray:
+def anchor_raw(train: pd.DataFrame, pool: pd.DataFrame, target: str, anchors: list[str],
+               nominal: list[str] | tuple = ()) -> np.ndarray:
     """Profile compatibility A before scaling (anchor definitions from the anchor registry).
 
-    Fields with <=2 distinct training values use P(y=1 | value) for positives and
-    1-P for negatives; other fields use exp(-|x - class mean| / class SD).
+    Fields with <=2 distinct training values, and fields listed in ``nominal``
+    (multi-level unordered codes), use P(y=1 | value) for positives and 1-P for
+    negatives; other fields use exp(-|x - class mean| / class SD). ``nominal`` is
+    empty for every task except where the manifest declares a nominal rule
+    (experiments/protocol/SMOKING_TYPES_ADDENDUM.md), so other tasks are unchanged.
     """
     terms = []
     y = pool[target].to_numpy(dtype=int)
     for anchor in anchors:
-        if train[anchor].dropna().nunique() <= 2:
+        if anchor in nominal or train[anchor].dropna().nunique() <= 2:
             probabilities = train.groupby(anchor)[target].mean().to_dict()
             p = pool[anchor].map(probabilities).fillna(0.5).to_numpy(dtype=float)
             terms.append(np.where(y == 1, p, 1 - p))
@@ -173,13 +177,27 @@ def pareto_order(*objectives: np.ndarray) -> np.ndarray:
     return np.lexsort(keys)
 
 
-def diversity(pool: pd.DataFrame, index: np.ndarray, scale: np.ndarray, features: list[str], seed: int) -> float:
-    """Mean pairwise standardized distance in a seeded sample (<=512) of a selected class."""
+def diversity(pool: pd.DataFrame, index: np.ndarray, scale: np.ndarray, features: list[str], seed: int,
+              nominal: list[str] | tuple = ()) -> float:
+    """Mean pairwise standardized distance in a seeded sample (<=512) of a selected class.
+
+    Without ``nominal`` this is the Euclidean distance on values divided by the
+    training SD (the frozen definition). Fields in ``nominal`` contribute a 0/1
+    mismatch instead of a scaled code difference:
+    d = sqrt(sum_numeric ((x-x')/sd)^2 + sum_nominal 1[x != x']).
+    """
     if len(index) < 2:
         return 0.0
     rng = np.random.default_rng(seed)
     chosen = rng.choice(index, min(DIVERSITY_SAMPLE_CAP, len(index)), replace=False)
-    return float(np.mean(pdist(pool.iloc[chosen][features].to_numpy() / scale)))
+    if not len(nominal):
+        return float(np.mean(pdist(pool.iloc[chosen][features].to_numpy() / scale)))
+    rows = pool.iloc[chosen]
+    num = [i for i, f in enumerate(features) if f not in nominal]
+    nom = [f for f in features if f in nominal]
+    squared = pdist(rows[[features[i] for i in num]].to_numpy(dtype=float) / np.asarray(scale)[num], "sqeuclidean")
+    squared += pdist(rows[nom].to_numpy(dtype=float), "hamming") * len(nom)
+    return float(np.mean(np.sqrt(squared)))
 
 
 @dataclass
@@ -193,12 +211,12 @@ class ClassSelection:
 
 
 def repair(order_ids: np.ndarray, standard: np.ndarray, quota: int, pool: pd.DataFrame, scale: np.ndarray,
-           features: list[str], seed: int, enabled: bool) -> ClassSelection:
+           features: list[str], seed: int, enabled: bool, nominal: list[str] | tuple = ()) -> ClassSelection:
     """Replace the lowest-ranked 25% increments with nonoverlapping Standard rows until diversity >= 80%."""
     pure = order_ids[:quota]
-    reference = diversity(pool, standard, scale, features, seed)
+    reference = diversity(pool, standard, scale, features, seed, nominal)
     chosen, fraction = pure, 0.0
-    chosen_div = diversity(pool, pure, scale, features, seed)
+    chosen_div = diversity(pool, pure, scale, features, seed, nominal)
     if enabled:
         for mix in REPAIR_STEPS:
             replaced = int(round(quota * mix))
@@ -206,7 +224,7 @@ def repair(order_ids: np.ndarray, standard: np.ndarray, quota: int, pool: pd.Dat
             attempt = np.concatenate([kept, standard[~np.isin(standard, kept)][:replaced]])
             if len(attempt) != quota:
                 raise RuntimeError("Diversity repair could not fill quota")
-            attempt_div = diversity(pool, attempt, scale, features, seed)
+            attempt_div = diversity(pool, attempt, scale, features, seed, nominal)
             if reference == 0 or attempt_div / reference >= DIVERSITY_FLOOR:
                 chosen, fraction, chosen_div = attempt, mix, attempt_div
                 break
@@ -238,7 +256,8 @@ def class_objectives(geometry: Geometry, anchor01: np.ndarray, ids: np.ndarray) 
 
 
 def select(variant: str, pool: pd.DataFrame, labels: np.ndarray, quotas: dict[int, int], geometry: Geometry,
-           anchor01: np.ndarray, scale: np.ndarray, features: list[str], seed: int) -> dict[int, ClassSelection]:
+           anchor01: np.ndarray, scale: np.ndarray, features: list[str], seed: int,
+           nominal: list[str] | tuple = ()) -> dict[int, ClassSelection]:
     """Select quota rows per class from ``pool``; Standard is the per-class prefix."""
     out = {}
     for label, quota in quotas.items():
@@ -250,7 +269,7 @@ def select(variant: str, pool: pd.DataFrame, labels: np.ndarray, quotas: dict[in
         if variant in MINORITY_ONLY:
             effective = MINORITY_ONLY[variant] if label == 1 else "standard"
         if effective == "standard":
-            div = diversity(pool, standard, scale, features, seed + label)
+            div = diversity(pool, standard, scale, features, seed + label, nominal)
             out[label] = ClassSelection(standard, standard, 0.0, div, div, standard)
             continue
         names, ordering, use_repair = VARIANTS[effective]
@@ -262,5 +281,5 @@ def select(variant: str, pool: pd.DataFrame, labels: np.ndarray, quotas: dict[in
             order = np.argsort(-sum(WEIGHTS[n] * obj[n] for n in names), kind="stable")
         else:
             order = np.argsort(-values[0], kind="stable")
-        out[label] = repair(ids[order], standard, quota, pool, scale, features, seed + label, use_repair)
+        out[label] = repair(ids[order], standard, quota, pool, scale, features, seed + label, use_repair, nominal)
     return out

@@ -105,6 +105,7 @@ The outputs should match `results/brfss/` to the printed precision.
 | Missing data | imputation addendum | `run_imputation.py` | `run_imputation.py --analyze` | `results/rebuild/imputation` |
 | Further selectors, privacy, TabDDPM | reviewer-anticipation addendum | `run_review_curation.py`, `run_review_ddpm.py` (separate venv `.venv-ddpm`, synthcity 0.2.12) | `analyze_review.py` | `results/rebuild/review` |
 | Confirmatory TabDDPM (COVID-19 outer folds 1-4; training-size curve) | `CONFIRMATORY_DIFFUSION_PROTOCOL.md` | `run_confirm_ddpm_generate.py --export` (main venv), `run_confirm_ddpm_generate.py` (`.venv-ddpm`), `run_confirm_ddpm.py` | `analyze_confirm_ddpm.py` | `results/rebuild/confirm_ddpm` |
+| Smoking variable-type correction (Marcos item 18): frozen vs corrected types, paired on the same pools | `SMOKING_TYPES_ADDENDUM.md` | `run_smoking_types.py` | `analyze_smoking_types.py` | `results/rebuild/smoking_types` |
 | Selector comparison | `SELECTOR_COMPARISON_PROTOCOL.md` | `run_selector_comparison.py` | `analyze_selector_comparison.py` | `results/rebuild/selector`, `results/brfss/selector` |
 | Review audits (Dec 2026) | none: descriptive re-analysis of saved outputs | `code/scripts/audit_*.py` | same | `results/rebuild/audit` |
 | Manuscript tables | none | `code/manuscript/make_appendix_tables.py`, `make_review_tables.py`, `make_figures.py` | none | `tables/`, `figures/` |

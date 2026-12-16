@@ -56,7 +56,7 @@ VARIANTS = ("standard", "sepaware", "sepaware_no_repair")
 def regenerate(task: str, seed_index: int, epochs: int = EPOCHS) -> dict:
     """Locked-split pool, geometry and selections with the run seeds (run_pipeline.run_unit, methods pool)."""
     manifest = load_manifest(MANIFEST); base = manifest["study"]["seed_base"]
-    split = load_split(task, STAGE, manifest)
+    split = load_split(task, STAGE, manifest, types="frozen")  # reproduces the saved pre-correction run
     features, target, train = split.features, split.target, split.train
     gseed = stable_seed(base, task, STAGE, "generator", seed_index)
     geo_seed = stable_seed(base, task, STAGE, "geometry", seed_index, epochs)
@@ -64,13 +64,13 @@ def regenerate(task: str, seed_index: int, epochs: int = EPOCHS) -> dict:
     n1 = int(train[target].sum()); n0 = len(train) - n1
     pool, info = generate_pool(train, features, target, gseed, epochs, manifest["study"]["candidate_pool_multiplier"], "legacy")
     geometry = S.compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a_raw = S.anchor_raw(train, pool, target, split.anchors)
+    a_raw = S.anchor_raw(train, pool, target, split.anchors, split.nominal)
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     index = methods_prefix(pool, target, n0, n1)
     sub = pool.iloc[index].reset_index(drop=True)
     labels = sub[target].to_numpy(int)
     geo = geometry.subset(index); a01 = S.normalize01(a_raw[index])
-    chosen = {v: S.select(v, sub, labels, {0: n0, 1: n1}, geo, a01, scale, features, sel_seed) for v in VARIANTS}
+    chosen = {v: S.select(v, sub, labels, {0: n0, 1: n1}, geo, a01, scale, features, sel_seed, nominal=split.nominal) for v in VARIANTS}
     # reproduction check against the saved locked run
     saved = PRED / task / f"e{epochs}_s{seed_index}.npz"
     match = {}
@@ -113,13 +113,13 @@ def audit_unit(task: str, seed_index: int) -> tuple[list[dict], list[dict]]:
         sep = r["chosen"]["sepaware"][c]; nor = r["chosen"]["sepaware_no_repair"][c]; std = r["chosen"]["standard"][c]
         pure, standard = sep.pure_chosen, sep.standard
         dseed = sel_seed + c
-        reference = S.diversity(sub, standard, scale, features, dseed)
+        reference = S.diversity(sub, standard, scale, features, dseed, split.nominal)
         accepted = None
         for mix in S.REPAIR_STEPS:                           # replicate selection.repair (lines 202-212)
             replaced = int(round(q * mix)); kept = pure[: q - replaced]
             fill = standard[~np.isin(standard, kept)][:replaced]
             attempt = np.concatenate([kept, fill])
-            ratio = S.diversity(sub, attempt, scale, features, dseed) / reference if reference else 1.0
+            ratio = S.diversity(sub, attempt, scale, features, dseed, split.nominal) / reference if reference else 1.0
             steps.append({"task": task, "seed_index": seed_index, "label": c, "quota": q, "mix": mix, "replaced_nominal": replaced,
                           "fill_rows_already_in_pure": int(np.isin(fill, pure).sum()),
                           "changed_vs_pure": int((~np.isin(attempt, pure)).sum()),

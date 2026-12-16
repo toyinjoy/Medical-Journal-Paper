@@ -69,7 +69,7 @@ def run_unit(task: str, stage: str, seed_index: int) -> str:
 
     pool, info = generate_pool(train, features, target, gseed, EPOCHS, manifest["study"]["candidate_pool_multiplier"], "legacy")
     geometry = compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a_raw = anchor_raw(train, pool, target, split.anchors)
+    a_raw = anchor_raw(train, pool, target, split.anchors, split.nominal)
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     index = methods_prefix(pool, target, n0, n1)
     sub = pool.iloc[index].reset_index(drop=True)
@@ -79,7 +79,7 @@ def run_unit(task: str, stage: str, seed_index: int) -> str:
 
     chosen, shortfall = {}, {}
     for m in ("standard", "sepaware"):
-        sel = select(m, sub, labels, quotas, geo, a01, scale, features, sel_seed)
+        sel = select(m, sub, labels, quotas, geo, a01, scale, features, sel_seed, nominal=split.nominal)
         chosen[m] = {label: sel[label].chosen for label in (0, 1)}; shortfall[m] = {0: 0, 1: 0}
     chosen["label_agree"], shortfall["label_agree"] = label_agree(labels, quotas, geo)
     a_score = alpha_scores(train, sub, labels, features, target)

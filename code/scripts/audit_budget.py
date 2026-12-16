@@ -361,14 +361,14 @@ def time_unit(task: str, epochs: int, seed_index: int = 0) -> dict:
     pool, t, sizes = generate_pool_timed(train, features, target, gseed, epochs, manifest["study"]["candidate_pool_multiplier"])
     t["data_load_split"], t["data_load_split_cpu"] = t_load
     geometry, tg = geometry_timed(train, pool, features, split.categorical, target, geo_seed, split.train_groups); t.update(tg)
-    t0 = Clock(); a_raw = S.anchor_raw(train, pool, target, split.anchors); rec(t, "anchor_profile_scores", t0)
+    t0 = Clock(); a_raw = S.anchor_raw(train, pool, target, split.anchors, split.nominal); rec(t, "anchor_profile_scores", t0)
     ref = S.compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
     assert np.array_equal(ref.hit_distance, geometry.hit_distance) and np.array_equal(ref.confidence, geometry.confidence)
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     index = methods_prefix(pool, target, n0, n1); sub = pool.iloc[index].reset_index(drop=True); labels = sub[target].to_numpy(int)
     geo = geometry.subset(index)
     t0 = Clock(); a01 = S.normalize01(a_raw[index]); t_norm = t0.since()
-    t0 = Clock(); std = S.select("standard", sub, labels, quotas, geo, a01, scale, features, sel_seed)
+    t0 = Clock(); std = S.select("standard", sub, labels, quotas, geo, a01, scale, features, sel_seed, nominal=split.nominal)
     rec(t, "select_standard", t0)
     # SepAware selection split into objectives (U transform), Pareto ordering and diversity repair (mirrors select())
     t_obj = t_par = t_rep = np.zeros(2); sep = {}
@@ -376,9 +376,9 @@ def time_unit(task: str, epochs: int, seed_index: int = 0) -> dict:
         ids = np.flatnonzero(labels == label)
         t0 = Clock(); obj = S.class_objectives(geo, a01, ids); t_obj = t_obj + t0.since()
         t0 = Clock(); order = S.pareto_order(obj["R"], obj["S"], obj["A"]); t_par = t_par + t0.since()
-        t0 = Clock(); sep[label] = S.repair(ids[order], ids[:quota], quota, sub, scale, features, sel_seed + label, True)
+        t0 = Clock(); sep[label] = S.repair(ids[order], ids[:quota], quota, sub, scale, features, sel_seed + label, True, split.nominal)
         t_rep = t_rep + t0.since()
-    ref_sel = S.select("sepaware", sub, labels, quotas, geo, a01, scale, features, sel_seed)
+    ref_sel = S.select("sepaware", sub, labels, quotas, geo, a01, scale, features, sel_seed, nominal=split.nominal)
     assert all(np.array_equal(ref_sel[c].chosen, sep[c].chosen) for c in (0, 1))
     for k, v in (("select_objectives_U", t_obj + t_norm), ("select_pareto", t_par), ("select_diversity_repair", t_rep)):
         t[k], t[k + "_cpu"] = float(v[0]), float(v[1])

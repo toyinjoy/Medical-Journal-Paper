@@ -48,7 +48,7 @@ def check(task: str, seed_index: int, legacy_root: str) -> dict:
     old = OLD_NAME[task]
     artifact = Path(legacy_root) / "experiments/sepaware_mechanism_architecture_study_20261019/locked_threshold_aware_confirmation/artifacts" / old / f"seed_{seed_index}"
     partitions = pd.read_csv(Path(legacy_root) / "experiments/sepaware_improvement_study/macro_f1_locked_study_20261006/artifacts" / f"{old}_partitions.csv")
-    split = load_split(task, "locked", load_manifest(MANIFEST))
+    split = load_split(task, "locked", load_manifest(MANIFEST), types="frozen")  # legacy run predates the smoking type correction
     f, t, train, test = split.features, split.target, split.train, split.test
     result = {"task": task, "seed_index": seed_index,
               "train_ids_match": bool(np.array_equal(split.train_ids, partitions.row_id[partitions.partition.isin(["screen", "confirmation"])].to_numpy())),
@@ -62,14 +62,14 @@ def check(task: str, seed_index: int, legacy_root: str) -> dict:
     old_target = [c for c in old_pool.columns if c not in f][0]  # obesity target was renamed in the old snapshot
     result["pool_max_abs_diff"] = float(np.max(np.abs(pool[f + [t]].to_numpy(float) - old_pool[f + [old_target]].to_numpy(float)))) if result["pool_shape_match"] else None
     geometry = compute_geometry(train, pool, f, split.categorical, t, geo_seed, split.train_groups)
-    a01 = normalize01(anchor_raw(train, pool, t, split.anchors))
+    a01 = normalize01(anchor_raw(train, pool, t, split.anchors, split.nominal))
     scale = train[f].std(ddof=0).replace(0, 1).to_numpy()
     labels = pool[t].to_numpy(int); n1 = int(train[t].sum()); quotas = {0: len(train) - n1, 1: n1}
     with np.load(artifact / "locked_predictions.npz") as archive:
         old_arrays = {k: archive[k] for k in archive.files if k != "y_test"}
     for variant, old_method in (("standard", "standard_ctgan"), ("sepaware", "threshold_aware_sepaware")):
         sel_seed = stable_seed(OLD_SEED_BASE, old, "locked_selection", seed_index, old_method)
-        chosen = select(variant, pool, labels, quotas, geometry, a01, scale, f, sel_seed)
+        chosen = select(variant, pool, labels, quotas, geometry, a01, scale, f, sel_seed, nominal=split.nominal)
         idx = np.concatenate([chosen[0].chosen, chosen[1].chosen])
         rows, preds = fit_with_training_threshold(pool.iloc[idx].reset_index(drop=True), test, f, t, cseed, threads=2)
         for row, name in zip(rows, CLASSIFIERS):

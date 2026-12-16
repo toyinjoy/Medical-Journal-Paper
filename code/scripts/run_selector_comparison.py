@@ -80,7 +80,7 @@ def run_unit(task: str, stage: str, seed_index: int) -> str:
     timing["generate_seconds"] = time.time() - t
     t = time.time()
     geometry = compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a_raw = anchor_raw(train, pool, target, split.anchors)
+    a_raw = anchor_raw(train, pool, target, split.anchors, split.nominal)
     timing["geometry_and_teacher_seconds"] = time.time() - t
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     index = methods_prefix(pool, target, n0, n1)
@@ -98,7 +98,7 @@ def run_unit(task: str, stage: str, seed_index: int) -> str:
     extra: dict[str, dict] = {m: {0: {}, 1: {}} for m in METHODS}
     for m in ("standard", "sepaware", "separability_only"):
         t = time.time()
-        sel = select(m, sub, labels, quotas, geo, a01, scale, features, sel_seed)
+        sel = select(m, sub, labels, quotas, geo, a01, scale, features, sel_seed, nominal=split.nominal)
         picks[m] = {c: sel[c].chosen for c in (0, 1)}
         for c in (0, 1):
             extra[m][c] = {"repair_fraction": sel[c].repair_fraction, "shortfall": 0}
@@ -131,12 +131,12 @@ def run_unit(task: str, stage: str, seed_index: int) -> str:
     mean = train[features].mean().to_numpy(); sd = train[features].std(ddof=0).replace(0, 1).to_numpy()
     z = lambda frame: (frame[features].to_numpy(float) - mean) / sd  # noqa: E731
     real_pos = z(train[train[target] == 1]); r_real = knn_radius(real_pos)
-    std_div = {c: diversity(sub, picks["standard"][c], scale, features, sel_seed + c) for c in (0, 1)}
+    std_div = {c: diversity(sub, picks["standard"][c], scale, features, sel_seed + c, split.nominal) for c in (0, 1)}
     selection_rows, coverage_rows = [], []
     for m in METHODS:
         for c in (0, 1):
             ids = picks[m][c]
-            div = diversity(sub, ids, scale, features, sel_seed + c)
+            div = diversity(sub, ids, scale, features, sel_seed + c, split.nominal)
             selection_rows.append({
                 "method": m, "label": c, "quota": quotas[c], "pool_class_size": int((labels == c).sum()),
                 **extra[m][c],

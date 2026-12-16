@@ -123,13 +123,13 @@ def run_unit(task: str, stage: str, size, seed_index: int) -> str:
     geo_seed = stable_seed(base, task, stage, "geometry", seed_index, tag)
     sel_seed = stable_seed(base, task, stage, "selection", seed_index, tag)
     geometry = compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a01 = normalize01(anchor_raw(train, pool, target, split.anchors))
+    a01 = normalize01(anchor_raw(train, pool, target, split.anchors, split.nominal))
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     labels = pool[target].to_numpy(int)
 
     chosen, sel_rows = {}, []
     for arm, variant in (("ddpm_standard", "standard"), ("ddpm_sepaware", "sepaware")):
-        sel = select(variant, pool, labels, quotas, geometry, a01, scale, features, sel_seed)
+        sel = select(variant, pool, labels, quotas, geometry, a01, scale, features, sel_seed, nominal=split.nominal)
         chosen[arm] = np.concatenate([sel[label].chosen for label in (0, 1)])
         for label in (0, 1):
             c = sel[label]

@@ -77,14 +77,14 @@ def run_unit(task: str, stage: str, seed_index: int, threads: int) -> str:
 
     pool, info = generate_pool(train, features, target, gseed, EPOCHS, manifest["study"]["candidate_pool_multiplier"], "legacy")
     geometry = compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a01 = normalize01(anchor_raw(train, pool, target, split.anchors))
+    a01 = normalize01(anchor_raw(train, pool, target, split.anchors, split.nominal))
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     labels = pool[target].to_numpy(int)
 
     conditions = {}
     selection_rows = []
     for variant in ("standard", "sepaware"):
-        chosen = select(variant, pool, labels, {1: deficit}, geometry, a01, scale, features, sel_seed)[1]
+        chosen = select(variant, pool, labels, {1: deficit}, geometry, a01, scale, features, sel_seed, nominal=split.nominal)[1]
         rows = pool.iloc[chosen.chosen].reset_index(drop=True)
         conditions[f"aug_{variant}"] = dict(extra=lambda part, inner, rows=rows: rows)
         selection_rows.append({"variant": variant, "quota": deficit, "pool_size": int((labels == 1).sum()),

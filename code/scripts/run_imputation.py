@@ -77,14 +77,14 @@ def run_unit(task: str, seed_index: int) -> str:
     pool, _ = generate_pool(train, features, target, seeds["generator"], EPOCHS,
                             manifest["study"]["candidate_pool_multiplier"], "legacy")
     geometry = compute_geometry(train, pool, features, split.categorical, target, seeds["geometry"], split.train_groups)
-    a_raw = anchor_raw(train, pool, target, split.anchors)
+    a_raw = anchor_raw(train, pool, target, split.anchors, split.nominal)
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     index = methods_prefix(pool, target, n0, n1)
     sub = pool.iloc[index].reset_index(drop=True); labels = sub[target].to_numpy(int)
     geo = geometry.subset(index); a01 = normalize01(a_raw[index])
     arrays = {"y_test": test[target].to_numpy(np.int8), "test_groups": split.test_groups}
     for m in ("standard", "sepaware"):
-        chosen = select(m, sub, labels, {0: n0, 1: n1}, geo, a01, scale, features, seeds["selection"])
+        chosen = select(m, sub, labels, {0: n0, 1: n1}, geo, a01, scale, features, seeds["selection"], nominal=split.nominal)
         ids = np.concatenate([chosen[label].chosen for label in (0, 1)])
         training = sub.iloc[ids].reset_index(drop=True)
         _, preds = fit_with_training_threshold(training, test, features, target, seeds["classifier"], 1)

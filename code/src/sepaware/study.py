@@ -2,7 +2,8 @@
 from __future__ import annotations
 
 import hashlib
-from dataclasses import dataclass
+import os
+from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
@@ -89,12 +90,48 @@ class Split:
     test_groups: np.ndarray
     train_ids: np.ndarray
     test_ids: np.ndarray
+    nominal: list[str] = field(default_factory=list)   # multi-level unordered fields (SMOKING_TYPES_ADDENDUM.md)
 
 
-def load_split(task_key: str, stage: str, manifest: dict | None = None, root: Path | None = None) -> Split:
+TYPE_MODES = ("current", "frozen")
+
+
+def task_types(task: dict, types: str = "current") -> dict:
+    """The task entry with the variable types of the requested revision.
+
+    ``current`` is the manifest as committed. ``frozen`` restores the types used
+    before a recorded correction (``types_frozen``; only vigitel_smoking has one,
+    Marcos review item 18), so earlier results stay reproducible. Tasks without
+    ``types_frozen`` are identical in both modes.
+    """
+    if types not in TYPE_MODES:
+        raise ValueError(types)
+    if types == "current" or "types_frozen" not in task:
+        return task
+    frozen = dict(task)
+    frozen.update(task["types_frozen"])
+    frozen.pop("nominal_rule", None)
+    return frozen
+
+
+def resolve_nominal(task: dict, train: pd.DataFrame) -> list[str]:
+    """Nominal fields: the manifest rule ``multilevel_categorical`` marks every
+    categorical field with more than two distinct training values as nominal."""
+    rule = task.get("nominal_rule")
+    if rule is None:
+        return []
+    if rule != "multilevel_categorical":
+        raise ValueError(f"Unknown nominal_rule {rule!r}")
+    return [c for c in task["categorical"] if train[c].dropna().nunique() > 2]
+
+
+def load_split(task_key: str, stage: str, manifest: dict | None = None, root: Path | None = None,
+               types: str | None = None) -> Split:
+    """Load one stage. ``types`` defaults to $SEPAWARE_TYPES, else ``current`` (see task_types)."""
+    types = types or os.environ.get("SEPAWARE_TYPES", "current")
     manifest = manifest or load_manifest(MANIFEST)
     root = root or data_root()
-    task = manifest["tasks"][task_key]
+    task = task_types(manifest["tasks"][task_key], types)
     validate_source(root / task["path"], task["sha1"])
     frame = load_task(task_key, task, root)
     features, target = task["features"], task["outcome"]
@@ -108,4 +145,4 @@ def load_split(task_key: str, stage: str, manifest: dict | None = None, root: Pa
     train_ids = np.flatnonzero(np.isin(folds, train_folds)); test_ids = np.flatnonzero(folds == test_fold)
     train, test = preprocess(frame.iloc[train_ids], frame.iloc[test_ids], features, target)
     return Split(task_key, stage, features, task["categorical"], task["anchors"], target, train, test,
-                 groups[train_ids], groups[test_ids], train_ids, test_ids)
+                 groups[train_ids], groups[test_ids], train_ids, test_ids, resolve_nominal(task, train))

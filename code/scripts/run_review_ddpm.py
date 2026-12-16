@@ -66,7 +66,7 @@ def run_unit(task: str, steps: int, seed_index: int) -> str:
     sel_seed = stable_seed(base, task, STAGE, "selection", seed_index, tag)
     priv_seed = stable_seed(base, task, STAGE, "review_privacy", seed_index)
     geometry = compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a01 = normalize01(anchor_raw(train, pool, target, split.anchors))
+    a01 = normalize01(anchor_raw(train, pool, target, split.anchors, split.nominal))
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     labels = pool[target].to_numpy(int)
     rows, priv_rows, sel_rows = [], [], []
@@ -74,7 +74,7 @@ def run_unit(task: str, steps: int, seed_index: int) -> str:
     proto = np.concatenate([geometry.prototypes[0], geometry.prototypes[1]])
     chosen = {}
     for m in ("standard", "sepaware"):
-        sel = select(m, pool, labels, quotas, geometry, a01, scale, features, sel_seed)
+        sel = select(m, pool, labels, quotas, geometry, a01, scale, features, sel_seed, nominal=split.nominal)
         chosen[m] = sel
         ids = np.concatenate([sel[label].chosen for label in (0, 1)])
         frame = pool.iloc[ids].reset_index(drop=True)

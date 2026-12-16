@@ -84,7 +84,7 @@ def run_unit(task: str, stage: str, seed_index: int, threads: int) -> str:
     quotas = {0: n0, 1: n1}
     pool, info = generate_pool(train, features, target, gseed, EPOCHS, manifest["study"]["candidate_pool_multiplier"], "legacy")
     geometry = compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a_raw = anchor_raw(train, pool, target, split.anchors)
+    a_raw = anchor_raw(train, pool, target, split.anchors, split.nominal)
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
     index = methods_prefix(pool, target, n0, n1)
     sub = pool.iloc[index].reset_index(drop=True)
@@ -95,7 +95,7 @@ def run_unit(task: str, stage: str, seed_index: int, threads: int) -> str:
     rows, check = [], {}
     arrays = {"y_test": test[target].to_numpy(np.int8), "test_row_ids": split.test_ids, "test_groups": split.test_groups}
     for method in METHODS:
-        chosen = select(method, sub, labels, quotas, geo, a01, scale, features, sel_seed)
+        chosen = select(method, sub, labels, quotas, geo, a01, scale, features, sel_seed, nominal=split.nominal)
         training = sub.iloc[np.concatenate([chosen[label].chosen for label in (0, 1)])].reset_index(drop=True)
         _, lr = fit_with_training_threshold(training, test, features, target, cseed, 1, classifiers=("LogisticRegression",))
         reference = saved[f"{method}__LogisticRegression__probability"]

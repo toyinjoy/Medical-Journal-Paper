@@ -76,7 +76,7 @@ def run_unit(task: str, stage: str, epochs: int, seed_index: int, threads: int) 
     pool, info = generate_pool(train, features, target, gseed, epochs, manifest["study"]["candidate_pool_multiplier"], "legacy")
     started = time.time()
     geometry = compute_geometry(train, pool, features, split.categorical, target, geo_seed, split.train_groups)
-    a_raw = anchor_raw(train, pool, target, split.anchors)
+    a_raw = anchor_raw(train, pool, target, split.anchors, split.nominal)
     info["geometry_seconds"] = time.time() - started
     scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
 
@@ -92,7 +92,7 @@ def run_unit(task: str, stage: str, epochs: int, seed_index: int, threads: int) 
         selections = {}
         for variant in variants:
             t0 = time.time()
-            chosen = select(variant, sub, labels, quotas, geo, a01, scale, features, sel_seed)
+            chosen = select(variant, sub, labels, quotas, geo, a01, scale, features, sel_seed, nominal=split.nominal)
             select_seconds = time.time() - t0
             selections[variant] = chosen
             global_idx = np.concatenate([index[chosen[label].chosen] for label in (0, 1)])

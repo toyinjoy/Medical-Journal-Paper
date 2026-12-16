@@ -100,8 +100,15 @@ tasks:
     expected_positive: 616
     expected_negative: 4384
     features: [SANEAMENTO, SOCIO_ECON, alcabu, q6, civil, q35, q47, q70, adultos, af, q7, hortareg, sucodia, flvreco, atiocu, freq, cruadia, atidom, frutareg, diab, atitrans, tv_d_3, hart, saruim, cozidadi_cozidadia, sofrutad_sofrutadia, q8_anos]
-    categorical: [SANEAMENTO, SOCIO_ECON, alcabu, q6, civil, q35, q47, q70, af, q7, hortareg, sucodia, flvreco, atiocu, freq, cruadia, atidom, frutareg, diab, atitrans, tv_d_3, hart, saruim, cozidadi_cozidadia, sofrutad_sofrutadia]
-    numerical: [adultos, q8_anos]
+    # Types corrected 2026-12 (Marcos review item 18; experiments/protocol/SMOKING_TYPES_ADDENDUM.md):
+    # SANEAMENTO and SOCIO_ECON (continuous indices) and q6 (age in years) are numerical; categorical
+    # fields with more than two training levels are nominal (mismatch in diversity, P(y|level) in A).
+    categorical: [alcabu, civil, q35, q47, q70, af, q7, hortareg, sucodia, flvreco, atiocu, freq, cruadia, atidom, frutareg, diab, atitrans, tv_d_3, hart, saruim, cozidadi_cozidadia, sofrutad_sofrutadia]
+    numerical: [SANEAMENTO, SOCIO_ECON, q6, adultos, q8_anos]
+    nominal_rule: multilevel_categorical
+    types_frozen:   # types used by every smoking result produced before the correction (load_split(types="frozen"))
+      categorical: [SANEAMENTO, SOCIO_ECON, alcabu, q6, civil, q35, q47, q70, af, q7, hortareg, sucodia, flvreco, atiocu, freq, cruadia, atidom, frutareg, diab, atitrans, tv_d_3, hart, saruim, cozidadi_cozidadia, sofrutad_sofrutadia]
+      numerical: [adultos, q8_anos]
     leakage_exclusions: [idx, cluster_hier_str_setor_num, cluster_hier_str_setor_label, color, fumante]
     missing_values: training_fold_median_for_numeric_and_mode_for_categorical
     group_column: null

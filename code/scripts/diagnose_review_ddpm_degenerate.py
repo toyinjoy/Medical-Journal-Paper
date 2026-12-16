@@ -37,12 +37,12 @@ def main() -> None:
         labels = pool[target].to_numpy(int); tag = f"ddpm{STEPS}"
         geometry = compute_geometry(train, pool, features, split.categorical, target,
                                     stable_seed(base, TASK, STAGE, "geometry", s, tag), split.train_groups)
-        a01 = normalize01(anchor_raw(train, pool, target, split.anchors))
+        a01 = normalize01(anchor_raw(train, pool, target, split.anchors, split.nominal))
         scale = train[features].std(ddof=0).replace(0, 1).to_numpy()
         cseed = stable_seed(base, TASK, STAGE, "classifier", s)
         for method in ("standard", "sepaware"):
             sel = select(method, pool, labels, quotas, geometry, a01, scale, features,
-                         stable_seed(base, TASK, STAGE, "selection", s, tag))
+                         stable_seed(base, TASK, STAGE, "selection", s, tag), nominal=split.nominal)
             frame = pool.iloc[np.concatenate([sel[0].chosen, sel[1].chosen])].reset_index(drop=True)
             x = frame[features]; y = frame[target].to_numpy(int)
             groups = pd.util.hash_pandas_object(x, index=False).to_numpy()
