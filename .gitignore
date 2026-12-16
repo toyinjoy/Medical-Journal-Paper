@@ -41,3 +41,5 @@ results/rebuild/_pools/
 results/rebuild/audit/_cache/
 results/rebuild/audit/logs/
 results/rebuild/audit/coverage_records.csv
+# STD tuning unit folders (aggregated in results/rebuild/std/tuning.csv)
+results/rebuild/std/tune/
